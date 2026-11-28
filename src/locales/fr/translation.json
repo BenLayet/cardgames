@@ -1,0 +1,271 @@
+{
+  "tagline": "Solitaire et duel",
+  "title": "Jeux de cartes",
+  "games": {
+    "bataille": "Bataille",
+    "batailleCorse": "Bataille corse",
+    "spider": "Spider",
+    "crapette": "Crapette",
+    "pouilleux": "Pouilleux"
+  },
+  "playerCount_one": "{{count}} joueur",
+  "playerCount_other": "{{count}} joueurs",
+  "playerRange": "{{min}} à {{max}} joueurs",
+  "aloneOrUpTo_one": "Seul",
+  "aloneOrUpTo_other": "Seul ou jusqu'à {{count}}",
+  "aloneOrTwo": "Seul ou à deux",
+  "gameDescriptions": {
+    "bataille": "Le hasard décide, idéale avec un enfant",
+    "batailleCorse": "Rapidité et réflexes",
+    "spider": "Réussite à plusieurs niveaux",
+    "crapette": "Réussite à deux",
+    "pouilleux": "Évite de garder la dernière carte"
+  },
+  "players": "Joueurs",
+  "playerName": "Nom du joueur {{number}}",
+  "playerNumber": "Joueur {{number}}",
+  "human": "Humain",
+  "computer": "Ordinateur",
+  "back": "Retour",
+  "cardCount": "Nombre de cartes",
+  "suitCount": "Couleurs",
+  "suitCountOption_one": "{{count}} couleur",
+  "suitCountOption_other": "{{count}} couleurs",
+  "optionHints": {
+    "long": "Longue",
+    "medium": "Moyenne",
+    "short": "Courte",
+    "easy": "Facile",
+    "normal": "Moyen",
+    "hard": "Difficile"
+  },
+  "language": "Langue",
+  "settings": "Réglages",
+  "music": "Musique",
+  "sounds": "Sons",
+  "musicOff": "Coupée",
+  "soundsOff": "Coupés",
+  "start": "Commencer",
+  "victory": "Victoire",
+  "battle": {
+    "1": "Bataille\u00a0!",
+    "2": "Double bataille\u00a0!",
+    "3": "Triple bataille\u00a0!",
+    "more": "Bataille x{{count}}\u00a0!"
+  },
+  "tie": "Match nul !",
+  "playAgain": "Rejouer",
+  "menu": "Menu",
+  "moves_one": "{{count}} coup",
+  "moves_other": "{{count}} coups",
+  "undo": "Annuler",
+  "records": {
+    "title": "Records",
+    "cardCount_one": "{{count}} carte",
+    "cardCount_other": "{{count}} cartes",
+    "kind": "{{cards}} · {{suits}}",
+    "none": "Pas encore de partie gagnée de ce type.",
+    "reset": "Réinitialiser",
+    "clearQuestion": "Effacer tous les records\u00a0?",
+    "clearWarning": "Tous les types de partie. Ça ne se rattrape pas.",
+    "clear": "Effacer",
+    "cancel": "Annuler",
+    "newRecord": "Nouveau record\u00a0!",
+    "newMoveRecord": "Nouveau record de coups\u00a0!",
+    "newTimeRecord": "Nouveau record de temps\u00a0!",
+    "moveRank": "Coups\u00a0: n°\u00a0{{rank}} {{period}}",
+    "timeRank": "Temps\u00a0: n°\u00a0{{rank}} {{period}}",
+    "of": {
+      "all": "de tous les temps",
+      "month": "du mois",
+      "week": "de la semaine"
+    },
+    "periods": {
+      "all": "Toujours",
+      "month": "30 jours",
+      "week": "7 jours"
+    },
+    "period": "Période",
+    "nonePeriod": "Pas de partie gagnée de ce type sur cette période.",
+    "byMoves": "En coups",
+    "byTime": "En temps",
+    "measure": "Classement",
+    "best": "Ton record\u00a0: {{best}}"
+  },
+  "positions": {
+    "button": "Positions",
+    "title": "Positions",
+    "none": "Enregistre la position actuelle pour pouvoir y revenir plus tard.",
+    "move_one": "Coup {{count}}",
+    "move_other": "Coup {{count}}",
+    "savedAt": "Enregistrée à {{time}}",
+    "restore": "Revenir",
+    "restoreLabel": "Revenir à la position du {{name}}",
+    "delete": "Effacer",
+    "deleteLabel": "Effacer la position du {{name}}",
+    "free": "Emplacement libre",
+    "save": "Enregistrer la position actuelle",
+    "replaces": "Remplace le {{name}}, la plus ancienne",
+    "note": "Revenir compte comme un coup et ne s'annule pas. Annuler continue ensuite depuis la position retrouvée."
+  },
+  "dealRow_one": "Distribuer une rangée ({{count}} restante)",
+  "dealRow_other": "Distribuer une rangée ({{count}} restantes)",
+  "dealBlocked": "Remplis chaque rangée avant de distribuer",
+  "completedSequences_one": "{{count}} suite terminée",
+  "completedSequences_other": "{{count}} suites terminées",
+  "gameActions": "Actions du jeu",
+  "version": "Version",
+  "hint": "Indice",
+  "useEmptyColumn": "Tu peux déplacer des cartes vers une rangée vide",
+  "emptyColumn": "Rangée {{number}} vide",
+  "hintMove": "Déplace cette carte.",
+  "chooseDestination": "Il y a plusieurs destinations possibles, choisis-en une.",
+  "noUsefulMove": "Plus de coup utile",
+  "ranks": {
+    "A": "A",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+    "6": "6",
+    "7": "7",
+    "8": "8",
+    "9": "9",
+    "T": "10",
+    "J": "V",
+    "Q": "D",
+    "K": "R"
+  },
+  "cardNames": {
+    "card": "{{rank}} de {{suit}}",
+    "faceDown": "Carte face cachée",
+    "ranks": {
+      "A": "As",
+      "2": "Deux",
+      "3": "Trois",
+      "4": "Quatre",
+      "5": "Cinq",
+      "6": "Six",
+      "7": "Sept",
+      "8": "Huit",
+      "9": "Neuf",
+      "T": "Dix",
+      "J": "Valet",
+      "Q": "Dame",
+      "K": "Roi"
+    },
+    "suits": {
+      "S": "pique",
+      "H": "cœur",
+      "D": "carreau",
+      "C": "trèfle"
+    }
+  },
+  "battleStatus": {
+    "playPile": "Jouer : retourner la carte du dessus",
+    "playPileWithKey": "Jouer : retourner la carte du dessus (touche {{key}})",
+    "you": "Toi",
+    "tapYourPile": "Touche ton paquet pour jouer",
+    "tapYourPiles": "Chacun touche son paquet pour jouer",
+    "yourTurn": "À ton tour de jouer",
+    "battle": "{{battle}} Une carte cachée, puis une visible",
+    "battleToPlay": "{{battle}} Au tour de\u00a0: {{names}}",
+    "toPlay": "Au tour de\u00a0: {{names}}",
+    "youWonCards": "Tu remportes les cartes",
+    "computerWonCards": "L'ordinateur remporte les cartes",
+    "playerWonCards": "{{name}} remporte les cartes",
+    "eliminated_one": "{{names}} est éliminé",
+    "eliminated_other": "{{names}} sont éliminés",
+    "eliminatedTag": "Éliminé · {{place}}",
+    "tapToReveal": "Touche la table pour révéler les cartes cachées",
+    "tapToCollect": "{{won}} · touche la table pour ramasser"
+  },
+  "newGame": "Nouvelle partie",
+  "resumeGame": "Reprendre la partie",
+  "close": "Fermer",
+  "about": {
+    "button": "À propos",
+    "title": "À propos",
+    "intro_one": "«\u00a0Jeux de cartes\u00a0» réunit des jeux de cartes à jouer seul, contre l'ordinateur ou à plusieurs sur le même appareil. Il y a actuellement un jeu\u00a0: {{games}}.",
+    "intro_other": "«\u00a0Jeux de cartes\u00a0» réunit des jeux de cartes à jouer seul, contre l'ordinateur ou à plusieurs sur le même appareil. Il y a actuellement {{count}} jeux\u00a0: {{games}}.",
+    "free": "Jeux gratuits et sans publicité pour toujours, et autant que possible hors ligne.",
+    "sourceCode": "Code source sur GitHub"
+  },
+  "rules": {
+    "title": "Règles",
+    "bataille": [
+      {
+        "title": "But",
+        "text": "Gagner toutes les cartes. Seul contre l'ordinateur, ou de 2 à 6 joueurs."
+      },
+      {
+        "title": "Un tour",
+        "text": "Chacun retourne sa carte du dessus. La plus forte remporte toutes les cartes du tour. Elles vont sous le paquet de son joueur, mélangées\u00a0: touche la table pour les ramasser tout de suite, sinon elles partent seules au bout de 2 secondes. L'as est la plus forte, le 2 la plus faible."
+      },
+      {
+        "title": "Bataille",
+        "text": "Si plusieurs joueurs ont la plus forte carte, eux seuls posent une carte cachée puis une visible. La plus forte prend tout, y compris les cartes des autres joueurs. S'il te reste une seule carte, elle sert de carte visible. Sans carte, tu perds la bataille. Une fois la bataille gagnée, chaque toucher sur la table ramasse une couche de cartes, en commençant par le dessus\u00a0; une couche de cartes cachées est d'abord révélée. Sans toucher, chaque étape se fait seule au bout de 2 secondes."
+      },
+      {
+        "title": "Éliminé",
+        "text": "Sans carte, tu es éliminé. Le dernier joueur avec des cartes gagne."
+      },
+      {
+        "title": "Au clavier",
+        "text": "Entrée ou Espace sur ton paquet joue une carte. À plusieurs, chacun a sa touche, affichée sur son paquet\u00a0: A et L à deux (joueur 1, puis joueur 2), L, A, G, P, X, M à partir de trois. Quand un tour est gagné, Espace, Entrée ou une touche de joueur ramasse les cartes couche par couche, en révélant d'abord les cartes cachées."
+      }
+    ],
+    "spider": [
+      {
+        "title": "But",
+        "text": "Faire des suites du roi à l'as dans la même couleur. Une suite complète part dans les emplacements en haut à gauche\u00a0; remplis-les tous pour gagner."
+      },
+      {
+        "title": "Déplacer",
+        "text": "Une carte va sur la valeur juste au-dessus : un 6 sur un 7. Une suite de même couleur bouge d'un bloc. Une rangée vide accepte tout. Une carte grisée ne peut pas bouger pour l'instant."
+      },
+      {
+        "title": "Pioche",
+        "text": "Elle pose une carte sur chaque rangée. Elle n'est possible que si toutes les rangées ont au moins une carte."
+      },
+      {
+        "title": "Aide",
+        "text": "L'ampoule propose un coup\u00a0; touche-la encore pour le coup suivant, puis pour cacher l'indice. La flèche annule le dernier coup\u00a0; garde-la appuyée pour annuler en boucle, quatre coups par seconde. Annuler compte comme un coup. Le marque-page « Positions » garde jusqu'à trois positions ; revenir à l'une d'elles compte comme un coup, ne s'annule pas, et Annuler continue ensuite depuis cette position. Une nouvelle partie les efface."
+      },
+      {
+        "title": "Records",
+        "text": "Chaque partie gagnée est classée parmi les dix meilleures de son type (nombre de cartes et de couleurs), en coups et en temps, depuis toujours, sur 30 jours et sur 7 jours. Le chrono part à la distribution et ne tourne que quand la partie est à l'écran. Le trophée en haut montre les classements\u00a0; « Réinitialiser » les efface tous."
+      },
+      {
+        "title": "Au clavier",
+        "text": "Tab passe d'une carte à l'autre, Entrée ou Espace joue la carte comme un toucher, puis choisit la rangée. Échap repose les cartes levées."
+      }
+    ]
+  },
+  "update": {
+    "check": "Vérifier les mises à jour",
+    "checking": "Vérification…",
+    "upToDate": "Tu as la dernière version.",
+    "downloading": "Téléchargement de la nouvelle version…",
+    "downloadingVersion": "Téléchargement de la version {{version}}…",
+    "ready": "Une nouvelle version est prête.",
+    "readyVersion": "La version {{version}} est prête.",
+    "install": "Mettre à jour",
+    "later": "Plus tard",
+    "failed": "Impossible de vérifier. Es-tu connecté à Internet\u00a0?"
+  },
+  "place_ordinal_one": "{{count}}er",
+  "place_ordinal_other": "{{count}}e",
+  "solo": "Solo",
+  "soloHint": "Tu joues contre l'ordinateur.",
+  "cardsEach_one": "{{count}} carte chacun",
+  "cardsEach_other": "{{count}} cartes chacun",
+  "setAside_one": "{{count}} mise de côté",
+  "setAside_other": "{{count}} mises de côté",
+  "battleEnd": {
+    "youWon": "Tu as gagné\u00a0!",
+    "computerWon": "L'ordinateur a gagné",
+    "playerWon": "{{name}} a gagné\u00a0!",
+    "outInRound": "éliminé au tour {{round}}"
+  }
+}

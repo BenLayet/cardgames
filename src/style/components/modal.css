@@ -1,0 +1,110 @@
+/* a window over the screen, see Modal.tsx */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--app-space-3);
+    background-color: #0a2a1fa6;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-3);
+    width: 100%;
+    max-width: 28rem;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: var(--app-space-4);
+    background: var(--app-panel);
+    border: 1.5px solid var(--app-line);
+    border-radius: calc(var(--app-radius) * 1.5);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    animation: settings-menu-open 0.15s ease-out;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--app-space-3);
+}
+
+.modal-title {
+    margin: 0;
+    font-size: 1.75rem;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-2);
+    font-size: 1.05rem;
+    line-height: 1.45;
+}
+
+.modal-body p {
+    margin: 0;
+}
+
+/* what was deployed, discreet at the bottom */
+.modal-footnote {
+    margin-top: var(--app-space-2);
+    padding-top: var(--app-space-2);
+    border-top: 1px solid var(--app-line);
+    color: var(--app-muted);
+    font-size: .75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.modal-section-title {
+    margin: 0 0 var(--app-space-1);
+    color: var(--app-gold);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+/* the check for a newer version, below the version in About */
+.app-update {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--app-space-2);
+    margin-top: var(--app-space-2);
+}
+
+.app-update-message {
+    margin: 0;
+    color: var(--app-muted);
+    font-size: .875rem;
+}
+
+/* a sheet sits above the actions of the game, in the bottom right corner, near the button that opened it */
+.modal-overlay--sheet {
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding-right: calc(var(--app-frame) + var(--app-space-2));
+    padding-bottom: calc(var(--app-frame) + var(--table-action-size) + var(--app-space-5));
+}
+
+/* on a phone held upright, it rises from the bottom, across the whole width */
+@media (max-width: 575.98px) and (orientation: portrait) {
+    .modal-overlay--sheet {
+        padding: var(--app-frame) var(--app-frame) 0;
+    }
+
+    .modal-overlay--sheet .modal-panel {
+        max-width: none;
+        max-height: 85%;
+        border-bottom: none;
+        border-radius: calc(var(--app-radius) * 1.75) calc(var(--app-radius) * 1.75) 0 0;
+        padding-bottom: max(var(--app-space-4), env(safe-area-inset-bottom, 0px));
+    }
+}

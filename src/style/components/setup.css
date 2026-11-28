@@ -1,0 +1,102 @@
+.setup {
+    padding: var(--app-space-3);
+    flex: 1;
+}
+
+.setup-body {
+    gap: var(--app-space-6);
+    padding-top: calc(var(--app-space-6) * 1.5);
+    flex: 1;
+}
+
+.setup-options {
+    gap: var(--app-space-5);
+    width: 100%;
+    max-width: 22rem;
+}
+
+.setup-actions {
+    gap: var(--app-space-3);
+    width: 100%;
+    max-width: 22rem;
+    /* .vstack stretches itself, which would hold the narrower block against the left edge */
+    align-self: center;
+    /* .vstack also grows, which would leave the buttons at the top of the free space: they sit at the bottom */
+    flex: 0 0 auto;
+    margin-top: auto;
+    padding-bottom: var(--app-space-4);
+}
+
+/* Solo, then 2 to 6 players */
+.setup-player-count {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.setup-player-count > .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0.5rem;
+}
+
+.setup-player-count > .btn:first-child {
+    flex-grow: 1.8;
+}
+
+.setup-solo-hint,
+.setup-deal-hint {
+    margin: var(--app-space-2) 0 0;
+    color: var(--app-muted);
+}
+
+.setup-player-names {
+    display: grid;
+    gap: var(--app-space-2);
+}
+
+/* the name of a seat, typed on the felt */
+.seat-name {
+    flex: 1 1 auto;
+    min-height: 44px;
+    min-width: 0;
+    font-weight: 700;
+    color: var(--app-ink);
+    background: var(--app-surface);
+    border: 1.5px solid var(--app-line);
+    border-radius: var(--app-radius);
+}
+
+.seat-name::placeholder {
+    color: var(--app-muted);
+    font-weight: 600;
+}
+
+.seat-name:focus {
+    color: var(--app-ink);
+    background: var(--app-surface);
+    border-color: var(--app-gold);
+    box-shadow: 0 0 0 .2rem #f2d48a40;
+}
+
+/* a phone held sideways: the options stand side by side, so that the main action stays on screen */
+@media (orientation: landscape) and (max-height: 600px) {
+    .setup-body {
+        gap: var(--app-space-4);
+        padding-top: var(--app-space-4);
+    }
+
+    .setup-options.flex-column {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-start;
+        max-width: none;
+        gap: var(--app-space-4) var(--app-space-6);
+    }
+
+    /* the names side by side, two by two */
+    .setup-player-names {
+        grid-template-columns: 1fr 1fr;
+        min-width: min(30rem, 55vw);
+    }
+}

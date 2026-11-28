@@ -1,0 +1,253 @@
+/* The seats around the table, for 2 to 6 players: the pile of each player, their colour, name and card count.
+   The layout (game.component.layout.ts) places the piles and the cards played; the cards are drawn under the seats. */
+.battle-table {
+    --battle-card-w: 100px;
+    --battle-card-h: calc(var(--battle-card-w) * 200 / 143);
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.battle-table .card-image {
+    width: var(--battle-card-w);
+    height: var(--battle-card-h);
+}
+
+/* the compact cards (spider.css) are sized from the Spider card size */
+.battle-table {
+    --spider-card-w: var(--battle-card-w);
+    --spider-card-h: var(--battle-card-h);
+}
+
+/* the cards, and what is written about them: a card won in a round flies over the names and outlines (layers.css) */
+.battle-cards {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: var(--z-table-cards);
+    pointer-events: none;
+}
+
+.battle-seat {
+    display: contents;
+}
+
+/* the place of a stack: the cards lie in it, over its outline;
+   its marks (name, key) are drawn at the same place, over the cards (no outline in a battle, #186) */
+.battle-pile,
+.battle-played,
+.battle-marks {
+    position: absolute;
+    width: var(--battle-card-w);
+    height: var(--battle-card-h);
+    translate: -50% -50%;
+    border-radius: var(--app-radius-sm);
+}
+
+.battle-pile,
+.battle-played {
+    z-index: var(--z-table-slot);
+}
+
+.battle-marks {
+    z-index: var(--z-cards-marks);
+    pointer-events: none;
+}
+
+/* the slot of each player in the middle of the table, in the player's colour */
+.battle-played {
+    border: 2px dashed color-mix(in srgb, var(--seat-color) 70%, transparent);
+}
+
+.battle-pile {
+    border: 1px dashed var(--app-line);
+}
+
+/* the cards lie over the pile: its focus outline is drawn around them */
+.battle-pile:focus-visible {
+    outline-offset: 8px;
+}
+
+/* the winner of the round: the name grows and shines gold (the pile has no outline, Ben 2026-11-27, #174) */
+.battle-seat-name {
+    transition: color .25s ease-out, scale .25s ease-out, text-shadow .25s ease-out;
+}
+
+.battle-seat--winner .battle-seat-name {
+    color: var(--app-gold);
+    scale: 1.2;
+    text-shadow: 0 0 12px #f2d48aaa;
+}
+
+.battle-marks--label-left .battle-seat-name {
+    transform-origin: right center;
+}
+
+.battle-marks--label-right .battle-seat-name {
+    transform-origin: left center;
+}
+
+.battle-marks--label-below .battle-seat-name {
+    transform-origin: center top;
+}
+
+.battle-marks--label-above .battle-seat-name {
+    transform-origin: center bottom;
+}
+
+/* the card that won the round rises and shines (AnimatedCardView raised) */
+.battle-table .animated-card--raised .card-image,
+.battle-table .animated-card--raised .compact-card {
+    filter: drop-shadow(0 0 calc(var(--battle-card-w) * .08) var(--app-gold)) drop-shadow(0 0 calc(var(--battle-card-w) * .2) #f2d48acc);
+    transition: filter .3s ease-out;
+}
+
+/* out of the battle: the pile and the cards played, which stay there for the winner, are greyed card by card,
+   so that the grey covers each card exactly and a card being played moves over them (#189) */
+.battle-table .animated-card--dimmed .card-image,
+.battle-table .animated-card--dimmed .compact-card {
+    filter: brightness(.55) saturate(.6);
+}
+
+.battle-table .animated-card .card-image,
+.battle-table .animated-card .compact-card {
+    transition: filter .25s ease-out;
+}
+
+.battle-seat--dimmed .battle-seat-label {
+    opacity: .5;
+}
+
+/* out of the game: the seat stays in place, greyed */
+.battle-seat--out .battle-seat-label {
+    opacity: .6;
+}
+
+.battle-seat--out .battle-seat-name span {
+    text-decoration: line-through;
+    text-decoration-color: #f4eee280;
+}
+
+/* the name and card count, next to the pile, away from the centre of the table */
+.battle-seat-label {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    width: max-content;
+    max-width: 7rem;
+    pointer-events: none;
+}
+
+.battle-marks--label-below .battle-seat-label {
+    top: calc(100% + 6px);
+    left: 50%;
+    translate: -50% 0;
+}
+
+.battle-marks--label-above .battle-seat-label {
+    bottom: calc(100% + 14px);
+    left: 50%;
+    translate: -50% 0;
+}
+
+.battle-marks--label-left .battle-seat-label {
+    right: calc(100% + 8px);
+    top: 50%;
+    translate: 0 -50%;
+    align-items: flex-end;
+}
+
+.battle-marks--label-right .battle-seat-label {
+    left: calc(100% + 8px);
+    top: 50%;
+    translate: 0 -50%;
+    align-items: flex-start;
+}
+
+.battle-seat-name {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    font-weight: 700;
+    font-size: .85rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--app-ink);
+}
+
+.battle-seat-name span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.battle-seat-dot,
+.seat-dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--seat-color);
+    box-shadow: 0 0 0 1.5px #0000004d;
+}
+
+.battle-seat-bot {
+    flex: none;
+    color: var(--app-muted);
+}
+
+.battle-seat-tag {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    background: #00000073;
+    color: var(--app-muted);
+    border-radius: 4px;
+    padding: 1px 5px;
+}
+
+/* the key of the player, written on their pile on a computer */
+.battle-keycap {
+    display: none;
+    position: absolute;
+    right: -8px;
+    bottom: -8px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 5px;
+    place-items: center;
+    font-weight: 700;
+    font-size: .8rem;
+    color: #1d1d1f;
+    background: linear-gradient(#fff, #e3ddd0);
+    border-radius: 5px;
+    box-shadow: 0 2px 0 #a99f8c, 0 3px 4px #00000066;
+    pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .battle-keycap {
+        display: grid;
+    }
+}
+
+.battle-seat--out .battle-keycap {
+    display: none;
+}
+
+/* a game without actions: the status line goes down to the bottom of the table */
+body:has(.table-status):not(:has(.table-actions)) {
+    --table-reserve-bottom: 1.75rem;
+}
+
+body:not(:has(.table-actions)) .table-status {
+    bottom: calc(var(--app-frame) + var(--app-space-2) + env(safe-area-inset-bottom, 0px));
+}
+
+/* the sparks for the winner of a round, over the cards (Sparks.tsx) */
+.battle-sparks {
+    z-index: var(--z-table-sparks);
+}

@@ -1,0 +1,42 @@
+.card-stack-container {
+    /* Maintain 143:200 aspect ratio while adapting to device constraints */
+    width: min(30vw, 25dvh * (143/200));
+    height: min(25dvh, 30vw * (200/143));
+    border: 1px dashed var(--app-line);
+    margin: 0 0.5rem;
+    border-radius: var(--app-radius-sm);
+}
+
+.card-image {
+    width: min(30vw, 25dvh * (143/200));
+    height: min(25dvh, 30vw * (200/143));
+    object-fit: contain;
+}
+
+
+
+.card-flip {
+    perspective: 1000px;
+}
+
+.card-flip-inner {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.45s ease-in-out;
+}
+
+.card-flip--face-down .card-flip-inner {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    display: block;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.card-face--back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+}

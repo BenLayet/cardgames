@@ -1,0 +1,97 @@
+/* "Salon vert": a green felt on a wooden table, cream ink and ruby accents.
+   Every color of the application comes from these tokens. */
+:root {
+    --app-felt: #0f3b2c;
+    --app-felt-light: #1f6149;
+    --app-felt-dark: #0a2a1f;
+    --app-wood: #6b4226;
+    --app-wood-dark: #3c2414;
+    --app-brass: #c9a26b;
+    --app-ink: #f4eee2;
+    --app-muted: #bccab9;
+    --app-ruby: #c2364a;
+    --app-ruby-dark: #7e1d2b;
+    --app-gold: #f2d48a;
+    --app-line: #f4eee238;
+    --app-surface: #00000024;
+    --app-panel: #0a2a1ff0;
+    /* one colour per seat at the table, from the first player to the sixth */
+    --app-seat-0: #e2566a;
+    --app-seat-1: #e8c35a;
+    --app-seat-2: #6aa6e8;
+    --app-seat-3: #b08ae6;
+    --app-seat-4: #e88a4a;
+    --app-seat-5: #4fd1c5;
+
+    /* Bootstrap reads these */
+    --bs-primary: var(--app-ruby);
+    --bs-primary-rgb: 194, 54, 74;
+    --bs-body-bg: var(--app-felt);
+    --bs-body-bg-rgb: 15, 59, 44;
+    --bs-body-color: var(--app-ink);
+    --bs-body-color-rgb: 244, 238, 226;
+    --bs-dark-rgb: 10, 42, 31;
+    --bs-border-radius: var(--app-radius);
+    --bs-border-radius-lg: var(--app-radius);
+    --bs-border-radius-sm: var(--app-radius-sm);
+}
+
+.btn {
+    --bs-btn-color: var(--app-ink);
+    --bs-btn-border-width: 1.5px;
+    --bs-btn-border-color: var(--app-line);
+    --bs-btn-hover-color: var(--app-ink);
+    --bs-btn-hover-border-color: var(--app-muted);
+    --bs-btn-active-color: var(--app-ink);
+    --bs-btn-active-border-color: var(--app-muted);
+    --bs-btn-disabled-color: var(--app-muted);
+    --bs-btn-disabled-opacity: 0.45;
+    --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+    --bs-btn-font-weight: 700;
+    border-radius: var(--app-radius);
+    /* easy to hit with a finger: 44 px is the smallest target Apple recommends */
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* the main action of a screen: one per screen */
+.btn-primary {
+    --bs-btn-bg: var(--app-ruby);
+    --bs-btn-border-color: var(--app-ruby);
+    --bs-btn-hover-bg: #cf4659;
+    --bs-btn-hover-border-color: #cf4659;
+    --bs-btn-active-bg: var(--app-ruby-dark);
+    --bs-btn-active-border-color: var(--app-ruby-dark);
+    --bs-btn-disabled-bg: var(--app-ruby);
+    --bs-btn-disabled-border-color: var(--app-ruby);
+    box-shadow: 0 2px 0 var(--app-ruby-dark);
+}
+
+/* the other actions and the icon buttons */
+.btn-outline-primary {
+    --bs-btn-bg: var(--app-surface);
+    --bs-btn-hover-bg: #ffffff14;
+    --bs-btn-active-bg: #ffffff1f;
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: var(--app-line);
+}
+
+/* a set of options where one is chosen, see .choice-group */
+.btn-choice {
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-bg: #ffffff14;
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-bg: var(--app-ruby);
+    --bs-btn-active-border-color: transparent;
+    --bs-btn-disabled-border-color: transparent;
+    --bs-btn-color: var(--app-muted);
+    border-radius: var(--app-radius-sm);
+}
+
+.btn-choice[aria-pressed="true"] {
+    --bs-btn-bg: var(--app-ruby);
+    --bs-btn-color: var(--app-ink);
+    --bs-btn-hover-bg: var(--app-ruby);
+    --bs-btn-disabled-bg: var(--app-ruby);
+}

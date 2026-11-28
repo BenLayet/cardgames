@@ -1,0 +1,59 @@
+/* just above the cards played in the middle of the table, in the room the layout keeps for it (game.component.layout.ts),
+   so that it covers no card */
+.battle-message-anchor {
+    position: absolute;
+    width: 0;
+    height: 0;
+    z-index: var(--z-table-message);
+    pointer-events: none;
+}
+
+.battle-message {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -100%;
+    transform-origin: center bottom;
+    pointer-events: none;
+    white-space: nowrap;
+    color: var(--app-gold);
+    font-family: var(--app-font-display);
+    font-size: var(--battle-message-size, 2rem);
+    line-height: 1.15;
+    font-weight: 400;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.8), 0 0 40px rgba(242, 212, 138, 0.5), 4px 4px 8px rgba(0, 0, 0, 0.5);
+    animation: battle-message-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both,
+    battle-message-pulse 1.2s ease-in-out 0.5s infinite alternate;
+}
+
+@keyframes battle-message-pop {
+    from {
+        opacity: 0;
+        scale: 0.2;
+        rotate: -12deg;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+        rotate: 0deg;
+    }
+}
+
+@keyframes battle-message-pulse {
+    to {
+        scale: 1.08;
+    }
+}
+
+/* two players may tap together: no double-tap zoom or text selection on the table */
+.battle-table {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* the cards and messages on the table are stacked among themselves only:
+   the windows opened from the top bar (rules, settings, about) stay over them */
+.battle-table {
+    isolation: isolate;
+}

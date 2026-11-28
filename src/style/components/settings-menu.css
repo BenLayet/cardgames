@@ -1,0 +1,96 @@
+.settings-menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: var(--app-space-3);
+    z-index: var(--z-menu);
+}
+
+.settings-menu > .btn {
+    position: relative;
+    z-index: var(--z-menu);
+}
+
+.settings-menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-menu-backdrop);
+}
+
+.settings-menu-panel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    z-index: var(--z-menu);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 14rem;
+    max-width: calc(100vw - 1rem);
+    padding: 1rem;
+    background: var(--app-panel);
+    border: 1.5px solid var(--app-line);
+    border-radius: calc(var(--app-radius) * 1.5);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    animation: settings-menu-open 0.15s ease-out;
+}
+
+.settings-menu-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 1.1rem;
+}
+
+@keyframes settings-menu-open {
+    from {
+        opacity: 0;
+        translate: 0 -6px;
+    }
+}
+
+
+/* Volume: the label above, the slider below, so that the slider stays wide on a phone */
+.settings-volume {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+}
+
+.settings-volume-control {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.settings-volume-control input[type="range"] {
+    flex: 1;
+    min-width: 8rem;
+    /* the whole height of a finger can grab the slider, not only its thin track */
+    height: 44px;
+    accent-color: var(--app-brass);
+    cursor: pointer;
+}
+
+.settings-volume-icon {
+    color: var(--app-brass);
+}
+
+.settings-volume-value {
+    min-width: 4rem;
+    font-size: 0.95rem;
+    text-align: right;
+    color: var(--app-ink);
+}
+
+/* off is a normal choice, not an error: muted, not red */
+.settings-volume--off .settings-volume-icon,
+.settings-volume--off .settings-volume-value {
+    color: var(--app-muted);
+}
+
+.settings-volume--off input[type="range"] {
+    accent-color: var(--app-muted);
+    opacity: 0.6;
+}
