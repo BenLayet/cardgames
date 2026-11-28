@@ -94,3 +94,15 @@
     accent-color: var(--app-muted);
     opacity: 0.6;
 }
+
+/* a choice that is on or off */
+.settings-switch {
+    cursor: pointer;
+}
+
+.settings-switch input {
+    width: 1.4rem;
+    height: 1.4rem;
+    accent-color: var(--app-ruby);
+    cursor: pointer;
+}

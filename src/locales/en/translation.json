@@ -59,6 +59,8 @@
   "moves_one": "{{count}} move",
   "moves_other": "{{count}} moves",
   "undo": "Undo",
+  "showClock": "Show the clock",
+  "clock": "Time played: {{time}}",
   "records": {
     "title": "Records",
     "cardCount_one": "{{count}} card",
@@ -234,7 +236,7 @@
       },
       {
         "title": "Records",
-        "text": "Each won game is ranked among the ten best of its kind (number of cards and of suits), by moves and by time, of all time, over 30 days and over 7 days. The clock starts with the deal and runs only while the game is on screen. The trophy at the top shows the rankings; Reset clears them all."
+        "text": "Each won game is ranked among the ten best of its kind (number of cards and of suits), by moves and by time, of all time, over 30 days and over 7 days. The clock starts with the first move, shows at the bottom next to the moves, and runs only while the game is on screen. The trophy at the top shows the rankings; Reset clears them all."
       },
       {
         "title": "With a keyboard",

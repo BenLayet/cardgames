@@ -62,4 +62,15 @@ describe("settings", () => {
         expect(audioService.setSoundsVolume).toHaveBeenCalledWith(0);
         expect(settingsService.load().soundsVolume).toBe(0);
     });
+
+    it("shows the clock of Spider at first, hides it and remembers it", async () => {
+        const {store, settingsService} = setup();
+        expect(store.getValues("").showClock()).toBe(true);
+
+        await store.when({name: "setShowClockRequested", payload: false, statePath: []});
+
+        expect(store.getValues("").showClock()).toBe(false);
+        expect(settingsService.load().showClock).toBe(false);
+        expect(setup({showClock: false}).store.getValues("").showClock()).toBe(false);
+    });
 });

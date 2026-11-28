@@ -20,6 +20,7 @@ import {spiderRank} from "../../../../model/spider.model.ts";
 import {useCardPointer} from "./useCardPointer.ts";
 import {usePressRepeat} from "../../../../hooks/usePressRepeat.ts";
 import {SpiderPositions} from "./SpiderPositions.tsx";
+import {SpiderClock} from "./SpiderClock.tsx";
 
 // columns always have room for this many card heights, even on a short screen
 const MIN_COLUMN_ROOM = 2;
@@ -46,8 +47,8 @@ const suitColor = (suit: string | undefined) => suit === "H" || suit === "D" ? "
 const isDraggedElement = (element: HTMLElement) => element.classList.contains("spider-card--dragged");
 
 // barActions: what is added to the top bar; victory: what the victory says about the won game
-export const View = ({path = "", onBack, barActions, victory}: {
-    path?: string, onBack: () => void, barActions?: ReactNode, victory?: ReactNode,
+export const View = ({path = "", onBack, barActions, victory, showClock = false}: {
+    path?: string, onBack: () => void, barActions?: ReactNode, victory?: ReactNode, showClock?: boolean,
 }) => {
     const [v, d] = useSofter<GameContract>(path);
     const {t} = useTranslation();
@@ -209,7 +210,11 @@ export const View = ({path = "", onBack, barActions, victory}: {
             {v.hint?.kind === "none" && <span className="fst-italic">{t("noUsefulMove")}</span>}
             {v.hint?.kind === "emptyColumn" && <span className="fst-italic">{t("useEmptyColumn")}</span>}
             {v.selected === null && v.hint?.kind !== "none" && v.hint?.kind !== "emptyColumn" &&
-                <span className="text-nowrap">{t("moves", {count: v.moveCount})}</span>}
+                <span className="text-nowrap">
+                    {t("moves", {count: v.moveCount})}
+                    {/* from the first move, unless the game was started before the time was measured */}
+                    {showClock && v.isTimed && v.moveCount > 0 && !v.hasGameEnded && <> · <SpiderClock/></>}
+                </span>}
         </>}>
             {/* from the least used to the most used, Undo in the corner (CLAUDE.md §5) */}
             <button className="btn table-action" disabled={v.hasGameEnded} aria-haspopup="dialog"

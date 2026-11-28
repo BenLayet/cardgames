@@ -283,3 +283,21 @@ test("a won game is ranked among the records, which the trophy of the top bar sh
     await records.getByRole("button", {name: "Effacer", exact: true}).click();
     await expect(records.getByRole("listitem")).toHaveCount(0);
 });
+
+test("the clock shows from the first move, after the moves, and the settings hide it", async ({page}) => {
+    await page.addInitScript(() => {
+        localStorage.setItem("cardgames.settings", JSON.stringify({schemaVersion: 3, language: "fr"}));
+    });
+    await page.goto("/");
+    await page.getByText("Spider").first().click();
+    await page.getByRole("button", {name: "Commencer"}).click();
+    const status = page.getByRole("status");
+    await expect(status).toHaveText("0 coup");
+
+    await page.locator(".spider-stock").click();
+    await expect(status).toHaveText(/^1 coup · \d+:\d\d$/);
+
+    await page.getByRole("button", {name: "Réglages"}).click();
+    await page.getByRole("switch", {name: "Afficher le chrono"}).uncheck();
+    await expect(status).toHaveText("1 coup");
+});
