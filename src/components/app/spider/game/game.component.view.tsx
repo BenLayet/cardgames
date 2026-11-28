@@ -1,10 +1,11 @@
-import {useSofter} from "@softer-components/redux-adapter";
 import {useTranslation} from "react-i18next";
-import {type CSSProperties, type KeyboardEvent, type ReactNode, useEffect, useEffectEvent, useRef, useState} from "react";
+import {type CSSProperties, type KeyboardEvent, type ReactNode, useEffect, useEffectEvent, useMemo, useRef, useState} from "react";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faBookmark, faLightbulb, faRotateLeft} from "@fortawesome/free-solid-svg-icons";
 
-import type {GameContract} from "./game.component.ts";
+import type {SpiderGameStore} from "./game.component.store.ts";
+import {gameView} from "./game.component.selectors.ts";
+import {useStore} from "../../../../state/store.ts";
 import {CardView} from "../../../card/CardView.tsx";
 import {CompactCardView} from "../../../card/CompactCardView.tsx";
 import {CARD_RATIO, isCompactWidth} from "../../../card/card-size.ts";
@@ -46,18 +47,21 @@ const suitColor = (suit: string | undefined) => suit === "H" || suit === "D" ? "
 // a dragged card follows the pointer, it does not fly
 const isDraggedElement = (element: HTMLElement) => element.classList.contains("spider-card--dragged");
 
-// barActions: what is added to the top bar; victory: what the victory says about the won game
-export const View = ({path = "", onBack, barActions, victory, showClock = false}: {
-    path?: string, onBack: () => void, barActions?: ReactNode, victory?: ReactNode, showClock?: boolean,
+// barActions: what is added to the top bar; victory: what the victory says about the won game;
+// onPlayAgain: a new game with the same options; onMenu: back to the menu of the game
+export const Game = ({store, onBack, onPlayAgain, onMenu, barActions, victory, showClock = false}: {
+    store: SpiderGameStore, onBack: () => void, onPlayAgain: () => void, onMenu: () => void,
+    barActions?: ReactNode, victory?: ReactNode, showClock?: boolean,
 }) => {
-    const [v, d] = useSofter<GameContract>(path);
+    const state = useStore(store);
+    const v = useMemo(() => gameView(state), [state]);
     const {t} = useTranslation();
-    const undoPress = usePressRepeat(() => d.undoRequested(), v.canUndo, UNDO_REPEAT_MS);
+    const undoPress = usePressRepeat(() => store.undo(), v.canUndo, UNDO_REPEAT_MS);
     const [arePositionsOpen, setPositionsOpen] = useState(false);
     const pointer = useCardPointer(v.movableRunStarts, outcome => {
-        if (outcome.kind === "cardClicked") d.cardClicked(outcome.position);
-        if (outcome.kind === "columnClicked") d.columnClicked(outcome.column);
-        if (outcome.kind === "cardsDropped") d.cardsDropped(outcome.move);
+        if (outcome.kind === "cardClicked") store.cardClicked(outcome.position);
+        if (outcome.kind === "columnClicked") store.columnClicked(outcome.column);
+        if (outcome.kind === "cardsDropped") store.cardsDropped(outcome.move);
     });
     // the size of the cards and the height left below the top of the columns decide how the columns are laid out
     const columnsRef = useRef<HTMLDivElement>(null);
@@ -85,19 +89,19 @@ export const View = ({path = "", onBack, barActions, victory, showClock = false}
         const cardWidth = (measured?.cardHeight ?? 0) / CARD_RATIO;
         const {count, speed} = moment === "landed" ? LANDED_SPARKS : WHOLE_SPARKS;
         sparks.current?.burst({...at, color: suitColor(v.completed[sequence]), count, speed: cardWidth * speed});
-        if (moment === "whole") d.sequenceCelebrated();
+        if (moment === "whole") store.sequenceCelebrated();
     };
     const isCollecting = useCardFlight(tableRef, stockRef, {count: v.completed.length, slots: slotsRef, celebrate}, isDraggedElement);
     const Face = compact ? CompactCardView : CardView;
     // the victory shows once the last sequence has reached its place
     const isVictoryShown = v.hasGameEnded && !isCollecting;
-    const onVictoryShown = useEffectEvent(() => d.victoryShown());
+    const onVictoryShown = useEffectEvent(() => store.victoryShown());
     useEffect(() => {
         if (isVictoryShown) onVictoryShown();
     }, [isVictoryShown]);
     // the game is kept with its time when the application goes to the background, it may never come back
     const onHidden = useEffectEvent(() => {
-        if (document.hidden) d.gameHidden();
+        if (document.hidden) store.hidden();
     });
     useEffect(() => {
         document.addEventListener("visibilitychange", onHidden);
@@ -112,7 +116,7 @@ export const View = ({path = "", onBack, barActions, victory, showClock = false}
         action();
     };
     const onKeyDown = (event: KeyboardEvent) => {
-        if (event.key === "Escape" && v.selected !== null) d.columnClicked(v.selected.column);
+        if (event.key === "Escape" && v.selected !== null) store.columnClicked(v.selected.column);
     };
     // a card played with the keyboard keeps the focus where it goes, or the focus goes to the first card that can move
     const focusedCardId = useRef<number | null>(null);
@@ -127,7 +131,7 @@ export const View = ({path = "", onBack, barActions, victory, showClock = false}
 
     const onCardKey = (event: KeyboardEvent, cardId: number, position: { column: number, index: number }) => onPress(() => {
         focusedCardId.current = cardId;
-        d.cardClicked(position);
+        store.cardClicked(position);
     })(event);
 
     const isSelected = (column: number, index: number) =>
@@ -145,7 +149,7 @@ export const View = ({path = "", onBack, barActions, victory, showClock = false}
                         disabled={!v.canDealRow}
                         title={v.isDealBlocked ? t("dealBlocked") : t("dealRow", {count: v.stockRowCount})}
                         aria-label={v.isDealBlocked ? t("dealBlocked") : t("dealRow", {count: v.stockRowCount})}
-                        onClick={() => d.stockClicked()}>
+                        onClick={() => store.stockClicked()}>
                     {Array.from({length: v.stockRowCount}, (_, i) =>
                         <div key={i} className="spider-card spider-stock-card" style={{left: `${i * 6}px`}}>
                             <Face faceUp={false}/>
@@ -166,7 +170,7 @@ export const View = ({path = "", onBack, barActions, victory, showClock = false}
                             style={{"--column-height": offsets[offsets.length - 1] ?? 0} as CSSProperties}
                             {...(isFocusableColumn ? {
                                 tabIndex: 0, role: "button", "aria-label": t("emptyColumn", {number: columnIndex + 1}),
-                                onKeyDown: onPress(() => d.columnClicked(columnIndex)),
+                                onKeyDown: onPress(() => store.columnClicked(columnIndex)),
                             } : {})}>
                     {column.map((card, index) => {
                         const dragged = pointer.isDragged(columnIndex, index);
@@ -198,7 +202,7 @@ export const View = ({path = "", onBack, barActions, victory, showClock = false}
         </div>
         {/* over the whole screen, so that its points are those of the screen; over the cards flying to their place */}
         <div className="spider-sparks"><Sparks ref={sparks}/></div>
-        {isVictoryShown && <EndMessage onPlayAgain={() => d.playAgainRequested()} onMenu={() => d.menuRequested()}>
+        {isVictoryShown && <EndMessage onPlayAgain={() => onPlayAgain()} onMenu={() => onMenu()}>
             <Fireworks/>
             <h2>{t("victory")}</h2>
             {victory ?? <p className="fs-4">{t("moves", {count: v.moveCount})}</p>}
@@ -223,7 +227,7 @@ export const View = ({path = "", onBack, barActions, victory, showClock = false}
                 <span>{t("positions.button")}</span>
             </button>
             <button className="btn table-action" disabled={v.hasGameEnded}
-                    onClick={() => d.hintRequested()}>
+                    onClick={() => store.hint()}>
                 <FontAwesomeIcon icon={faLightbulb}/>
                 <span>{t("hint")}</span>
             </button>
@@ -233,12 +237,12 @@ export const View = ({path = "", onBack, barActions, victory, showClock = false}
             </button>
         </TableActions>
         {arePositionsOpen && <SpiderPositions positions={v.positions} replaced={v.replacedPosition}
-                                              onSave={() => d.positionSaveRequested(Date.now())}
+                                              onSave={() => store.savePosition(Date.now())}
                                               onRestore={index => {
                                                   setPositionsOpen(false);
-                                                  d.positionRestoreRequested(index);
+                                                  store.restorePosition(index);
                                               }}
-                                              onDelete={index => d.positionDeleted(index)}
+                                              onDelete={index => store.deletePosition(index)}
                                               onClose={() => setPositionsOpen(false)}/>}
     </div>;
 };

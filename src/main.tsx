@@ -1,16 +1,14 @@
-import {configureSofterStore} from "@softer-components/redux-adapter";
 import {StrictMode} from "react";
 import {createRoot} from "react-dom/client";
-import {Provider} from "react-redux";
 
-import {appDef} from "./components/app";
+import {AppStore} from "./components/app/app.component.store.ts";
 import "./style/style.css";
 import AppShell from "./AppShell.tsx";
 import {appUpdateService, configuration} from "./configuration.tsx";
 import {AppUpdateContext} from "./components/navigation/useAppUpdate.ts";
 import {StopwatchContext} from "./components/app/spider/game/stopwatch-context.ts";
 
-export const store = configureSofterStore(appDef(configuration));
+const store = new AppStore(configuration);
 const container = document.getElementById("root");
 
 if (container) {
@@ -18,13 +16,11 @@ if (container) {
 
     root.render(
         <StrictMode>
-            <Provider store={store}>
-                <AppUpdateContext value={appUpdateService}>
-                    <StopwatchContext value={configuration.stopwatchService}>
-                        <AppShell/>
-                    </StopwatchContext>
-                </AppUpdateContext>
-            </Provider>
+            <AppUpdateContext value={appUpdateService}>
+                <StopwatchContext value={configuration.stopwatchService}>
+                    <AppShell store={store}/>
+                </StopwatchContext>
+            </AppUpdateContext>
         </StrictMode>,
     );
 } else {

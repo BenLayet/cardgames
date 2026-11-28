@@ -1,13 +1,13 @@
-import {useSofter} from "@softer-components/redux-adapter";
 import type {CSSProperties, KeyboardEvent, ReactNode} from "react";
 import {useTranslation} from "react-i18next";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faPlay, faRobot} from "@fortawesome/free-solid-svg-icons";
 
-import type {SetupContract} from "./setup.component.ts";
+import type {SetupStore} from "./setup.component.store.ts";
+import {useStore} from "../../../state/store.ts";
 import {AppBar} from "../../navigation/AppBar.tsx";
 import {hasRules} from "../../navigation/rules.ts";
-import {MAX_NAME_LENGTH} from "./setup.component.state.ts";
+import {MAX_NAME_LENGTH, setupView} from "./setup.component.state.ts";
 import type {OptionHint as OptionHintKey} from "../../../model/games.model.ts";
 
 const SUIT_SYMBOLS = "♠♥♦♣";
@@ -29,14 +29,16 @@ const onNameEnter = (event: KeyboardEvent<HTMLInputElement>) => {
     else event.currentTarget.blur();
 };
 
-// barActions: what the game adds to the top bar, between the rules and the settings
-export const View = ({path = "", onResume, barActions}: { path?: string, onResume?: () => void, barActions?: ReactNode }) => {
-    const [v, d] = useSofter<SetupContract>(path);
+// onStart: a new game with these choices; barActions: what the game adds to the top bar, between the rules and the settings
+export const Setup = ({store, onBack, onStart, onResume, barActions}: {
+    store: SetupStore, onBack: () => void, onStart: () => void, onResume?: () => void, barActions?: ReactNode,
+}) => {
+    const v = setupView(useStore(store));
     const {t} = useTranslation();
     const suitCountLabel = (count: number, hint: OptionHintKey | null) =>
         [t("suitCountOption", {count}), hint && t(`optionHints.${hint}`)].filter(Boolean).join(", ");
     return (<div className="setup vstack position-relative">
-            <AppBar title={t(`games.${v.gameId}`)} level={1} onBack={() => d.backRequested()}
+            <AppBar title={t(`games.${v.gameId}`)} level={1} onBack={() => onBack()}
                     rulesOf={hasRules(v.gameId) ? v.gameId : undefined} actions={barActions}/>
             <div className="setup-body vstack align-items-center">
                 <div className="setup-options d-flex flex-column text-center">
@@ -49,7 +51,7 @@ export const View = ({path = "", onResume, barActions}: { path?: string, onResum
                                 className="btn btn-choice text-nowrap"
                                 aria-pressed={v.humanCount === count}
                                 aria-label={count === 1 ? t("soloHint") : t("playerCount", {count})}
-                                onClick={() => d.setPlayersRequested(count)}>
+                                onClick={() => store.setPlayers(count)}>
                                 {count === 1 ? <><FontAwesomeIcon icon={faRobot}/> {t("solo")}</> : count}
                             </button>)}
                         </div>
@@ -67,7 +69,7 @@ export const View = ({path = "", onResume, barActions}: { path?: string, onResum
                                            autoComplete="off"
                                            enterKeyHint={index < v.seats.length - 1 ? "next" : "done"}
                                            onKeyDown={onNameEnter}
-                                           onChange={event => d.renamePlayerRequested({index, name: event.target.value})}/>
+                                           onChange={event => store.renamePlayer(index, event.target.value)}/>
                                 </div>)}
                             </div>}
                     </div>}
@@ -79,7 +81,7 @@ export const View = ({path = "", onResume, barActions}: { path?: string, onResum
                                     className="btn btn-choice px-3"
                                     disabled={!v.availableCardCounts[index]}
                                     aria-pressed={v.cardCount === option}
-                                    onClick={() => d.setCardCountRequested(option)}>
+                                    onClick={() => store.setCardCount(option)}>
                                     {option}
                                     <OptionHint hint={v.cardCountHints[index]}/>
                                 </button>
@@ -101,7 +103,7 @@ export const View = ({path = "", onResume, barActions}: { path?: string, onResum
                                     aria-pressed={v.suitCount === option}
                                     aria-label={suitCountLabel(option, v.suitCountHints[index])}
                                     title={suitCountLabel(option, v.suitCountHints[index])}
-                                    onClick={() => d.setSuitCountRequested(option)}>
+                                    onClick={() => store.setSuitCount(option)}>
                                     {SUIT_SYMBOLS.slice(0, option)}
                                     <OptionHint hint={v.suitCountHints[index]}/>
                                 </button>
@@ -115,11 +117,11 @@ export const View = ({path = "", onResume, barActions}: { path?: string, onResum
                             <button onClick={onResume} className="btn btn-lg btn-primary text-nowrap">
                                 <FontAwesomeIcon icon={faPlay}/> {t("resumeGame")}
                             </button>
-                            <button onClick={() => d.startGameRequested()} className="btn btn-lg btn-outline-primary">
+                            <button onClick={() => onStart()} className="btn btn-lg btn-outline-primary">
                                 {t("newGame")}
                             </button>
                         </>
-                        : <button onClick={() => d.startGameRequested()} className="btn btn-lg btn-primary">
+                        : <button onClick={() => onStart()} className="btn btn-lg btn-primary">
                             {t("start")}
                         </button>}
                 </div>
