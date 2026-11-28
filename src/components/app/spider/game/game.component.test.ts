@@ -392,10 +392,15 @@ describe("spider game", () => {
             await deal([cards(...SEQUENCE_WITHOUT_ACE), cards("AS"), ...NO_OTHER_CARDS], {completed});
         };
 
-        it("measures the time from the deal, saves it with the game, and stops it when the game is won", async () => {
+        it("measures the time from the first move, saves it with the game, and stops it when the game is won", async () => {
             await dealAlmostWon();
-            stopwatchService.play(30_000);
+            // the player looks at the cards before the first move
+            stopwatchService.play(20_000);
+            expect(stopwatchService.isRunning()).toBe(false);
             await store.when(event("cardsDropped", {from: {column: 1, index: 0}, to: 2}));
+            expect(stopwatchService.isRunning()).toBe(true);
+            stopwatchService.play(30_000);
+            await store.when(event("gameHidden"));
             expect(spiderSaveService.load(ONE_SUIT)?.elapsedMs).toBe(30_000);
 
             stopwatchService.play(12_000);
@@ -440,6 +445,17 @@ describe("spider game", () => {
             await store.when(event("cardsDropped", {from: {column: 2, index: 0}, to: 0}));
 
             expect(values().win()?.elapsedMs).toBeNull();
+        });
+
+        it("starts the clock at the first move of a resumed game that had none", async () => {
+            await dealAlmostWon();
+            await store.when(event("positionSaveRequested", 1000));
+            await store.when(event("restoreRequested", ONE_SUIT));
+            expect(stopwatchService.isRunning()).toBe(false);
+
+            await store.when(event("positionRestoreRequested", 0));
+
+            expect(stopwatchService.isRunning()).toBe(true);
         });
     });
 });

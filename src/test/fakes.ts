@@ -80,6 +80,10 @@ export const fakeStopwatchService = () => {
         pause: vi.fn(() => {
             isRunning = false;
         }),
+        reset: vi.fn(() => {
+            elapsed = 0;
+            isRunning = false;
+        }),
         elapsedMs: () => elapsed,
         isRunning: () => isRunning,
         // time played while it runs

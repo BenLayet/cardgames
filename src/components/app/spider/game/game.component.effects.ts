@@ -35,14 +35,18 @@ export const effects = ({audioService, spiderSaveService, clockService, stopwatc
             gameSaved();
         }
     };
+    // the first move starts the clock
+    const startOnFirstMove = (moveCount: number) => {
+        if (moveCount === 1) stopwatchService.start(0);
+    };
     return {
         // picking the deal is random, so it happens here and not in the updaters
         dealRequested: ({dealCompleted}, {payload: {suitCount, cardCount}}) => {
             dealCompleted(dealSeededTable({suitCount, cardCount}, pickSolvableSeed({suitCount, cardCount})));
         },
-        // the time is measured from the deal
+        // the time is measured from the first move, not from the deal
         dealCompleted: ({gameSaved}, {values}) => {
-            stopwatchService.start(0);
+            stopwatchService.reset();
             save(gameSaved, values);
         },
         restoreRequested: ({gameRestored}, {payload: variant}) => {
@@ -50,13 +54,18 @@ export const effects = ({audioService, spiderSaveService, clockService, stopwatc
             if (saved === null) return;
             gameRestored(saved);
         },
-        gameRestored: (_, {payload}) => stopwatchService.start(payload.elapsedMs ?? 0),
+        gameRestored: (_, {payload}) => {
+            if (payload.moveCount > 0) stopwatchService.start(payload.elapsedMs ?? 0);
+            else stopwatchService.reset();
+        },
         cardsMoved: ({gameSaved}, {values}) => {
             audioService.playCardSlide();
+            startOnFirstMove(values.moveCount());
             save(gameSaved, values);
         },
         rowDealt: ({gameSaved}, {values}) => {
             audioService.playCardSlide();
+            startOnFirstMove(values.moveCount());
             save(gameSaved, values);
         },
         sequencesCollected: ({gameSaved}, {values}) => save(gameSaved, values),
@@ -67,6 +76,7 @@ export const effects = ({audioService, spiderSaveService, clockService, stopwatc
         positionSaveRequested: ({gameSaved}, {values}) => save(gameSaved, values),
         positionRestored: ({gameSaved}, {values}) => {
             audioService.playCardSlide();
+            startOnFirstMove(values.moveCount());
             save(gameSaved, values);
         },
         positionDeleted: ({gameSaved}, {values}) => save(gameSaved, values),
