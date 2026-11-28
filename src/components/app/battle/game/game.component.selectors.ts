@@ -1,5 +1,4 @@
 import type {SavedBattleGame} from "../../../../services/battle-save.service.ts";
-import type {ExtractComponentValuesContract, Selectors} from "@softer-components/types";
 
 import type {BattleStackLocation, State} from "./game.component.state.ts";
 import type {Card, CardWithPlacement} from "../../../../model/deck.model.ts";
@@ -7,12 +6,8 @@ import {TILT_DEG} from "./game.component.layout.ts";
 import {
     areCardsOnTable,
     cardCount,
-    gameWinner,
-    haveAllContendersPlayed,
-    isGameOver,
     isInGame,
     isTopLayerHidden,
-    roundLeader,
 } from "./game.component.rules.ts";
 
 // a battle is going on: more than one player is tied, and the round has no winner yet
@@ -40,14 +35,14 @@ const cardsWithLocation = (state: State): CardWithPlacement<BattleStackLocation>
 
 // the card that won the round, while it is on the table: the face up card on top of the winner's stack,
 // as long as no layer has been collected (the winner laid one card, then two more for each battle)
-const winningCard = (state: State): Card | null => {
+export const winningCard = (state: State): Card | null => {
     if (state.roundWinner === null) return null;
     const {played, playedUp} = state.seats[state.roundWinner];
     const top = played.length - 1;
     return top === 2 * state.battleCount && playedUp[top] ? played[top] : null;
 };
 
-const savedGame = (state: State): SavedBattleGame => ({
+export const savedGame = (state: State): SavedBattleGame => ({
     seats: state.seats.map(({pile, played, playedUp, rank, eliminatedRound}) => ({pile, played, playedUp, rank, eliminatedRound})),
     contenders: state.contenders,
     step: state.step,
@@ -76,7 +71,7 @@ export type SeatView = {
     rank: number | null,
     eliminatedRound: number | null,
 };
-const seatViews = (state: State): SeatView[] => state.seats.map((seat, index) => ({
+export const seatViews = (state: State): SeatView[] => state.seats.map((seat, index) => ({
     name: state.isSolo ? null : state.playerNames[index] ?? null,
     cardCount: cardCount(seat),
     canPlay: seat.canPlay,
@@ -88,54 +83,43 @@ const seatViews = (state: State): SeatView[] => state.seats.map((seat, index) =>
     eliminatedRound: seat.eliminatedRound,
 }));
 
-export const selectors = {
-    seatCount: (state: State) => state.seats.length,
-    seats: seatViews,
-    canPlay: (state: State) => state.seats.map(seat => seat.canPlay),
-    haveAllPlayed: haveAllContendersPlayed,
-    // the cards are turned over once every contender has laid a face up card
-    shouldCardsBeShown: (state: State) => haveAllContendersPlayed(state) && state.step === "up",
-    // after the face down cards of a battle, nothing is shown: the face up cards come next
-    isFaceDownStep: (state: State) => state.step === "down",
-    hasRoundLeader: (state: State) => roundLeader(state) !== null,
-    // the other players of a battle have no card left
-    isBattleWonByDefault: (state: State) => state.step === "down" && state.contenders.length === 1 && state.roundWinner === null && areCardsOnTable(state),
-    // no player of a battle has a card left
-    isBattleLostByAll: (state: State) => state.step === "down" && state.contenders.length === 0 && areCardsOnTable(state),
-    // the round is won: the players send the cards to the winner layer by layer, turning over a face down layer first
-    canRevealHiddenCards: (state: State) => isWaitingForCollection(state) && isTopLayerHidden(state),
-    canCollectCards: (state: State) => isWaitingForCollection(state) && !isTopLayerHidden(state),
-    // which step of the collection the table waits for: it changes with each step done, by a tap or on its own
-    collectionStep: (state: State) => [
-        state.roundNumber,
-        state.seats.reduce((count, seat) => count + seat.played.length, 0),
-        state.seats.reduce((count, seat) => count + seat.playedUp.filter(up => !up).length, 0),
-    ].join(":"),
-    isGameOver,
-    hasGameWinner: (state: State) => gameWinner(state) !== null,
+// the round is won: the players send the cards to the winner layer by layer, turning over a face down layer first
+export const canRevealHiddenCards = (state: State) => isWaitingForCollection(state) && isTopLayerHidden(state);
+export const canCollectCards = (state: State) => isWaitingForCollection(state) && !isTopLayerHidden(state);
+// which step of the collection the table waits for: it changes with each step done, by a tap or on its own
+export const collectionStep = (state: State) => [
+    state.roundNumber,
+    state.seats.reduce((count, seat) => count + seat.played.length, 0),
+    state.seats.reduce((count, seat) => count + seat.playedUp.filter(up => !up).length, 0),
+].join(":");
+
+// What the table shows, read from the state of the game
+export const tableView = (state: State) => ({
+    seatCount: state.seats.length,
+    seats: seatViews(state),
+    canPlay: state.seats.map(seat => seat.canPlay),
+    canRevealHiddenCards: canRevealHiddenCards(state),
+    canCollectCards: canCollectCards(state),
     // the seat of the winner once the game has ended, null on a tie
-    gameWinner: (state: State) => {
+    gameWinner: (() => {
         const winners = state.seats.flatMap((seat, index) => seat.rank === 1 ? [index] : []);
         return state.gameEnded && winners.length === 1 ? winners[0] : null;
-    },
-    isTiedGame: (state: State) => state.gameEnded && state.seats.filter(seat => seat.rank === 1).length !== 1,
+    })(),
+    isTiedGame: state.gameEnded && state.seats.filter(seat => seat.rank === 1).length !== 1,
     // the seats from the first place to the last, those sharing a place in the order of the table
-    ranking: (state: State) => state.seats.map((_, index) => index)
+    ranking: state.seats.map((_, index) => index)
         .sort((a, b) => (state.seats[a].rank ?? 0) - (state.seats[b].rank ?? 0) || a - b),
-    hasGameEnded: (state: State) => state.gameEnded,
-    battleCount: (state: State) => isBattleGoingOn(state) ? state.battleCount : 0,
-    cardsWithLocation,
-    isSolo: (state: State) => state.isSolo,
-    isRestored: (state: State) => state.isRestored,
-    playerNames: (state: State) => state.playerNames,
-    roundWinner: (state: State) => state.roundWinner,
-    winningCard,
-    lastRoundWinner: (state: State) => state.lastRoundWinner,
-    lastWonCount: (state: State) => state.lastWonCount,
-    roundNumber: (state: State) => state.roundNumber,
-    areCardsOnTable,
-    hasPlayed: (state: State) => state.hasPlayed,
-    savedGame,
-    variant: (state: State) => state.variant,
-} satisfies Selectors<State>;
-export type Values = ExtractComponentValuesContract<typeof selectors>;
+    hasGameEnded: state.gameEnded,
+    battleCount: isBattleGoingOn(state) ? state.battleCount : 0,
+    cardsWithLocation: cardsWithLocation(state),
+    isSolo: state.isSolo,
+    isRestored: state.isRestored,
+    roundWinner: state.roundWinner,
+    winningCard: winningCard(state),
+    lastRoundWinner: state.lastRoundWinner,
+    lastWonCount: state.lastWonCount,
+    roundNumber: state.roundNumber,
+    areCardsOnTable: areCardsOnTable(state),
+    hasPlayed: state.hasPlayed,
+});
+export type TableView = ReturnType<typeof tableView>;

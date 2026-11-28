@@ -1,10 +1,10 @@
-import {useSofter} from "@softer-components/redux-adapter";
 import {type CSSProperties, type KeyboardEvent, type PointerEvent, useEffect, useEffectEvent, useMemo, useRef} from "react";
 import {useTranslation} from "react-i18next";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faRobot} from "@fortawesome/free-solid-svg-icons";
 
-import type {GameContract} from "./game.component.ts";
+import type {BattleGameStore} from "./game.component.store.ts";
+import {useStore} from "../../../../state/store.ts";
 import {useMeasure} from "../../../../hooks/useMeasure.ts";
 import {AnimatedCardView, type Coordinates, type LayoutState} from "../../../card/AnimatedCardView.tsx";
 import {LANDED_MS, RAISE} from "../../../card/card-motion.ts";
@@ -17,7 +17,7 @@ import {EndMessage} from "../../../end-message/EndMessage.tsx";
 import {TableActions} from "../../../navigation/TableActions.tsx";
 import {isCompactWidth} from "../../../card/card-size.ts";
 import {landingPoint, nearestSeat, playerKeys, type TableLayout, tableLayout} from "./game.component.layout.ts";
-import type {SeatView} from "./game.component.selectors.ts";
+import {type SeatView, tableView} from "./game.component.selectors.ts";
 
 
 // the cards are dealt one after the other, to each player in turn
@@ -29,14 +29,18 @@ const dealDelayMs = (seatCount: number) => ({stackLocation, index}: CardPlacemen
 const WIN_SPARKS = {count: 70, speed: 0.045};
 const LANDING_SPARKS = {count: 50, speed: 0.04};
 
-export const View = ({path = ""}) => {
-    const [v] = useSofter<GameContract>(path);
+// onPlayAgain: a new game with the same options; onMenu: back to the menu of the game
+type GameProps = { store: BattleGameStore, onPlayAgain: () => void, onMenu: () => void };
+
+export const Game = (props: GameProps) => {
+    const {seats} = useStore(props.store);
     // the table is laid out again for another number of players
-    return <Table key={v.seatCount} path={path}/>;
+    return <Table key={seats.length} {...props}/>;
 };
 
-const Table = ({path}: { path: string }) => {
-    const [v, d] = useSofter<GameContract>(path);
+const Table = ({store, onPlayAgain, onMenu}: GameProps) => {
+    const state = useStore(store);
+    const v = useMemo(() => tableView(state), [state]);
     const {t} = useTranslation();
     const tableRef = useRef<HTMLDivElement>(null);
     const size = useMeasure(() => {
@@ -104,30 +108,30 @@ const Table = ({path}: { path: string }) => {
     // (a click is not fired when two fingers touch the screen together)
     const onTableClicked = (event: PointerEvent<HTMLDivElement>) => {
         if (v.isSolo || !layout) {
-            d.playerClicked(0);
+            store.playerClicked(0);
             return;
         }
         const table = event.currentTarget.getBoundingClientRect();
         const seat = nearestSeat(layout, humanSeats, {x: event.clientX - table.left, y: event.clientY - table.top});
-        if (seat !== null) d.playerClicked(seat);
+        if (seat !== null) store.playerClicked(seat);
     };
     // with the keyboard: Enter or Space on a pile plays it; between humans, each one also has a key
     const onPileKey = (seat: number) => (event: KeyboardEvent) => {
         if (event.key !== "Enter" && event.key !== " ") return;
         event.preventDefault();
-        d.playerClicked(seat);
+        store.playerClicked(seat);
     };
     const onKey = useEffectEvent((event: globalThis.KeyboardEvent) => {
         if (v.hasGameEnded || event.repeat || event.defaultPrevented || event.target instanceof HTMLInputElement) return;
         // once a round is won, Space, Enter or a player's key turns over the hidden cards or collects the top layer
         if ((v.canRevealHiddenCards || v.canCollectCards) && (event.key === " " || event.key === "Enter")) {
             event.preventDefault();
-            d.playerClicked(0);
+            store.playerClicked(0);
             return;
         }
         if (v.isSolo) return;
         const seat = playerKeys(v.seatCount).indexOf(event.key.toLowerCase());
-        if (seat >= 0 && seat < v.seatCount) d.playerClicked(seat);
+        if (seat >= 0 && seat < v.seatCount) store.playerClicked(seat);
     });
     useEffect(() => {
         const listener = (event: globalThis.KeyboardEvent) => onKey(event);
@@ -241,7 +245,7 @@ const Table = ({path}: { path: string }) => {
             <Sparks ref={sparks} className="battle-sparks"/>
         </div>
         <TableActions status={status()}/>
-        {v.hasGameEnded && <EndMessage onPlayAgain={() => d.playAgainRequested()} onMenu={() => d.menuRequested()}>
+        {v.hasGameEnded && <EndMessage onPlayAgain={() => onPlayAgain()} onMenu={() => onMenu()}>
             {v.isSolo && v.gameWinner === 0 && <>
                 <Fireworks/>
                 <h2>{t("battleEnd.youWon")}</h2>

@@ -48,3 +48,9 @@ export const gameWinner = (state: State): number | null => {
     const left = seatsInGame(state);
     return left.length === 1 ? left[0] : null;
 };
+
+// the other players of a battle have no card left
+export const isBattleWonByDefault = (state: State) =>
+    state.step === "down" && state.contenders.length === 1 && state.roundWinner === null && areCardsOnTable(state);
+// no player of a battle has a card left
+export const isBattleLostByAll = (state: State) => state.step === "down" && state.contenders.length === 0 && areCardsOnTable(state);

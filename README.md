@@ -11,7 +11,7 @@ Features: a setup screen per game (for Battle: Solo against the computer or 2 to
 
 - [React 19](https://react.dev/) and TypeScript
 - [Vite](https://vite.dev/) for dev server and build, [Vitest](https://vitest.dev/) for tests
-- [softer-components](https://www.npmjs.com/package/@softer-components/types) on top of Redux for state (components are split into state, updaters, effects, selectors and views)
+- no state library: each screen and game keeps its state in a small store (`src/state/store.ts`), a class whose methods change the state and do the side effects (saves, sounds, timers) through the services; React reads it with `useSyncExternalStore`. The rules and what a view shows are pure functions of the state
 - [i18next](https://www.i18next.com/) / react-i18next for translations
 - the browser's Web Animations API for card animations, without a library (see `docs/ANIMATIONS.md`)
 - [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) for the manifest and service worker
@@ -47,7 +47,8 @@ The solver does not win every deal that can be won. When the lists were made, it
 ```
 src/
   components/
-    app/              root component, settings
+    app/              root component, settings; each part has its store (*.store.ts), its view (*.view.tsx),
+                      and, for the games, its state, steps and what the view shows (selectors)
       home/           list of games
       setup/          setup screen shared by every game
       battle/         battle flow: setup, game
@@ -55,6 +56,7 @@ src/
     card/             card views and animation
     fireworks/, tomatoes/  end-of-game effects
   model/              deck creation, card values, game registry, spider rules
+  state/              the store that screens and games keep their state in, and its React hook
   services/           service interfaces (audio, language, scheduler, settings)
   adapters/           browser implementations of those services
   configuration.tsx   wires adapters into the app

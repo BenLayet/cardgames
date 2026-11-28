@@ -33,7 +33,7 @@ export default defineConfig([
             '@typescript-eslint/restrict-template-expressions': ['error', {allowNumber: true}],
             // allows short arrow functions such as () => audioService.playCardSlide()
             '@typescript-eslint/no-confusing-void-expression': ['error', {ignoreArrowShorthand: true}],
-            // softer-components contracts must be type aliases: an interface has no implicit index signature
+            // object types are written as type aliases, like every other type
             '@typescript-eslint/consistent-type-definitions': 'off',
         },
     },

@@ -6,7 +6,7 @@ position, face up or down). The view turns that into positions on screen, and th
 (`element.animate`) moves each card from where it is to where it should be. No animation library is used.
 
 ```
-action → updater changes the stacks → cardsWithLocation selector → AnimatedCardView → element.animate(...)
+action → a step changes the stacks → cardsWithLocation → AnimatedCardView → element.animate(...)
 ```
 
 ## Card movements in Battle
@@ -15,7 +15,7 @@ action → updater changes the stacks → cardsWithLocation selector → Animate
 
 `src/components/app/battle/game/game.component.selectors.ts`
 
-The `cardsWithLocation` selector lists every card on the table with a `CardPlacement`
+`cardsWithLocation` lists every card on the table with a `CardPlacement`
 (defined in `src/model/deck.model.ts`):
 
 | Field           | Meaning                                                                        |
@@ -110,9 +110,9 @@ for reduced motion.
 
 ## Timing of a round
 
-`src/components/app/battle/game/game.component.timings.ts` and `game.component.effects.ts`
+`src/components/app/battle/game/game.component.timings.ts` and `game.component.store.ts`
 
-The pauses between the steps of a round are delays in effects, not animation callbacks.
+The pauses between the steps of a round are delays scheduled by the game store, not animation callbacks.
 `DELAYS_MS` holds them:
 
 | Delay               | Value   | Between                                                      |
@@ -155,16 +155,16 @@ for each new battle and the keyframes play again.
 
 ## Adding a movement
 
-1. Change the state so the card is in another stack (or at another index) in an updater.
+1. Change the state so the card is in another stack (or at another index) in a step (`game.component.steps.ts`).
    `cardsWithLocation` and `AnimatedCardView` move it with no other change.
-2. For a new stack: add it to `StackLocation` (`deck.model.ts`) and to `cardsWithLocation` (selectors),
+2. For a new stack: add it to `StackLocation` (`deck.model.ts`) and to `cardsWithLocation` (`game.component.selectors.ts`),
    and give it a place in `tableLayout` and in the `LayoutState` built by the view.
-3. If the next step must wait for the movement, schedule it in an effect with a new entry
+3. If the next step must wait for the movement, schedule it in the game store with a new entry
    in `DELAYS_MS`.
 
 ## Debugging
 
-1. Redux DevTools (the store is a Redux store, from `configureSofterStore`): is the card in the expected stack after the action?
+1. The state of the game store (`store.getState()`, or the `Game` component in React DevTools): is the card in the expected stack after the action?
 2. `cardsWithLocation`: does the card have the expected `stackLocation` and `index`?
 3. React DevTools: is `layoutState` measured (not null) and are the stack coordinates set?
 4. Browser DevTools: does the card's `transform` change when the placement changes?

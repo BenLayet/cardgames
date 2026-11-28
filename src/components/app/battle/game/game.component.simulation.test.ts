@@ -1,7 +1,7 @@
 import {describe, expect, it} from "vitest";
 
 import {NEVER_ENDING_ROUNDS, simulateGame} from "./game.component.simulation.ts";
-import {dealPlayableGame} from "./game.component.effects.ts";
+import {dealPlayableGame} from "./game.component.store.ts";
 import {type Card, seededRandom} from "../../../../model/deck.model.ts";
 
 describe("Bataille played in memory before the deal", () => {
