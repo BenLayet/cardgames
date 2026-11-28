@@ -8,6 +8,7 @@ import "./style/style.css";
 import AppShell from "./AppShell.tsx";
 import {appUpdateService, configuration} from "./configuration.tsx";
 import {AppUpdateContext} from "./components/navigation/useAppUpdate.ts";
+import {StopwatchContext} from "./components/app/spider/game/stopwatch-context.ts";
 
 export const store = configureSofterStore(appDef(configuration));
 const container = document.getElementById("root");
@@ -19,7 +20,9 @@ if (container) {
         <StrictMode>
             <Provider store={store}>
                 <AppUpdateContext value={appUpdateService}>
-                    <AppShell/>
+                    <StopwatchContext value={configuration.stopwatchService}>
+                        <AppShell/>
+                    </StopwatchContext>
                 </AppUpdateContext>
             </Provider>
         </StrictMode>,

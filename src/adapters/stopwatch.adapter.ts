@@ -32,6 +32,12 @@ export class PageStopwatchAdapter implements StopwatchService {
         this.isRunning = false;
     }
 
+    reset(): void {
+        this.counted = 0;
+        this.since = null;
+        this.isRunning = false;
+    }
+
     elapsedMs(): number {
         return Math.round(this.counted + (this.since === null ? 0 : this.clock() - this.since));
     }

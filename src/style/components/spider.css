@@ -405,3 +405,9 @@
     background: var(--app-ink);
     border-color: var(--app-muted);
 }
+
+/* the time played, after the move count in the status line, more discreet than it */
+.spider-clock {
+    color: var(--app-muted);
+    font-variant-numeric: tabular-nums;
+}

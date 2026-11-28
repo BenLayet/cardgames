@@ -59,6 +59,8 @@
   "moves_one": "{{count}} coup",
   "moves_other": "{{count}} coups",
   "undo": "Annuler",
+  "showClock": "Afficher le chrono",
+  "clock": "Temps de jeu\u00a0: {{time}}",
   "records": {
     "title": "Records",
     "cardCount_one": "{{count}} carte",
@@ -234,7 +236,7 @@
       },
       {
         "title": "Records",
-        "text": "Chaque partie gagnée est classée parmi les dix meilleures de son type (nombre de cartes et de couleurs), en coups et en temps, depuis toujours, sur 30 jours et sur 7 jours. Le chrono part à la distribution et ne tourne que quand la partie est à l'écran. Le trophée en haut montre les classements\u00a0; « Réinitialiser » les efface tous."
+        "text": "Chaque partie gagnée est classée parmi les dix meilleures de son type (nombre de cartes et de couleurs), en coups et en temps, depuis toujours, sur 30 jours et sur 7 jours. Le chrono part au premier coup, s'affiche en bas à côté des coups, et ne tourne que quand la partie est à l'écran. Le trophée en haut montre les classements\u00a0; « Réinitialiser » les efface tous."
       },
       {
         "title": "Au clavier",
