@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import {defineConfig, globalIgnores} from 'eslint/config'
 
 export default defineConfig([
-    globalIgnores(['dist']),
+    globalIgnores(['**/dist']),
     {
         files: ['**/*.{ts,tsx}'],
         extends: [
@@ -22,8 +22,8 @@ export default defineConfig([
             parserOptions: {
                 // the type-checked rules need the TypeScript project
                 projectService: {
-                    // vite.config.ts is outside the src folder covered by tsconfig.json, the scripts and e2e have their own
-                    allowDefaultProject: ['vite.config.ts'],
+                    // the Vite and Vitest configurations are outside the src folders covered by tsconfig.json, the scripts and e2e have their own
+                    allowDefaultProject: ['apps/shell/vite.config.ts', 'vitest.config.ts'],
                 },
                 tsconfigRootDir: import.meta.dirname,
             },
@@ -39,7 +39,7 @@ export default defineConfig([
     },
     {
         // the scripts and the end-to-end tests run with Node.js
-        files: ['scripts/**/*.ts', 'e2e/**/*.ts'],
+        files: ['**/scripts/**/*.ts', 'e2e/**/*.ts', '**/vite.config.ts', 'vitest.config.ts'],
         languageOptions: {globals: globals.node},
     },
 ])

@@ -1,0 +1,17 @@
+{
+  "name": "@cardgames/memory",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Memory: its pure domain (rules), its saves and its React ui.",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "dependencies": {
+    "@cardgames/game-api": "workspace:*",
+    "@cardgames/cards": "workspace:*",
+    "@cardgames/table-kit": "workspace:*",
+    "react": "^19.2.0",
+    "react-i18next": "^16.5.4"
+  }
+}

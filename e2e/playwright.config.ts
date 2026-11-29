@@ -19,8 +19,8 @@ export default defineConfig({
     ],
     webServer: {
         command: `pnpm exec vite --port ${PORT} --strictPort`,
-        // the application is at the root of the repository, next to this folder
-        cwd: "..",
+        // the application is in apps/shell
+        cwd: "../apps/shell",
         url: `http://localhost:${PORT}`,
         reuseExistingServer: !process.env.CI,
     },
