@@ -7,10 +7,11 @@ import {View} from "./app.component.view";
 import {stateUpdaters} from "./app.component.updaters";
 import {eventForwarders} from "./app.component.forwarders";
 import {battleDef, type BattleDependencies} from "./battle";
+import {memoryDef, type MemoryDependencies} from "./memory";
 import {settingsDef, type SettingsDependencies} from "./settings";
 import {spiderDef, type SpiderDependencies} from "./spider";
 
-export type AppDependencies = BattleDependencies & SettingsDependencies & SpiderDependencies;
+export type AppDependencies = BattleDependencies & MemoryDependencies & SettingsDependencies & SpiderDependencies;
 export const appDef = (dependencies: AppDependencies): ComponentDef<Contract, State> => ({
     initialState,
     selectors,
@@ -20,6 +21,7 @@ export const appDef = (dependencies: AppDependencies): ComponentDef<Contract, St
     config: {
         childrenDefs: {
             battle: battleDef(dependencies),
+            memory: memoryDef(dependencies),
             settings: settingsDef(dependencies),
             spider: spiderDef(dependencies),
         },

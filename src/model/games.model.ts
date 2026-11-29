@@ -1,8 +1,9 @@
 import {CARD_COUNT_OPTIONS, SUIT_COUNT_OPTIONS, unavailableSuitCounts} from "./spider.model.ts";
+import {MEMORY_CARD_COUNTS} from "./memory.model.ts";
 
 export type SeatKind = "human" | "computer";
 
-export const GAME_IDS = ["bataille", "batailleCorse", "spider", "crapette", "pouilleux"] as const;
+export const GAME_IDS = ["bataille", "memory", "batailleCorse", "spider", "crapette", "pouilleux"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 
 // What the home page and the setup screen need to know about a game
@@ -20,8 +21,10 @@ export type GameDefinition = {
     suitCountOptions: number[];
     // the numbers of suits that cannot be chosen with a number of cards
     unavailableSuitCounts?: Partial<Record<number, readonly number[]>>;
-    // the players are either one human against the computer ("solo"), or only humans
+    // the players are either one human alone ("solo": against the computer when it can play), or only humans
     soloOrHumans?: boolean;
+    // the cards lie on the table for all the players instead of being dealt to them: no share is shown on the setup screen
+    cardsShared?: boolean;
     // the smallest number of cards dealt to each player: the deck sizes that give fewer cannot be chosen
     minCardsPerPlayer?: number;
     // what each number of cards or of suits changes, shown under it on the setup screen
@@ -53,6 +56,8 @@ export const GAMES: readonly GameDefinition[] = [
     {id: "bataille", minPlayers: 2, maxPlayers: 6, computerOpponents: true, soloOrHumans: true, minCardsPerPlayer: 4, available: true, cardCountOptions: [12, 16, 32, 52], suitCountOptions: [],
         // rounds: 0 for a game played to the end; jokers: how many are added to the deck
         choices: [{id: "rounds", options: [0, 20, 50]}, {id: "jokers", options: [0, 2]}]},
+    {id: "memory", minPlayers: 1, maxPlayers: 6, computerOpponents: false, soloOrHumans: true, cardsShared: true, available: true,
+        cardCountOptions: [...MEMORY_CARD_COUNTS], suitCountOptions: [], cardCountHints: {16: "short", 52: "long"}},
     {id: "batailleCorse", minPlayers: 2, maxPlayers: 6, computerOpponents: true, available: false, cardCountOptions: [], suitCountOptions: []},
     {id: "spider", minPlayers: 1, maxPlayers: 1, computerOpponents: false, available: true,
         // the options of the Spider are those of its rules
@@ -72,9 +77,9 @@ export const gameDefinition = (id: GameId): GameDefinition => {
 export const defaultSeats = (game: GameDefinition, playerCount = game.minPlayers): SeatKind[] =>
     Array.from({length: playerCount}, (_, i) => i > 0 && game.computerOpponents ? "computer" : "human");
 
-// one human against the computer, or only humans
-export const soloSeats = (humanCount: number): SeatKind[] =>
-    humanCount <= 1 ? ["human", "computer"] : Array.from({length: humanCount}, () => "human");
+// one human, against the computer when the game has it, or only humans
+export const soloSeats = (humanCount: number, computerOpponents = true): SeatKind[] =>
+    humanCount <= 1 && computerOpponents ? ["human", "computer"] : Array.from({length: Math.max(humanCount, 1)}, () => "human");
 
 // whether each player gets enough cards from a deck of this size
 export const isCardCountAvailable = (game: GameDefinition, cardCount: number, playerCount: number) =>

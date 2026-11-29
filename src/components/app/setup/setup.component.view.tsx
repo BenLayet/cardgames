@@ -2,7 +2,7 @@ import {useSofter} from "@softer-components/redux-adapter";
 import type {CSSProperties, KeyboardEvent, ReactNode} from "react";
 import {useTranslation} from "react-i18next";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlay, faRobot} from "@fortawesome/free-solid-svg-icons";
+import {faPlay, faRobot, faUser} from "@fortawesome/free-solid-svg-icons";
 
 import type {SetupContract} from "./setup.component.ts";
 import {AppBar} from "../../navigation/AppBar.tsx";
@@ -36,6 +36,7 @@ export const View = ({path = "", onResume, barActions, extraActions}: {
 }) => {
     const [v, d] = useSofter<SetupContract>(path);
     const {t} = useTranslation();
+    const soloHint = v.hasComputer ? t("soloHint") : t("soloAloneHint");
     const suitCountLabel = (count: number, hint: OptionHintKey | null) =>
         [t("suitCountOption", {count}), hint && t(`optionHints.${hint}`)].filter(Boolean).join(", ");
     return (<div className="setup vstack position-relative">
@@ -51,14 +52,14 @@ export const View = ({path = "", onResume, barActions, extraActions}: {
                                 key={count}
                                 className="btn btn-choice text-nowrap"
                                 aria-pressed={v.humanCount === count}
-                                aria-label={count === 1 ? t("soloHint") : t("playerCount", {count})}
+                                aria-label={count === 1 ? soloHint : t("playerCount", {count})}
                                 onClick={() => d.setPlayersRequested(count)}>
-                                {count === 1 ? <><FontAwesomeIcon icon={faRobot}/> {t("solo")}</> : count}
+                                {count === 1 ? <><FontAwesomeIcon icon={v.hasComputer ? faRobot : faUser}/> {t("solo")}</> : count}
                             </button>)}
                         </div>
-                        {/* alone against the computer, there is no name to type */}
-                        {v.isSolo
-                            ? <p className="choice-hint setup-solo-hint">{t("soloHint")}</p>
+                        {/* alone, or alone against the computer, there is no name to type */}
+                        {v.isSingleHuman
+                            ? <p className="choice-hint setup-solo-hint">{soloHint}</p>
                             : <div className="setup-player-names">
                                 {v.seats.map((_, index) => <div key={index} className="seat d-flex align-items-center gap-2"
                                                                 style={{"--seat-color": `var(--app-seat-${index})`} as CSSProperties}>
@@ -89,7 +90,7 @@ export const View = ({path = "", onResume, barActions, extraActions}: {
                             )}
                         </div>
                         {/* how the deck is shared between the players */}
-                        {v.isSoloOrHumans && <p className="choice-hint setup-deal-hint">
+                        {v.isSoloOrHumans && !v.isDeckShared && <p className="choice-hint setup-deal-hint">
                             {t("cardsEach", {count: v.cardsPerPlayer})}
                             {v.setAsideCount > 0 && ` · ${t("setAside", {count: v.setAsideCount})}`}
                         </p>}
