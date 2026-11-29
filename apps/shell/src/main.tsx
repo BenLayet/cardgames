@@ -6,7 +6,7 @@ import "./style/style.css";
 import AppShell from "./AppShell.tsx";
 import {appUpdateService, configuration} from "./configuration.tsx";
 import {AppUpdateContext} from "./components/navigation/useAppUpdate.ts";
-import {StopwatchContext} from "@cardgames/spider/ui/game/stopwatch-context.ts";
+import {StopwatchContext} from "@cardgames/spider";
 
 const store = new AppStore(configuration);
 const container = document.getElementById("root");

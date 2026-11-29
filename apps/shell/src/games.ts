@@ -1,9 +1,9 @@
 import type {GameDefinition, GameId} from "@cardgames/game-api/games.model.ts";
-import {battleGame} from "@cardgames/battle/definition.ts";
-import {memoryGame} from "@cardgames/memory/definition.ts";
-import {eightsGame} from "@cardgames/eights/definition.ts";
-import {spiderGame} from "@cardgames/spider/definition.ts";
-import {pouilleuxGame} from "@cardgames/pouilleux/definition.ts";
+import {battleGame} from "@cardgames/battle";
+import {memoryGame} from "@cardgames/memory";
+import {eightsGame} from "@cardgames/eights";
+import {spiderGame} from "@cardgames/spider";
+import {pouilleuxGame} from "@cardgames/pouilleux";
 
 // The games of the home page, in their order; each playable game gives its own definition.
 // The player ranges of the games that are not playable yet are only indicative

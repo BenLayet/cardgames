@@ -74,6 +74,17 @@ docs/                 notes on animations
 
 The version of the application is the one of the `package.json` at the root; the build goes to `apps/shell/dist/`.
 
+### Rules of the workspace
+
+ESLint (`pnpm lint`) fails when a file breaks them:
+
+- each package imports only what its `package.json` declares (`eslint/declared-dependencies.js`; tests, configurations and scripts may also use the tools of the root `package.json`);
+- a game never imports another game, and the shared packages (`packages/*`) know no game and not the application;
+- the domain of a game (`games/*/src/domain/`) and `packages/game-api` are pure TypeScript: no React, no texts, no store, no import of the game's `ui/` or `save/`, no browser, storage, timer or `Date.now()`;
+- the application uses a game only through its entry point, `games/<game>/src/index.ts` (the `exports` of its `package.json`; its test fakes and CSS files aside).
+
+Each package has its own `lint` and `test` scripts, for example `pnpm --filter @cardgames/spider test`. On a pull request, CI checks only the packages it changes and those that depend on them (`pnpm --filter "...[origin/main]"`), then builds the application and runs the end-to-end tests; a change outside the packages (configuration, lockfile, `e2e/`) checks everything, and so does every push to main. `.github/CODEOWNERS` asks the owners of a game to review the pull requests that change it.
+
 ## Versioning
 
 The version in `package.json` is shown at the bottom of the About window (the info button of the home page), with the commit and the build date.

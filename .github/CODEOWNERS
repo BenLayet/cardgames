@@ -1,0 +1,21 @@
+# Who is asked to review a pull request, by the files it changes (the last matching line wins).
+# Add the GitHub names of the people who know a game on its line, for example:
+#   /games/spider/  @BenLayet @someone
+# A pull request that touches a shared package or the application asks the owners of the whole repository.
+
+*                     @BenLayet
+
+# the shared packages: every game uses them
+/packages/game-api/   @BenLayet
+/packages/cards/      @BenLayet
+/packages/table-kit/  @BenLayet
+
+# one line per game
+/games/battle/        @BenLayet
+/games/eights/        @BenLayet
+/games/memory/        @BenLayet
+/games/pouilleux/     @BenLayet
+/games/spider/        @BenLayet
+
+# the application around the games
+/apps/shell/          @BenLayet

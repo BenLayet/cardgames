@@ -4,6 +4,10 @@
   "version": "0.0.0",
   "description": "Types and services shared by every game: cards, deck, game definition, service interfaces. Pure TypeScript, no dependency.",
   "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests"
+  },
   "exports": {
     "./*": "./src/*"
   }

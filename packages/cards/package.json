@@ -4,6 +4,10 @@
   "version": "0.0.0",
   "description": "The card components and faces every game draws its cards with.",
   "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests"
+  },
   "exports": {
     "./*": "./src/*"
   },
