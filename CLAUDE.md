@@ -68,6 +68,15 @@ Every new game follows these rules, so that all games look and behave the same w
 - The end of a game uses the shared `EndMessage` component (`src/components/end-message/EndMessage.tsx`), which offers Play again (same options) and Menu, and keeps the top bar usable.
 - Inside it, the game puts its title and details, with the shared effects: `Fireworks` (`src/components/fireworks/`) for a victory, `Tomatoes` (`src/components/tomatoes/`) for a defeat against the computer.
 
+### 9. Moves as data, ready for online play
+
+Games are played on one device for now; online play comes later. So that a new game can then be played online without rework:
+
+- Each move a player makes is plain serializable data: a JSON-able object (for example `{type: 'move', from, to}`), with no function, class instance or DOM reference in it.
+- The rules apply a move with pure functions of the domain, `(state, move) => state`, outside the view (Spider: `moveCards`, `dealRow` in `src/model/spider.model.ts`; Bataille: `game.component.rules.ts` and `game.component.updaters.ts`). No randomness, clock or storage inside them: the deal (or its seed) is itself data, made once at the start (Bataille: `dealPlayableGame` takes `random`).
+- The same functions then run in the browser, in the tests, and later on a server; the move is what goes over the network, and a game can be rebuilt from its deal and its list of moves.
+- Hidden information (the other players' hands, the stock, face-down cards) stays separable from the public state, so that a server can later send each player only what they may see.
+
 ### Also
 
 - All texts in `src/locales/en` and `src/locales/fr`; French texts use "tu", never "vous".
