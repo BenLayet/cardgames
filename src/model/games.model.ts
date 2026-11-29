@@ -23,6 +23,10 @@ export type GameDefinition = {
     unavailableSuitCounts?: Partial<Record<number, readonly number[]>>;
     // the players are either one human alone ("solo": against the computer when it can play), or only humans
     soloOrHumans?: boolean;
+    // each seat but the first one, always a human, can be a human or the computer, in any mix
+    mixedSeats?: boolean;
+    // the number of players offered first, when it is not the smallest one
+    defaultPlayers?: number;
     // the cards lie on the table for all the players instead of being dealt to them: no share is shown on the setup screen
     cardsShared?: boolean;
     // the smallest number of cards dealt to each player: the deck sizes that give fewer cannot be chosen
@@ -77,8 +81,12 @@ export const gameDefinition = (id: GameId): GameDefinition => {
 };
 
 // the first seat is always a human, the others are the computer when it can play
-export const defaultSeats = (game: GameDefinition, playerCount = game.minPlayers): SeatKind[] =>
+export const defaultSeats = (game: GameDefinition, playerCount = game.defaultPlayers ?? game.minPlayers): SeatKind[] =>
     Array.from({length: playerCount}, (_, i) => i > 0 && game.computerOpponents ? "computer" : "human");
+
+// the seats for another number of players: the first ones are kept, the new ones are the computer
+export const resizedSeats = (seats: SeatKind[], playerCount: number): SeatKind[] =>
+    Array.from({length: playerCount}, (_, i) => seats[i] ?? (i === 0 ? "human" : "computer"));
 
 // one human, against the computer when the game has it, or only humans
 export const soloSeats = (humanCount: number, computerOpponents = true): SeatKind[] =>

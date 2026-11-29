@@ -21,6 +21,15 @@ export const selectors = {
     playerCount,
     // the players are chosen as one human against the computer, or a number of humans
     isSoloOrHumans: (state: State) => state.game.soloOrHumans ?? false,
+    // each seat but the first one is chosen as a human or the computer
+    isMixedSeats: (state: State) => state.game.mixedSeats ?? false,
+    seatCountOptions: (state: State) => Array.from({length: state.game.maxPlayers - state.game.minPlayers + 1}, (_, i) => state.game.minPlayers + i),
+    // the number of each computer among the computers, null for a human
+    computerNumbers: (state: State) => {
+        let count = 0;
+        return state.seats.map(seat => seat === "computer" ? ++count : null);
+    },
+    computerCount: (state: State) => state.seats.filter(seat => seat === "computer").length,
     isSolo: (state: State) => state.seats.includes("computer"),
     // a single human, alone or against the computer: no name to type
     isSingleHuman: (state: State) => state.seats.filter(seat => seat === "human").length === 1,

@@ -27,6 +27,8 @@ export const effects = ({settingsService}: Dependencies): Effects<Contract> => {
             saveSeats(values.gameId(), values.seats());
             settingsService.save({cardCounts: {...settingsService.load().cardCounts, [values.gameId()]: values.cardCount()}});
         },
+        setSeatCountRequested: (_, {values}) => saveSeats(values.gameId(), values.seats()),
+        toggleSeatRequested: (_, {values}) => saveSeats(values.gameId(), values.seats()),
         // the choices of the other games are kept
         setChoiceRequested: (_, {values}) => {
             settingsService.save({choices: {...settingsService.load().choices, [values.gameId()]: values.choices()}});

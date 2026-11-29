@@ -10,13 +10,15 @@ export const uiEvents = [
     "setSuitCountRequested",
     "renamePlayerRequested",
     "setPlayersRequested",
+    "setSeatCountRequested",
+    "toggleSeatRequested",
     "setChoiceRequested",
 ] as const;
 export const allEvents = [
     ...uiEvents,
 ] as const;
 export type Events = EventsContract<
-    typeof allEvents, { setCardCountRequested: number, setSuitCountRequested: number, setPlayersRequested: number, renamePlayerRequested: { index: number, name: string }, setChoiceRequested: { id: ChoiceId, value: number } }, typeof uiEvents
+    typeof allEvents, { setCardCountRequested: number, setSuitCountRequested: number, setPlayersRequested: number, setSeatCountRequested: number, toggleSeatRequested: number, renamePlayerRequested: { index: number, name: string }, setChoiceRequested: { id: ChoiceId, value: number } }, typeof uiEvents
 >;
 
 export type Contract = {
