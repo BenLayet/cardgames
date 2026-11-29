@@ -172,3 +172,12 @@
 .eights-suit-choice.eights-suit--red {
     color: #b3261e;
 }
+
+/* Pouilleux: the hand to draw from, and the pairs laid down */
+.eights-seat--target {
+    background: #f2d48a40;
+}
+
+.pouilleux-pairs {
+    color: var(--app-muted);
+}

@@ -9,6 +9,7 @@ import {BrowserClockAdapter} from "./adapters/clock.adapter.ts";
 import {PageStopwatchAdapter} from "./adapters/stopwatch.adapter.ts";
 import {LocalStorageBattleSaveAdapter} from "./adapters/battle-save.adapter.ts";
 import {LocalStorageEightsSaveAdapter} from "./adapters/eights-save.adapter.ts";
+import {LocalStoragePouilleuxSaveAdapter} from "./adapters/pouilleux-save.adapter.ts";
 import {LocalStorageMemorySaveAdapter} from "./adapters/memory-save.adapter.ts";
 import {registerSW} from "virtual:pwa-register";
 import {PwaAppUpdateAdapter} from "./adapters/app-update.adapter.ts";
@@ -23,6 +24,7 @@ const spiderSaveService = new LocalStorageSpiderSaveAdapter();
 const battleSaveService = new LocalStorageBattleSaveAdapter();
 const memorySaveService = new LocalStorageMemorySaveAdapter();
 const eightsSaveService = new LocalStorageEightsSaveAdapter();
+const pouilleuxSaveService = new LocalStoragePouilleuxSaveAdapter();
 const spiderRecordsService = new LocalStorageSpiderRecordsAdapter();
 const spiderProgressService = new LocalStorageSpiderProgressAdapter();
 const clockService = new BrowserClockAdapter();
@@ -45,6 +47,7 @@ export const configuration = {
     battleSaveService,
     memorySaveService,
     eightsSaveService,
+    pouilleuxSaveService,
     spiderRecordsService,
     spiderProgressService,
     clockService,
