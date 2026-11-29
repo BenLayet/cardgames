@@ -75,6 +75,49 @@ export const View = ({path = "", onResume, barActions, extraActions}: {
                                 </div>)}
                             </div>}
                     </div>}
+                    {/* the number of players, then each seat as a human or the computer */}
+                    {v.isMixedSeats && <div>
+                        <span className="setup-label">{t("players")}</span>
+                        <div className="choice-group setup-player-count mb-2">
+                            {v.seatCountOptions.map(count => <button
+                                key={count}
+                                className="btn btn-choice text-nowrap"
+                                aria-pressed={v.playerCount === count}
+                                aria-label={t("playerCount", {count})}
+                                onClick={() => d.setSeatCountRequested(count)}>
+                                {count}
+                            </button>)}
+                        </div>
+                        <div className="setup-player-names">
+                            {v.seats.map((seat, index) => {
+                                const computerNumber = v.computerNumbers[index];
+                                const kind = seat === "computer" ? t("computer") : t("human");
+                                return <div key={index} className="seat d-flex align-items-center gap-2"
+                                            style={{"--seat-color": `var(--app-seat-${index})`} as CSSProperties}>
+                                    <i className="seat-dot" aria-hidden="true"/>
+                                    {index === 0
+                                        ? <span className="btn btn-choice seat-kind" aria-hidden="true"><FontAwesomeIcon icon={faUser}/></span>
+                                        : <button type="button" className="btn btn-choice seat-kind" aria-pressed={seat === "computer"}
+                                                  aria-label={t("seatKind", {number: index + 1, kind})} title={kind}
+                                                  onClick={() => d.toggleSeatRequested(index)}>
+                                            <FontAwesomeIcon icon={seat === "computer" ? faRobot : faUser}/>
+                                        </button>}
+                                    {computerNumber !== null
+                                        ? <span className="seat-computer">{v.computerCount > 1 ? t("computerNumber", {number: computerNumber}) : t("computer")}</span>
+                                        : v.isSingleHuman
+                                            ? <span className="seat-computer">{t("battleStatus.you")}</span>
+                                            : <input className="form-control seat-name" type="text"
+                                                     value={v.playerNames[index]} maxLength={MAX_NAME_LENGTH}
+                                                     placeholder={t("playerNumber", {number: index + 1})}
+                                                     aria-label={t("playerName", {number: index + 1})}
+                                                     autoComplete="off"
+                                                     enterKeyHint={v.seats.slice(index + 1).includes("human") ? "next" : "done"}
+                                                     onKeyDown={onNameEnter}
+                                                     onChange={event => d.renamePlayerRequested({index, name: event.target.value})}/>}
+                                </div>;
+                            })}
+                        </div>
+                    </div>}
                     {v.cardCountOptions.length > 0 && <div>
                         <span className="setup-label">{t("cardCount")}</span>
                         <div className="choice-group">

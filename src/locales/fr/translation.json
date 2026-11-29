@@ -524,5 +524,7 @@
     "loser": "{{name}} est le pouilleux\u00a0!",
     "kept": "Le valet de pique est resté sans paire.",
     "computerKept": "L'ordinateur garde le valet de pique."
-  }
+  },
+  "computerNumber": "Ordinateur {{number}}",
+  "seatKind": "Joueur {{number}}\u00a0: {{kind}}, touche pour changer"
 }

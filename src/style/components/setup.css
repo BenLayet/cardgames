@@ -54,6 +54,29 @@
     gap: var(--app-space-2);
 }
 
+/* a seat played by a human or by the computer, touched to change it; the first seat is always a human */
+.seat-kind {
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+span.seat-kind {
+    opacity: .7;
+    pointer-events: none;
+}
+
+/* a seat without a name to type: the computer, or the only human */
+.seat-computer {
+    flex: 1 1 auto;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--app-space-2);
+    font-weight: 700;
+    text-align: left;
+}
+
 /* the name of a seat, typed on the felt */
 .seat-name {
     flex: 1 1 auto;

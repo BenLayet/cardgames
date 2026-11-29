@@ -526,5 +526,7 @@
     "loser": "{{name}} is the Old Maid!",
     "kept": "The jack of spades was left without a pair.",
     "computerKept": "The computer keeps the jack of spades."
-  }
+  },
+  "computerNumber": "Computer {{number}}",
+  "seatKind": "Player {{number}}: {{kind}}, tap to change"
 }
