@@ -101,8 +101,6 @@ export const effects = ({audioService, spiderSaveService, clockService, stopwatc
         gameHidden: ({gameSaved}, {values}) => save(gameSaved, values),
         // the cheer goes with the sparks of the completed sequence, not with the move that completed it
         sequenceCelebrated: () => audioService.playCheer(),
-        // lighter than the cheer of a completed sequence
-        columnEmptied: () => audioService.playPop(),
         // the applause goes with the victory message, not with the winning move
         victoryShown: () => audioService.playApplause(),
     };
