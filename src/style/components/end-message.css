@@ -110,3 +110,20 @@
     font-size: .75rem;
     color: var(--app-muted);
 }
+
+/* what happened during a game of Bataille, under its winner */
+.battle-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--app-muted);
+    font-size: .95rem;
+}
+
+.end-message-overlay > .battle-stats {
+    max-width: min(34rem, calc(100% - 2 * var(--app-space-3)));
+}

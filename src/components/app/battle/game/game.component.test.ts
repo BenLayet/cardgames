@@ -10,6 +10,7 @@ import {TimeoutSchedulerAdapter} from "../../../../adapters/scheduler.adapter.ts
 import {dealPiles, dealPlayableGame} from "./game.component.effects.ts";
 import {simulateGame} from "./game.component.simulation.ts";
 import {DELAYS_MS} from "./game.component.timings.ts";
+import {NO_STATS} from "../../../../services/battle-save.service.ts";
 
 const event = <N extends ExtractEventNameUnion<GameContract>>(name: N, payload?: ExtractPayload<GameContract, N>) =>
     ({name, payload, statePath: []});
@@ -368,7 +369,7 @@ describe("game", () => {
                 {pile: ["2H", "3H", "4H", "5H", "6H", "7H", "8H", "9H", "TH", "JH", "QH"], played: ["KC"], playedUp: [true], rank: null, eliminatedRound: null},
             ],
             contenders: [1], step: "up", battleCount: 0, roundNumber: 8, lastRoundWinner: 1, lastWonCount: 3,
-            setAsideCount: 0, hasPlayed: true, isSolo: true, playerNames: [null, null], dealSeed: 1,
+            setAsideCount: 0, hasPlayed: true, isSolo: true, playerNames: [null, null], dealSeed: 1, roundLimit: 0, stats: NO_STATS,
         }));
         await vi.runAllTimersAsync();
 
@@ -511,3 +512,73 @@ describe("game", () => {
         expect(values().cardsWithLocation()).toEqual([]);
     });
 });
+
+describe("quick game, statistics, jokers", () => {
+    const quickDeal = (roundLimit: number, ...piles: Card[][]) => store.when(event("dealCompleted", {piles, setAsideCount: 0, roundLimit}));
+
+    it("stops a quick game after its last round, the player with the most cards winning", async () => {
+        await quickDeal(2, ["2S", "6S", "KS"], ["4H", "5H", "QH"]);
+        expect(values().roundsLeft()).toBe(2);
+
+        await playRound(); // KS wins
+        expect(values().roundsLeft()).toBe(1);
+        expect(values().hasGameEnded()).toBe(false);
+        await playRound(); // 6S wins
+
+        expect(values().hasGameEnded()).toBe(true);
+        expect(values().gameWinner()).toBe(0);
+        expect(values().seats().map(seat => seat.rank)).toEqual([1, 2]);
+        expect(values().endCardCounts()).toEqual([5, 1]);
+    });
+
+    it("ends a quick game in a tie when the players hold as many cards", async () => {
+        await quickDeal(1, ["KS"], ["5H", "4H", "QH"]);
+
+        await playRound(); // KS wins: 2 cards each
+
+        expect(values().isTiedGame()).toBe(true);
+        expect(values().seats().map(seat => seat.rank)).toEqual([1, 1]);
+    });
+
+    it("counts the battles, the longest one and the biggest win", async () => {
+        await deal(["2S", "3S", "AS", "4S", "9S"], ["4H", "5H", "AH", "6H", "9H"]);
+
+        await playRound(); // 9S vs 9H: battle
+        await playRound(); // face down
+        await playRound(); // AS vs AH: double battle
+        await playRound(); // face down
+        await playRound(); // 2S vs 4H: player 2 wins 10 cards
+
+        expect(values().endStats()).toEqual(expect.objectContaining({battles: 1, longestBattle: 2, biggestWin: 10, biggestWinner: 1}));
+        expect(values().savedGame().stats.battles).toBe(1);
+    });
+
+    it("tells the comeback of a winner who was down to a few cards", async () => {
+        await deal(["2S", "3S", "4S", "5S", "6S", "7S", "8S", "AS"], ["9H", "TH", "JH", "QH", "KH", "KD", "KC", "2H"]);
+        expect(values().endStats().comeback).toBeNull();
+    });
+
+    it("adds two jokers to the deck when asked, a joker beating an ace", async () => {
+        await store.when(event("dealRequested", {cardCount: 32, playerCount: 2, isSolo: false, playerNames: [null, null], jokers: 2}));
+        await vi.runAllTimersAsync();
+        const cards = [...pile(0), ...pile(1)];
+        expect(cards).toHaveLength(34);
+        expect(cards).toEqual(expect.arrayContaining(["1J", "2J"]));
+
+        await deal(["2S", "1J"], ["3H", "AH"]);
+        await everyonePlays(0, 1);
+        expect(pile(0)).toEqual(expect.arrayContaining(["1J", "AH"]));
+    });
+
+    it("plays a battle when the two jokers meet", async () => {
+        await deal(["2S", "3S", "1J"], ["4H", "5H", "2J"]);
+        await playRound();
+        expect(values().battleCount()).toBe(1);
+    });
+
+    it("deals any deal of a quick game, which always ends", () => {
+        const deal = dealPlayableGame(52, 2, seededRandom(1), {rounds: 20, jokers: 2});
+        expect(deal.piles.flat()).toHaveLength(54);
+    });
+});
+

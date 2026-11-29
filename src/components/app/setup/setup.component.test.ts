@@ -166,4 +166,17 @@ describe("setup screen", () => {
         const {values} = setup({playerNames: [42, "A very long name for a seat"] as unknown as string[]});
         expect(values().playerNames()).toEqual(["", "A very long name"]);
     });
+
+    it("offers the other choices of a game, remembers them, and ignores a stored value no longer offered", async () => {
+        const {store, values, settingsService} = setup({choices: {bataille: {rounds: 30, jokers: 2}}});
+        expect(values().choiceGroups()).toEqual([{id: "rounds", options: [0, 20, 50], value: 0}, {id: "jokers", options: [0, 2], value: 2}]);
+        expect(values().cardsPerPlayer()).toBe(17);
+
+        await store.when({name: "setChoiceRequested", payload: {id: "rounds", value: 20}, statePath: []});
+        await store.when({name: "setChoiceRequested", payload: {id: "rounds", value: 7}, statePath: []});
+
+        expect(values().choices()).toEqual({rounds: 20, jokers: 2});
+        expect(settingsService.load().choices).toEqual({bataille: {rounds: 20, jokers: 2}});
+    });
 });
+

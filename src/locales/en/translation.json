@@ -161,6 +161,10 @@
       "H": "hearts",
       "D": "diamonds",
       "C": "clubs"
+    },
+    "jokers": {
+      "1J": "Red joker",
+      "2J": "Black joker"
     }
   },
   "battleStatus": {
@@ -180,7 +184,9 @@
     "eliminated_other": "{{names}} are out",
     "eliminatedTag": "Out · {{place}}",
     "tapToReveal": "Tap the table to turn over the hidden cards",
-    "tapToCollect": "{{won}} · tap the table to collect"
+    "tapToCollect": "{{won}} · tap the table to collect",
+    "roundsLeft_one": "Last round",
+    "roundsLeft_other": "{{count}} rounds left"
   },
   "newGame": "New game",
   "resumeGame": "Resume the game",
@@ -215,6 +221,10 @@
       {
         "title": "With a keyboard",
         "text": "Enter or Space on your pile plays a card. With several players, each one has a key, written on their pile: A and L for two players (player 1, then player 2), L, A, G, P, X, M from three players. When a round is won, Space, Enter or a player's key collects the cards layer by layer, turning over the hidden ones first."
+      },
+      {
+        "title": "Quick game and jokers",
+        "text": "On the menu, \"Rounds\" stops the game after 20 or 50 rounds: whoever holds the most cards wins, and the bottom line announces the last rounds. \"Jokers\" adds two jokers to the deck: a joker beats every card, and two jokers make a battle. At the end, a few numbers tell the story of the game."
       }
     ],
     "spider": [
@@ -278,7 +288,34 @@
     "youWon": "You won!",
     "computerWon": "The computer won",
     "playerWon": "{{name}} won!",
-    "outInRound": "out in round {{round}}"
+    "outInRound": "out in round {{round}}",
+    "cardsOf_one": "{{name}}: {{count}} card",
+    "cardsOf_other": "{{name}}: {{count}} cards",
+    "cards_one": "{{count}} card",
+    "cards_other": "{{count}} cards",
+    "stats": {
+      "rounds_one": "{{count}} round",
+      "rounds_other": "{{count}} rounds",
+      "battles_one": "{{count}} battle",
+      "battles_other": "{{count}} battles",
+      "longest": {
+        "2": "Longest: double battle",
+        "3": "Longest: triple battle",
+        "more": "Longest: battle x{{count}}"
+      },
+      "biggest_one": "Biggest win: {{count}} card for {{name}}",
+      "biggest_other": "Biggest win: {{count}} cards for {{name}}",
+      "comeback_one": "Comeback: {{name}} was down to {{count}} card",
+      "comeback_other": "Comeback: {{name}} was down to {{count}} cards",
+      "biggest_you_one": "Biggest win: {{count}} card for you",
+      "biggest_you_other": "Biggest win: {{count}} cards for you",
+      "biggest_computer_one": "Biggest win: {{count}} card for the computer",
+      "biggest_computer_other": "Biggest win: {{count}} cards for the computer",
+      "comeback_you_one": "Comeback: you were down to {{count}} card",
+      "comeback_you_other": "Comeback: you were down to {{count}} cards",
+      "comeback_computer_one": "Comeback: the computer was down to {{count}} card",
+      "comeback_computer_other": "Comeback: the computer was down to {{count}} cards"
+    }
   },
   "replayDeal": "Replay this deal",
   "daily": {
@@ -332,6 +369,23 @@
       "daily": "Win a daily challenge.",
       "streak3": "Win at least one game three days in a row.",
       "streak7": "Win at least one game seven days in a row."
+    }
+  },
+  "choices": {
+    "rounds": {
+      "label": "Rounds",
+      "values": {
+        "0": "All",
+        "20": "20",
+        "50": "50"
+      }
+    },
+    "jokers": {
+      "label": "Jokers",
+      "values": {
+        "0": "None",
+        "2": "With 2 jokers"
+      }
     }
   }
 }

@@ -27,6 +27,10 @@ export const effects = ({settingsService}: Dependencies): Effects<Contract> => {
             saveSeats(values.gameId(), values.seats());
             settingsService.save({cardCounts: {...settingsService.load().cardCounts, [values.gameId()]: values.cardCount()}});
         },
+        // the choices of the other games are kept
+        setChoiceRequested: (_, {values}) => {
+            settingsService.save({choices: {...settingsService.load().choices, [values.gameId()]: values.choices()}});
+        },
         // the names of the seats that this game does not show are kept
         renamePlayerRequested: (_, {payload: {index, name}}) => {
             const playerNames = [...settingsService.load().playerNames];

@@ -1,7 +1,7 @@
 import type {CSSProperties} from "react";
 import {useTranslation} from "react-i18next";
 
-import type {Card, Rank, Suit} from "../../model/deck.model.ts";
+import {type Card, isJoker, type Rank, type Suit} from "../../model/deck.model.ts";
 import {useCardName} from "./useCardName.ts";
 
 // The suits drawn as on the detailed cards: the four have the same size, whatever the font of the device
@@ -50,6 +50,11 @@ export const CompactCardView = ({card = "AS" as Card, faceUp = true}) => {
     const {t} = useTranslation();
     const cardName = useCardName();
     if (!faceUp) return <div className="card-image compact-card compact-card--back" role="img" aria-label={t("cardNames.faceDown")}/>;
+    // a joker has no suit: a star in its corner, its picture below
+    if (isJoker(card)) return <div className={`card-image compact-card ${card === "1J" ? "compact-card--red" : ""}`} role="img" aria-label={cardName(card)}>
+        <div className="compact-card-corner"><span>★</span></div>
+        <div className="compact-card-face" aria-hidden="true"><img src={faceImage(card)} alt=""/></div>
+    </div>;
     const rank = card.charAt(0) as Rank;
     const suit = card.charAt(1) as Suit;
     const pips = PIPS[rank] ?? [];

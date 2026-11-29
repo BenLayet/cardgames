@@ -27,6 +27,21 @@ export type GameDefinition = {
     // what each number of cards or of suits changes, shown under it on the setup screen
     cardCountHints?: Partial<Record<number, OptionHint>>;
     suitCountHints?: Partial<Record<number, OptionHint>>;
+    // the other options of the setup screen, in their order
+    choices?: readonly ChoiceDefinition[];
+};
+// An option of the setup screen beyond the players, the cards and the suits: its values, the first one by default;
+// see "choices" in the translations for their names
+export type ChoiceId = "rounds" | "jokers";
+export type ChoiceDefinition = { id: ChoiceId, options: readonly number[] };
+export type Choices = Partial<Record<ChoiceId, number>>;
+// the value of each choice of a game: the given one when the game offers it, otherwise its first option
+export const validChoices = (game: GameDefinition, given: unknown): Choices => {
+    const stored = (typeof given === "object" && given !== null ? given : {}) as Partial<Record<string, unknown>>;
+    return Object.fromEntries((game.choices ?? []).map(({id, options}) => {
+        const value = stored[id];
+        return [id, typeof value === "number" && options.includes(value) ? value : options[0]];
+    }));
 };
 // see "optionHints" in the translations
 export type OptionHint = "long" | "medium" | "short" | "easy" | "normal" | "hard";
@@ -35,7 +50,9 @@ export const isSuitCountAvailable = (game: GameDefinition, cardCount: number, su
 
 // The player ranges of the games that are not playable yet are only indicative
 export const GAMES: readonly GameDefinition[] = [
-    {id: "bataille", minPlayers: 2, maxPlayers: 6, computerOpponents: true, soloOrHumans: true, minCardsPerPlayer: 4, available: true, cardCountOptions: [12, 16, 32, 52], suitCountOptions: []},
+    {id: "bataille", minPlayers: 2, maxPlayers: 6, computerOpponents: true, soloOrHumans: true, minCardsPerPlayer: 4, available: true, cardCountOptions: [12, 16, 32, 52], suitCountOptions: [],
+        // rounds: 0 for a game played to the end; jokers: how many are added to the deck
+        choices: [{id: "rounds", options: [0, 20, 50]}, {id: "jokers", options: [0, 2]}]},
     {id: "batailleCorse", minPlayers: 2, maxPlayers: 6, computerOpponents: true, available: false, cardCountOptions: [], suitCountOptions: []},
     {id: "spider", minPlayers: 1, maxPlayers: 1, computerOpponents: false, available: true,
         // the options of the Spider are those of its rules

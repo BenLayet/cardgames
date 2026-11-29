@@ -9,12 +9,12 @@ export const eventForwarders = {
                 {
                     from: "startGameRequested",
                     to: "dealRequested",
-                    withPayload: ({values}) => ({cardCount: values.cardCount(), playerCount: values.playerCount(), isSolo: values.isSolo(), playerNames: values.playerNames()}),
+                    withPayload: ({values}) => ({cardCount: values.cardCount(), playerCount: values.playerCount(), isSolo: values.isSolo(), playerNames: values.playerNames(), ...values.choices()}),
                 },
                 {
                     from: "resumeRequested",
                     to: "restoreRequested",
-                    withPayload: ({values}) => ({isSolo: values.isSolo(), playerNames: values.playerNames(), cardCount: values.cardCount()}),
+                    withPayload: ({values}) => ({isSolo: values.isSolo(), playerNames: values.playerNames(), cardCount: values.cardCount(), ...values.choices()}),
                 },
             ],
             listeners: [

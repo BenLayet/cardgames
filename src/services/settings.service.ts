@@ -1,4 +1,4 @@
-import type {GameId, SeatKind} from "../model/games.model.ts";
+import type {Choices, GameId, SeatKind} from "../model/games.model.ts";
 
 export type Settings = {
     language: string | null;
@@ -15,6 +15,8 @@ export type Settings = {
     playerNames: string[];
     // the time played shows during a game of Spider
     showClock: boolean;
+    // the other options of the setup screen, by game
+    choices: Partial<Record<GameId, Choices>>;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -26,6 +28,7 @@ export const DEFAULT_SETTINGS: Settings = {
     seats: {},
     playerNames: [],
     showClock: true,
+    choices: {},
 };
 
 export interface SettingsService {

@@ -111,6 +111,18 @@ export const View = ({path = "", onResume, barActions, extraActions}: {
                             )}
                         </div>
                     </div>}
+                    {v.choiceGroups.map(({id, options, value}) => <div key={id}>
+                        <span className="setup-label">{t(`choices.${id}.label`)}</span>
+                        <div className="choice-group">
+                            {options.map(option => <button
+                                key={option}
+                                className="btn btn-choice px-3 text-nowrap"
+                                aria-pressed={value === option}
+                                onClick={() => d.setChoiceRequested({id, value: option})}>
+                                {t(`choices.${id}.values.${option}`)}
+                            </button>)}
+                        </div>
+                    </div>)}
                 </div>
                 <div className="setup-actions vstack">
                     {onResume

@@ -4,6 +4,8 @@ import {isCardCountAvailable, isSuitCountAvailable} from "../../../model/games.m
 import type {State} from "./setup.component.state.ts";
 
 const playerCount = (state: State) => state.seats.length;
+// the cards dealt: the deck and the jokers added to it
+const dealtCount = (state: State) => state.cardCount + (state.choices.jokers ?? 0);
 export const selectors = {
     gameId: (state: State) => state.game.id,
     seats: (state: State) => state.seats,
@@ -25,8 +27,11 @@ export const selectors = {
     humanCount: (state: State) => state.seats.filter(seat => seat === "human").length,
     // whether each number of cards gives enough cards to each player
     availableCardCounts: (state: State) => state.game.cardCountOptions.map(option => isCardCountAvailable(state.game, option, playerCount(state))),
-    cardsPerPlayer: (state: State) => Math.floor(state.cardCount / playerCount(state)),
-    setAsideCount: (state: State) => state.cardCount % playerCount(state),
+    cardsPerPlayer: (state: State) => Math.floor(dealtCount(state) / playerCount(state)),
+    setAsideCount: (state: State) => dealtCount(state) % playerCount(state),
+    // the other options, each with its values and the chosen one
+    choices: (state: State) => state.choices,
+    choiceGroups: (state: State) => (state.game.choices ?? []).map(({id, options}) => ({id, options, value: state.choices[id] ?? options[0]})),
     // the name typed for each seat, "" when none was typed
     playerNames: (state: State) => state.seats.map((_, index) => state.playerNames[index] ?? ""),
     // the name shown for each seat during the game, null for a seat named after its number

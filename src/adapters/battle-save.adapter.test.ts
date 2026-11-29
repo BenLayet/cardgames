@@ -1,13 +1,13 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
 
 import {decodeSavedBattleGame, encodeSavedBattleGame, LocalStorageBattleSaveAdapter} from "./battle-save.adapter.ts";
-import type {SavedBattleGame} from "../services/battle-save.service.ts";
+import {NO_STATS, type SavedBattleGame} from "../services/battle-save.service.ts";
 
 const seat = {pile: ["AS", "2H"], played: ["KD"], playedUp: [true], rank: null, eliminatedRound: null};
 const game: SavedBattleGame = {
     seats: [seat, seat, {...seat, pile: [], played: [], playedUp: [], rank: 3, eliminatedRound: 12}] as SavedBattleGame["seats"],
     contenders: [0, 1], step: "down", battleCount: 1, roundNumber: 14, lastRoundWinner: 1, lastWonCount: 6, setAsideCount: 1,
-    hasPlayed: true, isSolo: false, playerNames: [null, "Léa", "Tom"], dealSeed: 123456,
+    hasPlayed: true, isSolo: false, playerNames: [null, "Léa", "Tom"], dealSeed: 123456, roundLimit: 0, stats: NO_STATS,
 };
 
 describe("saved Bataille game", () => {
@@ -31,7 +31,7 @@ describe("saved Bataille game", () => {
                 {pile: ["KD", "3C", "QS"], played: [], playedUp: [], rank: null, eliminatedRound: null},
             ],
             contenders: [0, 1], step: "up", battleCount: 0, roundNumber: 1, lastRoundWinner: 1, lastWonCount: 0, setAsideCount: 0,
-            hasPlayed: true, isSolo: true, playerNames: [null, null], dealSeed: null,
+            hasPlayed: true, isSolo: true, playerNames: [null, null], dealSeed: null, roundLimit: 0, stats: NO_STATS,
         });
     });
 
@@ -82,4 +82,18 @@ describe("saved Bataille games in the browser", () => {
         expect(adapter.savedVariants()).toEqual([{players: 3, cardCount: 16}]);
         expect(stored.has("cardgames.bataille.game")).toBe(false);
     });
+
+    it("keeps a quick game and a game with jokers apart from the game to the end without them", () => {
+        const adapter = new LocalStorageBattleSaveAdapter();
+        adapter.save({players: "solo", cardCount: 32}, game);
+        adapter.save({players: "solo", cardCount: 32, rounds: 20}, {...game, roundLimit: 20});
+        adapter.save({players: "solo", cardCount: 32, rounds: 50, jokers: 2}, game);
+
+        expect([...stored.keys()]).toEqual(["cardgames.bataille.game.solo.32", "cardgames.bataille.game.solo.32.r20", "cardgames.bataille.game.solo.32.r50.j2"]);
+        expect(adapter.savedVariants()).toEqual([
+            {players: "solo", cardCount: 32}, {players: "solo", cardCount: 32, rounds: 20}, {players: "solo", cardCount: 32, rounds: 50, jokers: 2},
+        ]);
+        expect(adapter.load({players: "solo", cardCount: 32, rounds: 20})?.roundLimit).toBe(20);
+    });
 });
+
