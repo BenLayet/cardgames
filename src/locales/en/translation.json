@@ -211,23 +211,27 @@
       },
       {
         "title": "A round",
-        "text": "Each player turns over their top card. The highest card wins all the cards of the round. They go, shuffled, under the pile of its player: tap the table to collect them at once, or they go on their own after 2 seconds. Ace is highest, 2 is lowest."
+        "text": "Each player turns over the top card of their pile. The highest card wins all the cards turned over, which go under its player's pile. Ace is highest, then king, queen, jack, 10… down to 2."
       },
       {
-        "title": "Battle",
-        "text": "When several players have the highest card, only they lay one card face down, then one face up. The highest card takes them all, the other players' cards included. If you have a single card left, it is your face up card. Without any card, you lose the battle. Once the battle is won, each tap on the table collects one layer of cards, from the top; a layer of hidden cards is turned over first. Without a tap, each step happens on its own after 2 seconds."
+        "title": "Battle!",
+        "text": "A tie for the highest card? It is a battle! The tied players lay one card face down, then one face up. The highest card wins everything. If you have a single card left, it is your face up card; without any card, you lose the battle."
       },
       {
-        "title": "Out",
+        "title": "Collecting",
+        "text": "Tap the table to collect the cards faster. Otherwise, they go on their own after 2 seconds."
+      },
+      {
+        "title": "End of the game",
         "text": "Without any card, you are out. The last player with cards wins."
       },
       {
-        "title": "With a keyboard",
-        "text": "Enter or Space on your pile plays a card. With several players, each one has a key, written on their pile: A and L for two players (player 1, then player 2), L, A, G, P, X, M from three players. When a round is won, Space, Enter or a player's key collects the cards layer by layer, turning over the hidden ones first."
+        "title": "Options",
+        "text": "On the menu, \"Rounds\" stops the game after 20 or 50 rounds: whoever holds the most cards wins. \"Jokers\" adds two jokers: a joker beats every card, and two jokers make a battle."
       },
       {
-        "title": "Quick game and jokers",
-        "text": "On the menu, \"Rounds\" stops the game after 20 or 50 rounds: whoever holds the most cards wins, and the bottom line announces the last rounds. \"Jokers\" adds two jokers to the deck: a joker beats every card, and two jokers make a battle. At the end, a few numbers tell the story of the game."
+        "title": "With a keyboard",
+        "text": "Enter or Space plays your card. With several players, each one has a key, written on their pile. Space or Enter also collects the cards."
       }
     ],
     "memory": [
