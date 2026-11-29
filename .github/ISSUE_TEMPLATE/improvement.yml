@@ -1,0 +1,46 @@
+name: Improvement
+description: An idea to make a game or the application better, written as a story
+labels: [story]
+body:
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Bataille (Battle)
+        - Memory
+        - Huit américain (Crazy Eights)
+        - Pouilleux (Old Maid)
+        - Spider
+        - Home page, menus or settings
+        - Several games, or not sure
+    validations:
+      required: true
+  - type: input
+    id: as
+    attributes:
+      label: As a…
+      description: Who wants it.
+      placeholder: player of Spider on a phone
+    validations:
+      required: true
+  - type: textarea
+    id: want
+    attributes:
+      label: I want to…
+      description: What you would like to do.
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: In order to…
+      description: "Why: what it gives you. This tells us whether another solution could do as well."
+    validations:
+      required: true
+  - type: input
+    id: parent
+    attributes:
+      label: Parent feature
+      description: For the maintainers, the issue number of the parent feature, if you know it.
+      placeholder: "#57"

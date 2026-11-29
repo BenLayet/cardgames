@@ -31,8 +31,9 @@ pnpm test         # run tests once
 pnpm test:watch   # run tests in watch mode
 pnpm test:e2e     # end-to-end tests in Chromium, Playwright starts the dev server (first: pnpm exec playwright install chromium)
 pnpm lint         # ESLint
-pnpm build        # type check and production build into dist/
+pnpm build        # type check and production build into apps/shell/dist/
 pnpm preview      # serve the production build
+pnpm new-game crapette "Russian Bank" "Crapette"   # a new game from the template, see CONTRIBUTING.md
 ```
 
 ## Solvable Spider deals
@@ -68,8 +69,10 @@ apps/
   shell/              the application: home page, settings, About, update banner, audio and language,
                       translations (src/locales/), styles (src/style/), the list of games (src/games.ts),
                       the wiring of the services (src/configuration.tsx), Vite and the PWA (vite.config.ts)
+templates/game/       the template of a new game, copied by scripts/new-game.ts (pnpm new-game)
 e2e/                  end-to-end tests of what happens on screen (Playwright)
 docs/                 notes on animations
+eslint/               the rule that checks the dependencies of each package
 ```
 
 The version of the application is the one of the `package.json` at the root; the build goes to `apps/shell/dist/`.

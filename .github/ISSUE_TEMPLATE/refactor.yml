@@ -1,0 +1,31 @@
+name: Refactor
+description: For developers, a change to the code that keeps the behaviour
+labels: [refactor]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What makes the code hard to read, change or test today.
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: Benefit
+      description: What the change gives, once done.
+    validations:
+      required: true
+  - type: textarea
+    id: difficulty
+    attributes:
+      label: Difficulty
+      description: What it touches, and the risks.
+    validations:
+      required: true
+  - type: input
+    id: parent
+    attributes:
+      label: Parent feature
+      description: The issue number of the parent feature; empty when it covers several areas.
+      placeholder: "#60"

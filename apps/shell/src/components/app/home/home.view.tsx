@@ -7,8 +7,9 @@ import {CardView} from "@cardgames/cards/CardView.tsx";
 import {AppBar} from "@cardgames/table-kit/navigation/AppBar.tsx";
 import {AboutButton} from "../../navigation/AboutButton.tsx";
 
-// a few cards fanned out on each tile, null for a card seen from the back
-const FANS: Record<GameId, (Card | null)[]> = {
+// a few cards fanned out on each tile, null for a card seen from the back; two backs for a game not given its cards yet
+const DEFAULT_FAN = [null, null];
+const FANS: Partial<Record<GameId, (Card | null)[]>> = {
     bataille: ["KH", "AS"],
     memory: ["7S", "7C"],
     huitAmericain: ["8S", "8H"],
@@ -47,7 +48,7 @@ export const Home = ({onGameSelected}: { onGameSelected: (gameId: GameId) => voi
                     key={game.id}
                     className="game-tile"
                     onClick={() => onGameSelected(game.id)}>
-                    <Fan cards={FANS[game.id]}/>
+                    <Fan cards={FANS[game.id] ?? DEFAULT_FAN}/>
                     <span className="game-tile-name display-font">{t(`games.${game.id}`)}</span>
                     <span className="game-tile-players"><PlayerCount game={game}/></span>
                     <span className="game-tile-description">{t(`gameDescriptions.${game.id}`)}</span>

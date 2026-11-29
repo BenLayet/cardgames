@@ -13,3 +13,4 @@
 @import "@cardgames/memory/memory.css";
 @import "@cardgames/table-kit/hand-table/hand-table.css";
 @import "@cardgames/pouilleux/pouilleux.css";
+/* new-game:styles (pnpm new-game adds the new games above this line) */
