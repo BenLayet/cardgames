@@ -277,27 +277,19 @@
     "pouilleux": [
       {
         "title": "Goal",
-        "text": "The Old Maid is the jack of spades. Whoever keeps it at the end loses. Alone against the computer, or with 2 to 6 players."
+        "text": "The goal is to get rid of all your cards by making pairs. But the jack of spades, the Old Maid, has no pair: whoever holds it at the end loses."
       },
       {
         "title": "Pairs",
-        "text": "A pair is two cards of the same rank, both red or both black. For example two black 7s (spades and clubs), or two red queens (hearts and diamonds). Your pairs are laid down on their own: your hand only keeps cards without a pair."
+        "text": "A pair is two cards of the same rank, both red or both black. The jack of clubs is taken out of the deck: that is why the jack of spades has no pair. To lay a pair down, tap its two cards."
       },
       {
         "title": "Your turn",
-        "text": "Tap one of the hidden cards of the next player to take it. You do not know which one it is! If it makes a pair with one of your cards, the pair is laid down. Otherwise, you keep it. Then the next player draws from their neighbour."
+        "text": "Pick a hidden card from the next player's hand. Lay your pairs, then tap \"End turn\"."
       },
       {
         "title": "End of the game",
-        "text": "No cards left? You are out, and safe. The game ends when a single player still holds a card: the jack of spades. That player is the Old Maid."
-      },
-      {
-        "title": "Why the jack of spades?",
-        "text": "Before the deal, the jack of clubs is taken out. So the jack of spades has no pair: it goes from hand to hand until the end."
-      },
-      {
-        "title": "With others",
-        "text": "You play on the same device. At the end of your turn, pass the device to the next player, who taps \"Show my cards\" when the others are not looking."
+        "text": "The last player still holding cards loses."
       }
     ],
     "spider": [
