@@ -277,23 +277,27 @@
     "pouilleux": [
       {
         "title": "Goal",
-        "text": "Do not be left with the jack of spades, the Old Maid. Alone against the computer, or with 2 to 6 players on the same device."
+        "text": "The Old Maid is the jack of spades. Whoever keeps it at the end loses. Alone against the computer, or with 2 to 6 players."
       },
       {
-        "title": "The deal",
-        "text": "The jack of clubs is taken out: the jack of spades has no pair. The other 51 cards are all dealt, and everyone lays down their pairs at once: two cards of the same rank and colour, such as the 7 of spades and the 7 of clubs."
+        "title": "Pairs",
+        "text": "A pair is two cards of the same rank, both red or both black. For example two black 7s (spades and clubs), or two red queens (hearts and diamonds). Your pairs are laid down on their own: your hand only keeps cards without a pair."
       },
       {
-        "title": "A turn",
-        "text": "On your turn, tap a hidden card of the next player's hand to take it. If it makes a pair with one of your cards, the pair is laid down. Then the next player plays."
+        "title": "Your turn",
+        "text": "Tap one of the hidden cards of the next player to take it. You do not know which one it is! If it makes a pair with one of your cards, the pair is laid down. Otherwise, you keep it. Then the next player draws from their neighbour."
       },
       {
-        "title": "The end",
-        "text": "A player without cards is out, and has won. The last player with cards keeps the jack of spades: the Old Maid."
+        "title": "End of the game",
+        "text": "No cards left? You are out, and safe. The game ends when a single player still holds a card: the jack of spades. That player is the Old Maid."
+      },
+      {
+        "title": "Why the jack of spades?",
+        "text": "Before the deal, the jack of clubs is taken out. So the jack of spades has no pair: it goes from hand to hand until the end."
       },
       {
         "title": "With others",
-        "text": "Between two turns, pass the device to the next player, who taps \"Show my cards\" when the others are not looking."
+        "text": "You play on the same device. At the end of your turn, pass the device to the next player, who taps \"Show my cards\" when the others are not looking."
       }
     ],
     "spider": [
