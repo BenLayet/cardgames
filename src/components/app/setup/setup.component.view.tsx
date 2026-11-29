@@ -1,10 +1,11 @@
-import {useSofter} from "@softer-components/redux-adapter";
 import type {CSSProperties, KeyboardEvent, ReactNode} from "react";
 import {useTranslation} from "react-i18next";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faPlay, faRobot, faUser} from "@fortawesome/free-solid-svg-icons";
 
-import type {SetupContract} from "./setup.component.ts";
+import type {SetupStore} from "./setup.component.store.ts";
+import {selectors} from "./setup.component.selectors.ts";
+import {useValues} from "../../../state/store.ts";
 import {AppBar} from "../../navigation/AppBar.tsx";
 import {hasRules} from "../../navigation/rules.ts";
 import {MAX_NAME_LENGTH} from "./setup.component.state.ts";
@@ -29,18 +30,19 @@ const onNameEnter = (event: KeyboardEvent<HTMLInputElement>) => {
     else event.currentTarget.blur();
 };
 
+// onStart: a new game; onBack: back to the home page;
 // barActions: what the game adds to the top bar, between the rules and the settings;
 // extraActions: other ways the game offers to start, under the main actions (Spider: the daily challenge)
-export const View = ({path = "", onResume, barActions, extraActions}: {
-    path?: string, onResume?: () => void, barActions?: ReactNode, extraActions?: ReactNode,
+export const Setup = ({store, onStart, onBack, onResume, barActions, extraActions}: {
+    store: SetupStore, onStart: () => void, onBack: () => void, onResume?: () => void, barActions?: ReactNode, extraActions?: ReactNode,
 }) => {
-    const [v, d] = useSofter<SetupContract>(path);
+    const v = useValues(store, selectors);
     const {t} = useTranslation();
     const soloHint = v.hasComputer ? t("soloHint") : t("soloAloneHint");
     const suitCountLabel = (count: number, hint: OptionHintKey | null) =>
         [t("suitCountOption", {count}), hint && t(`optionHints.${hint}`)].filter(Boolean).join(", ");
     return (<div className="setup vstack position-relative">
-            <AppBar title={t(`games.${v.gameId}`)} level={1} onBack={() => d.backRequested()}
+            <AppBar title={t(`games.${v.gameId}`)} level={1} onBack={() => onBack()}
                     rulesOf={hasRules(v.gameId) ? v.gameId : undefined} actions={barActions}/>
             <div className="setup-body vstack align-items-center">
                 <div className="setup-options d-flex flex-column text-center">
@@ -53,7 +55,7 @@ export const View = ({path = "", onResume, barActions, extraActions}: {
                                 className="btn btn-choice text-nowrap"
                                 aria-pressed={v.humanCount === count}
                                 aria-label={count === 1 ? soloHint : t("playerCount", {count})}
-                                onClick={() => d.setPlayersRequested(count)}>
+                                onClick={() => store.setPlayers(count)}>
                                 {count === 1 ? <><FontAwesomeIcon icon={v.hasComputer ? faRobot : faUser}/> {t("solo")}</> : count}
                             </button>)}
                         </div>
@@ -71,7 +73,7 @@ export const View = ({path = "", onResume, barActions, extraActions}: {
                                            autoComplete="off"
                                            enterKeyHint={index < v.seats.length - 1 ? "next" : "done"}
                                            onKeyDown={onNameEnter}
-                                           onChange={event => d.renamePlayerRequested({index, name: event.target.value})}/>
+                                           onChange={event => store.renamePlayer(index, event.target.value)}/>
                                 </div>)}
                             </div>}
                     </div>}
@@ -84,7 +86,7 @@ export const View = ({path = "", onResume, barActions, extraActions}: {
                                 className="btn btn-choice text-nowrap"
                                 aria-pressed={v.playerCount === count}
                                 aria-label={t("playerCount", {count})}
-                                onClick={() => d.setSeatCountRequested(count)}>
+                                onClick={() => store.setSeatCount(count)}>
                                 {count}
                             </button>)}
                         </div>
@@ -99,7 +101,7 @@ export const View = ({path = "", onResume, barActions, extraActions}: {
                                         ? <span className="btn btn-choice seat-kind" aria-hidden="true"><FontAwesomeIcon icon={faUser}/></span>
                                         : <button type="button" className="btn btn-choice seat-kind" aria-pressed={seat === "computer"}
                                                   aria-label={t("seatKind", {number: index + 1, kind})} title={kind}
-                                                  onClick={() => d.toggleSeatRequested(index)}>
+                                                  onClick={() => store.toggleSeat(index)}>
                                             <FontAwesomeIcon icon={seat === "computer" ? faRobot : faUser}/>
                                         </button>}
                                     {computerNumber !== null
@@ -113,7 +115,7 @@ export const View = ({path = "", onResume, barActions, extraActions}: {
                                                      autoComplete="off"
                                                      enterKeyHint={v.seats.slice(index + 1).includes("human") ? "next" : "done"}
                                                      onKeyDown={onNameEnter}
-                                                     onChange={event => d.renamePlayerRequested({index, name: event.target.value})}/>}
+                                                     onChange={event => store.renamePlayer(index, event.target.value)}/>}
                                 </div>;
                             })}
                         </div>
@@ -126,7 +128,7 @@ export const View = ({path = "", onResume, barActions, extraActions}: {
                                     className="btn btn-choice px-3"
                                     disabled={!v.availableCardCounts[index]}
                                     aria-pressed={v.cardCount === option}
-                                    onClick={() => d.setCardCountRequested(option)}>
+                                    onClick={() => store.setCardCount(option)}>
                                     {option}
                                     <OptionHint hint={v.cardCountHints[index]}/>
                                 </button>
@@ -148,7 +150,7 @@ export const View = ({path = "", onResume, barActions, extraActions}: {
                                     aria-pressed={v.suitCount === option}
                                     aria-label={suitCountLabel(option, v.suitCountHints[index])}
                                     title={suitCountLabel(option, v.suitCountHints[index])}
-                                    onClick={() => d.setSuitCountRequested(option)}>
+                                    onClick={() => store.setSuitCount(option)}>
                                     {SUIT_SYMBOLS.slice(0, option)}
                                     <OptionHint hint={v.suitCountHints[index]}/>
                                 </button>
@@ -162,7 +164,7 @@ export const View = ({path = "", onResume, barActions, extraActions}: {
                                 key={option}
                                 className="btn btn-choice px-3 text-nowrap"
                                 aria-pressed={value === option}
-                                onClick={() => d.setChoiceRequested({id, value: option})}>
+                                onClick={() => store.setChoice(id, option)}>
                                 {t(`choices.${id}.values.${option}`)}
                             </button>)}
                         </div>
@@ -174,11 +176,11 @@ export const View = ({path = "", onResume, barActions, extraActions}: {
                             <button onClick={onResume} className="btn btn-lg btn-primary text-nowrap">
                                 <FontAwesomeIcon icon={faPlay}/> {t("resumeGame")}
                             </button>
-                            <button onClick={() => d.startGameRequested()} className="btn btn-lg btn-outline-primary">
+                            <button onClick={() => onStart()} className="btn btn-lg btn-outline-primary">
                                 {t("newGame")}
                             </button>
                         </>
-                        : <button onClick={() => d.startGameRequested()} className="btn btn-lg btn-primary">
+                        : <button onClick={() => onStart()} className="btn btn-lg btn-primary">
                             {t("start")}
                         </button>}
                     {extraActions}

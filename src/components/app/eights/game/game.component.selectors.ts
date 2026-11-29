@@ -1,6 +1,5 @@
-import type {ExtractComponentValuesContract, Selectors} from "@softer-components/types";
-
 import {COMPUTER_SEAT, type State} from "./game.component.state.ts";
+import type {Selectors} from "../../../../state/store.ts";
 import {canDraw, canPass, isEight, isValidMove, playableCards, topCard} from "../../../../model/eights.model.ts";
 import type {Card} from "../../../../model/deck.model.ts";
 import type {SavedEightsGame} from "../../../../services/eights-save.service.ts";
@@ -53,4 +52,3 @@ export const selectors = {
         game: state.game, isSolo: state.isSolo, playerNames: state.playerNames, moveCount: state.moveCount,
     },
 } satisfies Selectors<State>;
-export type Values = ExtractComponentValuesContract<typeof selectors>;

@@ -1,20 +1,23 @@
-import {useSofter} from "@softer-components/redux-adapter";
 import {useTranslation} from "react-i18next";
 
-import type {BattleContract} from "./battle.component";
-import {Game} from "./game";
+import type {BattleStore} from "./battle.component.store.ts";
+import {Game} from "./game/game.component.view.tsx";
 import {AppBar} from "../../navigation/AppBar.tsx";
-import {Setup} from "../setup";
+import {Setup} from "../setup/setup.component.view.tsx";
+import {useStore} from "../../../state/store.ts";
 
-export const View = ({path = ""}) => {
-    const [v, d, c] = useSofter<BattleContract>(path);
+// onHome: back to the home page, from the setup screen
+export const Battle = ({store, onHome}: { store: BattleStore, onHome: () => void }) => {
+    const {isStarted} = useStore(store);
+    // whether a game can be resumed depends on the choices of the setup screen
+    useStore(store.setup);
     const {t} = useTranslation();
     return (
         <main className="vstack p-2 justify-content-between position-relative">
-
-            {v.isStartable && <Setup path={c.setup} onResume={v.canResume ? () => d.resumeRequested() : undefined}/>}
-            {v.shouldMenuBeVisible && <AppBar title={t("games.bataille")} level={2} onBack={() => d.goHomeRequested()} rulesOf="bataille"/>}
-            {v.isStarted && <Game path={c.game}/>}
+            {!isStarted && <Setup store={store.setup} onBack={onHome} onStart={() => store.startGame()}
+                                  onResume={store.canResume() ? () => store.resume() : undefined}/>}
+            {isStarted && <AppBar title={t("games.bataille")} level={2} onBack={() => store.goHome()} rulesOf="bataille"/>}
+            {isStarted && <Game store={store.game} onPlayAgain={() => store.playAgain()} onMenu={() => store.goHome()}/>}
         </main>
     );
 };

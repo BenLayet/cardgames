@@ -1,7 +1,6 @@
-import type {ExtractComponentValuesContract, Selectors} from "@softer-components/types";
-
 import {isCardCountAvailable, isSuitCountAvailable} from "../../../model/games.model.ts";
 import type {State} from "./setup.component.state.ts";
+import {type Selectors, type Values} from "../../../state/store.ts";
 
 const playerCount = (state: State) => state.seats.length;
 // the cards dealt: the deck and the jokers added to it
@@ -51,4 +50,4 @@ export const selectors = {
     // the name shown for each seat during the game, null for a seat named after its number
     seatNames: (state: State) => state.seats.map((_, index) => state.playerNames[index]?.trim() || null),
 } satisfies Selectors<State>;
-export type Values = ExtractComponentValuesContract<typeof selectors>;
+export type SetupValues = Values<typeof selectors>;

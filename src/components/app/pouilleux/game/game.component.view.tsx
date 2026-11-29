@@ -1,10 +1,11 @@
-import {useSofter} from "@softer-components/redux-adapter";
 import {type CSSProperties, useMemo, useRef} from "react";
 import {useTranslation} from "react-i18next";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faCheck, faHandPointer} from "@fortawesome/free-solid-svg-icons";
 
-import type {GameContract} from "./game.component.ts";
+import type {PouilleuxGameStore} from "./game.component.store.ts";
+import {selectors} from "./game.component.selectors.ts";
+import {useValues} from "../../../../state/store.ts";
 import {pouilleuxLayout} from "./game.component.layout.ts";
 import {useMeasure} from "../../../../hooks/useMeasure.ts";
 import {AnimatedCardView, type LayoutState} from "../../../card/AnimatedCardView.tsx";
@@ -22,15 +23,17 @@ const MESSY_LEVEL = 6;
 // the cards are dealt one after the other
 const DEAL_STAGGER_MS = 20;
 
-export const View = ({path = ""}) => {
-    const [v] = useSofter<GameContract>(path);
-    return v.isDealt ? <Table key={v.seatCount} path={path}/> : null;
+type GameProps = { store: PouilleuxGameStore, onPlayAgain: () => void, onMenu: () => void };
+
+export const Game = (props: GameProps) => {
+    const v = useValues(props.store, selectors);
+    return v.isDealt ? <Table key={v.seatCount} {...props}/> : null;
 };
 
 type Placed = { card: Card, placement: CardPlacement };
 
-const Table = ({path}: { path: string }) => {
-    const [v, d] = useSofter<GameContract>(path);
+const Table = ({store, onPlayAgain, onMenu}: GameProps) => {
+    const v = useValues(store, selectors);
     const {t} = useTranslation();
     const cardName = useCardName();
     const tableRef = useRef<HTMLDivElement>(null);
@@ -85,8 +88,8 @@ const Table = ({path}: { path: string }) => {
 
     // a card of the hand touched: the second card of a pair lays the pair down
     const onHandCard = (card: Card) => {
-        if (v.selected !== null && v.selected !== card && isPair(v.selected, card)) d.pairRequested([v.selected, card]);
-        else d.cardSelected(card);
+        if (v.selected !== null && v.selected !== card && isPair(v.selected, card)) store.layPair(v.selected, card);
+        else store.selectCard(card);
     };
 
     // the computers are numbered when there are several of them
@@ -156,7 +159,7 @@ const Table = ({path}: { path: string }) => {
                                 style={{left: at.x - layout.cardWidth / 2, top: at.y - layout.cardHeight / 2, width: layout.cardWidth, transform: `rotate(${at.angle}deg)`}}
                                 aria-label={t("pouilleuxStatus.drawAction", {number: index + 1, name: seatName(drawFrom)})}
                                 disabled={!v.canDraw}
-                                onClick={() => d.drawRequested(index)}/>)}
+                                onClick={() => store.draw(index)}/>)}
                     {/* each card of the hand at the bottom: two cards that make a pair are laid down */}
                     {v.isHandVisible && v.hand.map((card, index) => {
                         const at = layout.hand[index];
@@ -175,18 +178,18 @@ const Table = ({path}: { path: string }) => {
             {v.isWaitingForHandover && <div className="eights-panel" style={{"--seat-color": `var(--app-seat-${v.turn})`} as CSSProperties}>
                 <p className="eights-handover-name"><i className="seat-dot" aria-hidden="true"/> {t("eightsStatus.turnOf", {name: seatName(v.turn)})}</p>
                 <p>{t("eightsStatus.handoverHint")}</p>
-                <button type="button" className="btn btn-lg btn-primary" onClick={() => d.handShown()}>
+                <button type="button" className="btn btn-lg btn-primary" onClick={() => store.showHand()}>
                     <FontAwesomeIcon icon={faHandPointer}/> {t("eightsStatus.showHand")}
                 </button>
             </div>}
         </div>
         <TableActions status={status()}>
-            <button className="btn table-action" disabled={!v.canEndTurn} onClick={() => d.endTurnRequested()}>
+            <button className="btn table-action" disabled={!v.canEndTurn} onClick={() => store.endTurn()}>
                 <FontAwesomeIcon icon={faCheck}/>
                 <span>{t("pouilleuxStatus.endTurn")}</span>
             </button>
         </TableActions>
-        {v.hasGameEnded && v.loser !== null && <EndMessage onPlayAgain={() => d.playAgainRequested()} onMenu={() => d.menuRequested()}>
+        {v.hasGameEnded && v.loser !== null && <EndMessage onPlayAgain={() => onPlayAgain()} onMenu={() => onMenu()}>
             {v.isSingleHuman && v.loser === v.viewer
                 ? <>
                     <h2>{t("pouilleuxEnd.youLost")}</h2>

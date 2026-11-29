@@ -1,19 +1,23 @@
-import {useSofter} from "@softer-components/redux-adapter";
 import {useTranslation} from "react-i18next";
 
-import type {PouilleuxContract} from "./pouilleux.component";
-import {Game} from "./game";
+import type {PouilleuxStore} from "./pouilleux.component.store.ts";
+import {Game} from "./game/game.component.view.tsx";
 import {AppBar} from "../../navigation/AppBar.tsx";
-import {Setup} from "../setup";
+import {Setup} from "../setup/setup.component.view.tsx";
+import {useStore} from "../../../state/store.ts";
 
-export const View = ({path = ""}) => {
-    const [v, d, c] = useSofter<PouilleuxContract>(path);
+// onHome: back to the home page, from the setup screen
+export const Pouilleux = ({store, onHome}: { store: PouilleuxStore, onHome: () => void }) => {
+    const {isStarted} = useStore(store);
+    // whether a game can be resumed depends on the choices of the setup screen
+    useStore(store.setup);
     const {t} = useTranslation();
     return (
         <main className="vstack p-2 justify-content-between position-relative">
-            {v.isStartable && <Setup path={c.setup} onResume={v.canResume ? () => d.resumeRequested() : undefined}/>}
-            {v.isStarted && <AppBar title={t("games.pouilleux")} level={2} onBack={() => d.goHomeRequested()} rulesOf="pouilleux"/>}
-            {v.isStarted && <Game path={c.game}/>}
+            {!isStarted && <Setup store={store.setup} onBack={onHome} onStart={() => store.startGame()}
+                                  onResume={store.canResume() ? () => store.resume() : undefined}/>}
+            {isStarted && <AppBar title={t("games.pouilleux")} level={2} onBack={() => store.goHome()} rulesOf="pouilleux"/>}
+            {isStarted && <Game store={store.game} onPlayAgain={() => store.playAgain()} onMenu={() => store.goHome()}/>}
         </main>
     );
 };

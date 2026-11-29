@@ -14,7 +14,7 @@ Features: a setup screen per game (for Battle: Solo against the computer or 2 to
 
 - [React 19](https://react.dev/) and TypeScript
 - [Vite](https://vite.dev/) for dev server and build, [Vitest](https://vitest.dev/) for tests
-- [softer-components](https://www.npmjs.com/package/@softer-components/types) on top of Redux for state (components are split into state, updaters, effects, selectors and views)
+- plain TypeScript stores for state (`src/state/store.ts`): a class per component holds its state, changes it with [immer](https://immerjs.github.io/immer/) and is read by the view through `useValues` and a `selectors` object of pure functions
 - [i18next](https://www.i18next.com/) / react-i18next for translations
 - the browser's Web Animations API for card animations, without a library (see `docs/ANIMATIONS.md`)
 - [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) for the manifest and service worker

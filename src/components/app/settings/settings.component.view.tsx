@@ -1,10 +1,10 @@
-import {useSofter} from "@softer-components/redux-adapter";
 import {useTranslation} from "react-i18next";
-import {useEffect} from "react";
+import {useEffect, useState} from "react";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faGear, faMusic, faVolumeHigh, faVolumeLow, faVolumeXmark, faXmark, type IconDefinition} from "@fortawesome/free-solid-svg-icons";
 
-import type {SettingsContract} from "./settings.component.ts";
+import type {SettingsStore} from "./settings.component.store.ts";
+import {useStore} from "../../../state/store.ts";
 import type {Language} from "../../../services/language.service.ts";
 
 // written in their own language, so they can be recognized whatever the current language
@@ -35,37 +35,40 @@ const VolumeRow = ({label, offLabel, icon, volume, onChange}: {
     );
 };
 
-export const View = ({path = ""}) => {
-    const [v, d] = useSofter<SettingsContract>(path);
+export const Settings = ({store}: { store: SettingsStore }) => {
+    const v = useStore(store);
+    // whether the menu is open is the view's own: nothing else depends on it
+    const [isMenuOpen, setMenuOpen] = useState(false);
+    const toggleMenu = () => setMenuOpen(open => !open);
     const {t} = useTranslation();
     // the Escape key closes the menu, like the other windows over the screen
     useEffect(() => {
-        if (!v.isMenuOpen) return;
+        if (!isMenuOpen) return;
         const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") d.toggleMenuRequested();
+            if (event.key === "Escape") toggleMenu();
         };
         window.addEventListener("keydown", onKeyDown);
         return () => window.removeEventListener("keydown", onKeyDown);
-    }, [v.isMenuOpen, d]);
+    }, [isMenuOpen]);
     return (
         <div className="settings-menu">
             <button
                 className="btn btn-outline-primary"
                 title={t("settings")}
                 aria-label={t("settings")}
-                aria-expanded={v.isMenuOpen}
-                onClick={() => d.toggleMenuRequested()}>
-                <FontAwesomeIcon icon={v.isMenuOpen ? faXmark : faGear}/>
+                aria-expanded={isMenuOpen}
+                onClick={() => toggleMenu()}>
+                <FontAwesomeIcon icon={isMenuOpen ? faXmark : faGear}/>
             </button>
-            {v.isMenuOpen && <>
-                <div className="settings-menu-backdrop" onClick={() => d.toggleMenuRequested()}/>
+            {isMenuOpen && <>
+                <div className="settings-menu-backdrop" onClick={() => toggleMenu()}/>
                 <div className="settings-menu-panel" role="dialog" aria-label={t("settings")}>
                     <div className="settings-menu-row">
                         <span>{t("language")}</span>
                         <span className="d-inline-flex gap-2">
                             {v.languages.map(language => <button
                                 key={language}
-                                onClick={() => d.setLanguageRequested(language)}
+                                onClick={() => store.setLanguage(language)}
                                 className={`btn ${v.language === language ? 'btn-primary' : 'btn-outline-primary'}`}
                                 title={LANGUAGE_LABELS[language].name}
                                 aria-label={LANGUAGE_LABELS[language].switchTo}>
@@ -76,11 +79,11 @@ export const View = ({path = ""}) => {
                     <VolumeRow
                         label={t("music")} offLabel={t("musicOff")} icon={faMusic}
                         volume={v.musicVolume}
-                        onChange={volume => d.setMusicVolumeRequested(volume)}/>
+                        onChange={volume => store.setMusicVolume(volume)}/>
                     <VolumeRow
                         label={t("sounds")} offLabel={t("soundsOff")} icon={v.soundsVolume < 50 ? faVolumeLow : faVolumeHigh}
                         volume={v.soundsVolume}
-                        onChange={volume => d.setSoundsVolumeRequested(volume)}/>
+                        onChange={volume => store.setSoundsVolume(volume)}/>
                 </div>
             </>}
         </div>

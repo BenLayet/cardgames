@@ -2,10 +2,11 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
-import {App} from "./components/app";
+import {App} from "./components/app/app.component.view.tsx";
+import type {AppStore} from "./components/app/app.component.store.ts";
 import {UpdateBanner} from "./components/navigation/UpdateBanner.tsx";
 
-const AppShell = () => {
+const AppShell = ({store}: { store: AppStore }) => {
   const {t, i18n } = useTranslation();
   useEffect(() => {
     const appTitle = t('title');
@@ -16,7 +17,7 @@ const AppShell = () => {
 
   return i18n.isInitialized ? (
     <>
-      <App path="" />
+      <App store={store}/>
       <UpdateBanner />
     </>
   ) : (
