@@ -4,6 +4,10 @@
   "version": "0.0.0",
   "description": "The shared pieces of a game table: setup screen, top bar, table actions, end message, effects, store, saves.",
   "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests"
+  },
   "exports": {
     "./*": "./src/*"
   },

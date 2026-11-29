@@ -4,8 +4,14 @@
   "version": "0.0.0",
   "description": "Memory: its pure domain (rules), its saves and its React ui.",
   "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests"
+  },
   "exports": {
-    "./*": "./src/*"
+    ".": "./src/index.ts",
+    "./test/fakes.ts": "./src/test/fakes.ts",
+    "./*.css": "./src/ui/*.css"
   },
   "dependencies": {
     "@cardgames/game-api": "workspace:*",

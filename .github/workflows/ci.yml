@@ -10,6 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # the whole history, to compare a pull request with its base branch
+          fetch-depth: 0
 
       # Version comes from the "packageManager" field in package.json (pnpm@10.33.2)
       - uses: pnpm/action-setup@v4
@@ -20,13 +23,59 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm test
-      - run: pnpm build
+
+      # On main, everything is checked. On a pull request, only the packages it changes and those that depend on them,
+      # unless it changes something outside the packages (configuration, lockfile, end-to-end tests…): then everything.
+      # A pull request that changes only Markdown files runs no test.
+      - name: Choose what to check
+        id: scope
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            echo "full=true" >> "$GITHUB_OUTPUT"; echo "app=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          base="origin/$BASE_REF"
+          changed=$(git diff --name-only "$base"...HEAD | grep -vE '\.md$' || true)
+          echo "Changed files, Markdown aside:"; echo "$changed"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          if [ -z "$changed" ]; then
+            echo "full=false" >> "$GITHUB_OUTPUT"; echo "app=false" >> "$GITHUB_OUTPUT"
+          elif echo "$changed" | grep -qvE '^(packages|games|apps)/'; then
+            echo "full=true" >> "$GITHUB_OUTPUT"; echo "app=true" >> "$GITHUB_OUTPUT"
+          else
+            # the application depends on every package: it is built and tested end to end for any change of a package
+            echo "full=false" >> "$GITHUB_OUTPUT"; echo "app=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Type check
+        if: steps.scope.outputs.app == 'true'
+        run: pnpm exec tsc -b
+
+      - name: Lint and unit tests, everything
+        if: steps.scope.outputs.full == 'true'
+        run: |
+          pnpm lint
+          pnpm test
+
+      - name: Lint and unit tests, the changed packages and those that depend on them
+        if: steps.scope.outputs.full == 'false' && steps.scope.outputs.app == 'true'
+        env:
+          BASE: ${{ steps.scope.outputs.base }}
+        run: |
+          pnpm --filter "...[$BASE]" list --depth -1
+          pnpm --filter "...[$BASE]" lint
+          pnpm --filter "...[$BASE]" test
+
+      - name: Build
+        if: steps.scope.outputs.app == 'true'
+        run: pnpm --filter @cardgames/shell build
 
       # the end-to-end tests drive the application in Chromium
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:e2e
+      - if: steps.scope.outputs.app == 'true'
+        run: pnpm exec playwright install --with-deps chromium
+      - if: steps.scope.outputs.app == 'true'
+        run: pnpm test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

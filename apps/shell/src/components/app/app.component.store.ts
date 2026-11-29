@@ -2,11 +2,11 @@ import {Store} from "@cardgames/table-kit/state/store.ts";
 import type {GameId} from "@cardgames/game-api/games.model.ts";
 import {gameDefinition} from "../../games.ts";
 import {SettingsStore, type SettingsDependencies} from "./settings/settings.component.store.ts";
-import {BattleStore, type BattleDependencies} from "@cardgames/battle/ui/battle.component.store.ts";
-import {EightsStore, type EightsDependencies} from "@cardgames/eights/ui/eights.component.store.ts";
-import {MemoryStore, type MemoryDependencies} from "@cardgames/memory/ui/memory.component.store.ts";
-import {PouilleuxStore, type PouilleuxDependencies} from "@cardgames/pouilleux/ui/pouilleux.component.store.ts";
-import {SpiderStore, type SpiderDependencies} from "@cardgames/spider/ui/spider.component.store.ts";
+import {BattleStore, type BattleDependencies} from "@cardgames/battle";
+import {EightsStore, type EightsDependencies} from "@cardgames/eights";
+import {MemoryStore, type MemoryDependencies} from "@cardgames/memory";
+import {PouilleuxStore, type PouilleuxDependencies} from "@cardgames/pouilleux";
+import {SpiderStore, type SpiderDependencies} from "@cardgames/spider";
 
 export type AppDependencies = BattleDependencies & EightsDependencies & MemoryDependencies & PouilleuxDependencies
     & SettingsDependencies & SpiderDependencies;

@@ -1,10 +1,10 @@
 import type {AppStore} from "./app.component.store.ts";
-import {Battle} from "@cardgames/battle/ui/battle.component.view.tsx";
-import {Eights} from "@cardgames/eights/ui/eights.component.view.tsx";
-import {Memory} from "@cardgames/memory/ui/memory.component.view.tsx";
-import {Pouilleux} from "@cardgames/pouilleux/ui/pouilleux.component.view.tsx";
+import {Battle} from "@cardgames/battle";
+import {Eights} from "@cardgames/eights";
+import {Memory} from "@cardgames/memory";
+import {Pouilleux} from "@cardgames/pouilleux";
 import {Settings} from "./settings/settings.component.view.tsx";
-import {Spider} from "@cardgames/spider/ui/spider.component.view.tsx";
+import {Spider} from "@cardgames/spider";
 import {Home} from "./home/home.view";
 import {SettingsSlot} from "@cardgames/table-kit/navigation/settings-slot.ts";
 import {useStore} from "@cardgames/table-kit/state/store.ts";

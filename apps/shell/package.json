@@ -4,13 +4,15 @@
   "version": "0.0.0",
   "description": "The Card Games application: home page, settings, audio, language, updates, PWA; it shows each game.",
   "type": "module",
-  "exports": {
-    "./*": "./src/*"
-  },
   "scripts": {
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests",
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview"
+  },
+  "exports": {
+    "./*": "./src/*"
   },
   "dependencies": {
     "@cardgames/game-api": "workspace:*",
