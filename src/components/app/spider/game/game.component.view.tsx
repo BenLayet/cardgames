@@ -89,7 +89,7 @@ export const View = ({path = "", onBack, barActions, victory, showClock = false}
         sparks.current?.burst({...at, color: suitColor(v.completed[sequence]), count, speed: cardWidth * speed});
         if (moment === "whole") d.sequenceCelebrated();
     };
-    // a move that empties a column (not an undo, not a completed sequence leaving) gets a few sparks and a light sound
+    // a move that empties a column (not an undo, not a completed sequence leaving) gets a few sparks, without sound
     const previous = useRef({columns: v.columns, played: v.playedCount, completed: v.completed.length});
     const onColumnsChanged = useEffectEvent(() => {
         const before = previous.current;
@@ -102,7 +102,6 @@ export const View = ({path = "", onBack, barActions, victory, showClock = false}
         const cardWidth = (measured?.cardHeight ?? 0) / CARD_RATIO;
         sparks.current?.burst({x: rect.left + rect.width / 2, y: rect.top + cardWidth * CARD_RATIO / 2, color: "--app-gold",
             count: EMPTIED_SPARKS.count, speed: cardWidth * EMPTIED_SPARKS.speed});
-        d.columnEmptied();
     });
     useEffect(() => {
         onColumnsChanged();

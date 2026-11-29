@@ -26,8 +26,6 @@ export const uiEvents = [
     "sequenceCelebrated",
     // the application goes to the background: the game is kept with its time
     "gameHidden",
-    // a move left a column empty, with its sparks
-    "columnEmptied",
 ] as const;
 export const allEvents = [
     ...uiEvents,

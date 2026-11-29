@@ -505,13 +505,5 @@ describe("spider game", () => {
 
             expect(values().savedGame().usedUndo).toBe(true);
         });
-
-        it("plays a light sound when a column is emptied", async () => {
-            await deal([cards("8S"), cards("9H")]);
-
-            await store.when(event("columnEmptied"));
-
-            expect(audioService.playPop).toHaveBeenCalled();
-        });
     });
 });
