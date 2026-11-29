@@ -2,15 +2,18 @@ import type {EventsContract} from "@softer-components/types";
 
 import type {Values} from "./game.component.selectors.ts";
 import type {PouilleuxMove} from "../../../../model/pouilleux.model.ts";
+import type {Card} from "../../../../model/deck.model.ts";
+import type {SeatKind} from "../../../../model/games.model.ts";
 import type {SavedPouilleuxGame} from "../../../../services/pouilleux-save.service.ts";
 
-// the players: one human against the computer, which plays the second seat, or 2 to 6 humans,
-// with the names typed on the setup screen (null for a player named after their number)
-export type PouilleuxPlayers = { isSolo: boolean, playerNames: (string | null)[] };
+// the players: who plays each seat, the first one always a human, and the names typed on the setup screen
+// (null for a computer and for a player named after their number)
+export type PouilleuxPlayers = { seats: SeatKind[], playerNames: (string | null)[] };
 
-// what the player does: draw the card at a place of the next player's hand; between humans, the next player
-// shows their hand once the device is in their hands; the end of a game: a new game, or the menu of the game
-export const uiEvents = ["drawRequested", "handShown", "playAgainRequested", "menuRequested"] as const;
+// what the player does: draw the card at a place of the next player's hand; touch a card of their hand, then the one
+// that makes a pair with it to lay them down; end their turn; between humans, the next player shows their hand once
+// the device is in their hands; the end of a game: a new game, or the menu of the game
+export const uiEvents = ["drawRequested", "cardSelected", "pairRequested", "endTurnRequested", "handShown", "playAgainRequested", "menuRequested"] as const;
 export const allEvents = [
     ...uiEvents,
     "dealRequested",
@@ -28,6 +31,8 @@ export const allEvents = [
 export type Events = EventsContract<
     typeof allEvents, {
         drawRequested: number,
+        cardSelected: Card,
+        pairRequested: [Card, Card],
         dealRequested: PouilleuxPlayers,
         dealCompleted: number,
         restoreRequested: PouilleuxPlayers,

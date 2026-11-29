@@ -16,6 +16,8 @@ export type CardPlacement<Location extends StackLocation = StackLocation> = {
     stackIndex: number;
     index: number;
     messyLevel: number;
+    // a turn given to the card on top of its tilt, in degrees: the cards of a hand held in a fan
+    angle?: number;
 };
 export type CardWithPlacement<Location extends StackLocation = StackLocation> = {
     card: Card;

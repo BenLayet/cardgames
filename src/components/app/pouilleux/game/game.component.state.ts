@@ -1,15 +1,14 @@
 import type {PouilleuxGame} from "../../../../model/pouilleux.model.ts";
+import type {Card} from "../../../../model/deck.model.ts";
+import type {SeatKind} from "../../../../model/games.model.ts";
 import type {PouilleuxVariant} from "../../../../services/pouilleux-save.service.ts";
-
-// in a game against the computer, the computer plays the second seat
-export const COMPUTER_SEAT = 1;
 
 export const initialState = {
     // the hands and the pairs laid down, null until they are dealt
     game: null as PouilleuxGame | null,
-    // one human against the computer, or only humans
-    isSolo: true,
-    // the name typed for each seat, null for a player named after their number
+    // who plays each seat
+    seats: [] as SeatKind[],
+    // the name typed for each seat, null for a computer and for a player named after their number
     playerNames: [] as (string | null)[],
     // the kind of game, under which it is saved
     variant: null as PouilleuxVariant | null,
@@ -19,6 +18,10 @@ export const initialState = {
     isHandShown: false,
     // a resumed game shows its cards where they are, without dealing them
     isRestored: false,
+    // the card of the hand touched first, waiting for the one that makes a pair with it
+    selected: null as Card | null,
+    // the last two cards touched did not make a pair
+    isNotAPair: false,
 };
 
 export type State = typeof initialState;

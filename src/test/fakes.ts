@@ -158,7 +158,7 @@ export const fakeEightsSaveService = () => {
 
 export const fakePouilleuxSaveService = () => {
     const saved = new Map<string, { variant: PouilleuxVariant, game: SavedPouilleuxGame }>();
-    const key = ({players}: PouilleuxVariant) => String(players);
+    const key = ({seats}: PouilleuxVariant) => seats.join();
     return {
         load: (variant: PouilleuxVariant) => saved.get(key(variant))?.game ?? null,
         save: vi.fn((variant: PouilleuxVariant, game: SavedPouilleuxGame) => {

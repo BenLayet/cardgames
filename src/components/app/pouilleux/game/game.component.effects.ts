@@ -1,8 +1,7 @@
 import type {Effects} from "@softer-components/types";
 
 import type {Contract} from "./game.component.contract.ts";
-import {COMPUTER_SEAT} from "./game.component.state.ts";
-import {computerMove, viewOf} from "../../../../model/pouilleux.model.ts";
+import {computerMove, type PouilleuxGame, type PouilleuxMove, viewOf} from "../../../../model/pouilleux.model.ts";
 import type {AudioService} from "../../../../services/audio.service.ts";
 import type {SchedulerService} from "../../../../services/scheduler.service.ts";
 import {pouilleuxVariant, type PouilleuxSaveService} from "../../../../services/pouilleux-save.service.ts";
@@ -13,43 +12,48 @@ export type Dependencies = {
     pouilleuxSaveService: PouilleuxSaveService,
 };
 
-// how long the computer hesitates before drawing, so that the player can follow it
+// how long the computer hesitates before each move, so that the players can follow it: longer before it draws
 export const COMPUTER_DELAY_MS = 1100;
+const COMPUTER_DELAYS_MS: Record<PouilleuxMove["type"], number> = {draw: COMPUTER_DELAY_MS, pair: 700, endTurn: 800};
 
 export const effects = ({audioService, schedulerService, pouilleuxSaveService}: Dependencies): Effects<Contract> => {
-    // the computer plays after a while, unless something else was played meanwhile
-    const computerLater = (computerTurnStarted: (step: number) => void, values: { isComputerTurn: () => boolean, moveCount: () => number }) => {
-        if (!values.isComputerTurn()) return;
+    // the computer whose turn it is plays after a while, unless something else was played meanwhile
+    const computerLater = (computerTurnStarted: (step: number) => void, values: { game: () => PouilleuxGame | null, isComputerTurn: () => boolean, moveCount: () => number }) => {
+        const game = values.game();
+        if (!values.isComputerTurn() || game === null) return;
+        const move = computerMove(viewOf(game, game.turn), () => 0);
+        if (move === null) return;
         const step = values.moveCount();
-        schedulerService.schedule(() => computerTurnStarted(step), COMPUTER_DELAY_MS);
+        schedulerService.schedule(() => computerTurnStarted(step), COMPUTER_DELAYS_MS[move.type]);
     };
     return {
-        dealRequested: ({dealCompleted}, {payload: {isSolo, playerNames}}) => {
+        dealRequested: ({dealCompleted}, {payload: {seats}}) => {
             schedulerService.cancelAll();
             // a new game replaces the one of the same kind that could be resumed, once it is played
-            pouilleuxSaveService.clear(pouilleuxVariant(isSolo, playerNames.length));
+            pouilleuxSaveService.clear(pouilleuxVariant(seats));
             dealCompleted(Math.floor(Math.random() * 2 ** 31));
         },
-        // against the computer, the computer may be the first one to draw
+        // a computer may be the first one to play
         dealCompleted: ({computerTurnStarted}, {values}) => computerLater(computerTurnStarted, values),
         // the game of the kind chosen on the menu goes on, with the names typed on the menu, which may have changed since
-        restoreRequested: ({gameRestored}, {payload: {isSolo, playerNames}}) => {
+        restoreRequested: ({gameRestored}, {payload: {seats, playerNames}}) => {
             schedulerService.cancelAll();
-            const saved = pouilleuxSaveService.load(pouilleuxVariant(isSolo, playerNames.length));
-            // a game of another number of players is not this one
-            if (saved?.game.hands.length === playerNames.length) gameRestored({...saved, isSolo, playerNames});
+            const saved = pouilleuxSaveService.load(pouilleuxVariant(seats));
+            // a game of other players is not this one
+            if (saved?.game.hands.length === seats.length) gameRestored({...saved, seats, playerNames});
         },
         gameRestored: ({computerTurnStarted}, {values}) => computerLater(computerTurnStarted, values),
-        // the computer draws from what it may see of the game, as a player on a server would
+        // the computer plays from what it may see of the game, as a player on a server would
         computerTurnStarted: ({movePlayed}, {payload: step, values}) => {
             const game = values.game();
             if (game === null || step !== values.moveCount() || !values.isComputerTurn()) return;
-            movePlayed(computerMove(viewOf(game, COMPUTER_SEAT), Math.random));
+            const move = computerMove(viewOf(game, game.turn), Math.random);
+            if (move !== null) movePlayed(move);
         },
         // the game is saved after each move: a game where nobody has played yet is not kept
-        movePlayed: ({computerTurnStarted, gameSaved}, {values}) => {
-            if (values.lastDraw()?.paired) audioService.playPop();
-            else audioService.playCardSlide();
+        movePlayed: ({computerTurnStarted, gameSaved}, {payload: move, values}) => {
+            if (move.type === "pair") audioService.playPop();
+            else if (move.type === "draw") audioService.playCardSlide();
             if (values.hasGameEnded()) return;
             const variant = values.variant();
             const saved = values.savedGame();
@@ -59,11 +63,11 @@ export const effects = ({audioService, schedulerService, pouilleuxSaveService}: 
             }
             computerLater(computerTurnStarted, values);
         },
-        // an ended game is not kept; against the computer, the crowd is disappointed when the player keeps the jack
+        // an ended game is not kept; against computers, the crowd is disappointed when the single human keeps the jack
         gameEnded: (_, {values}) => {
             const variant = values.variant();
             if (variant !== null) pouilleuxSaveService.clear(variant);
-            if (values.isSolo() && values.loser() === 0) audioService.playCrowdDisappointment();
+            if (values.isSingleHuman() && values.loser() === values.viewer()) audioService.playCrowdDisappointment();
             else audioService.playApplause();
         },
         menuRequested: () => {

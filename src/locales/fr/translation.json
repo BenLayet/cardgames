@@ -504,26 +504,29 @@
     "chooseSuit": "Choisis la couleur à suivre"
   },
   "pouilleuxStatus": {
-    "draw": "{{name}}\u00a0: pioche une carte chez {{from}}",
-    "draw_you": "À toi\u00a0: pioche une carte dans la main de l'ordinateur",
-    "computerDraws": "L'ordinateur pioche une carte dans ta main…",
-    "paired": "Paire pour {{name}}\u00a0: {{card}}",
-    "paired_you": "Tu poses une paire\u00a0: {{card}}",
-    "youDrew": "Tu as pioché\u00a0: {{card}}",
+    "draw": "{{name}}\u00a0: choisis une carte chez {{from}}",
+    "draw_you": "À toi\u00a0: choisis une carte chez {{from}}",
     "drewFromYou": "{{name}} t'a pris\u00a0: {{card}}",
     "out": "Sorti",
     "pairs_one": "{{count}} paire",
     "pairs_other": "{{count}} paires",
     "drawAction": "Piocher la carte {{number}} de {{name}}",
     "yourHand": "Ta main",
-    "paired_computer": "L'ordinateur pose une paire\u00a0: {{card}}",
-    "drewFromYou_computer": "L'ordinateur t'a pris\u00a0: {{card}}"
+    "firstTurn": "{{name}}\u00a0: pose tes paires, puis choisis une carte chez {{from}}",
+    "firstTurn_you": "À toi\u00a0: pose tes paires, puis choisis une carte chez {{from}}",
+    "drew": "{{name}} a pioché\u00a0: {{card}}. Pose tes paires, puis «\u00a0Fin du tour\u00a0»",
+    "drew_you": "Tu as pioché\u00a0: {{card}}. Pose tes paires, puis «\u00a0Fin du tour\u00a0»",
+    "selected": "Touche la carte qui fait la paire",
+    "notAPair": "Pas une paire\u00a0: même valeur, toutes les deux rouges ou toutes les deux noires",
+    "computerPlays": "{{name}} joue…",
+    "turnOf": "Au tour de {{name}}",
+    "endTurn": "Fin du tour"
   },
   "pouilleuxEnd": {
     "youLost": "Tu es le pouilleux\u00a0!",
     "loser": "{{name}} est le pouilleux\u00a0!",
     "kept": "Le valet de pique est resté sans paire.",
-    "computerKept": "L'ordinateur garde le valet de pique."
+    "keptBy": "{{name}} garde le valet de pique."
   },
   "computerNumber": "Ordinateur {{number}}",
   "seatKind": "Joueur {{number}}\u00a0: {{kind}}, touche pour changer"
