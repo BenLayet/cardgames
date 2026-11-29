@@ -303,35 +303,39 @@
     "spider": [
       {
         "title": "Goal",
-        "text": "Build sequences from king down to ace in one suit. A complete sequence goes to the places at the top left; fill them all to win."
+        "text": "Build sequences from king down to ace in one suit (all spades, for example). A complete sequence goes to the top left. When every sequence is gone, you win."
       },
       {
         "title": "Moving",
-        "text": "A card goes on the rank just above: a 6 on a 7. A same-suit run moves as one. An empty column takes anything. A greyed card cannot move for now."
+        "text": "Put a card on a card one rank higher, of any suit: a 6 on a 7. Cards that follow each other in one suit move together. An empty column takes any card. A greyed card cannot move for now."
       },
       {
         "title": "Stock",
-        "text": "It deals one card on each column. It is only possible when every column holds at least one card."
+        "text": "Stuck? Tap the stock: it deals one card on each column. No column may be empty first."
       },
       {
         "title": "Help",
-        "text": "The light bulb suggests a move; press it again for the next move, then to hide the hint. The arrow undoes the last move; hold it to keep undoing, four moves a second. Each undo counts as a move. The \"Positions\" bookmark keeps up to three positions; going back to one counts as a move, cannot be undone, and Undo then goes on from that position. A new game clears them."
+        "text": "The light bulb shows a possible move. Tap it again to see another one. The arrow undoes the last move; hold it to undo several moves. Each undo counts as a move."
+      },
+      {
+        "title": "Positions",
+        "text": "The bookmark keeps up to three positions, to come back to later. Going back to a position counts as a move, and cannot be undone. A new game clears them."
       },
       {
         "title": "Records",
-        "text": "Each won game is ranked among the ten best of its kind (number of cards and of suits), by moves and by time, of all time, over 30 days and over 7 days. The clock starts with the first move, shows at the bottom next to the moves, and runs only while the game is on screen; the Spider menu can hide it. The trophy at the top shows the rankings; Reset clears them all."
+        "text": "Each won game enters the ranking of the ten best, by moves and by time. The trophy at the top shows the rankings. The clock starts with the first move; you can hide it on the Spider menu."
       },
       {
         "title": "Daily challenge",
-        "text": "Each day, one deal is the same for every player, for each number of cards and suits. It has its own save, next to the game in progress. Once won, \"Share\" sends your result to compare it. \"Replay this deal\", at the end of a game, deals the same cards again to beat your score."
+        "text": "Each day, one deal is the same for everyone. Win it, then tap \"Share\" to compare your result. At the end of a game, \"Replay this deal\" deals the same cards again."
       },
       {
         "title": "Achievements and streaks",
-        "text": "The medal at the top shows the achievements: win without undo, without hint, in few moves… Each day you win at least one game makes your streak of days won in a row longer."
+        "text": "The medal at the top shows the achievements: win without undo, without hint… Win at least one game each day to make your streak longer."
       },
       {
         "title": "With a keyboard",
-        "text": "Tab goes from card to card, Enter or Space plays the card as a tap would, then picks the column. Escape puts the raised cards down."
+        "text": "Tab goes from card to card. Enter or Space takes the card, then picks the column. Escape puts the cards down."
       }
     ]
   },
