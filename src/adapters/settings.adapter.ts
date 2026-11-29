@@ -20,6 +20,13 @@ const MIGRATIONS: readonly Migration[] = [
     ({soundsEnabled, ...settings}) => soundsEnabled === false && settings.soundsVolume === undefined
         ? {...settings, soundsVolume: 0}
         : settings,
+    // 3 → 4: whether the clock of Spider shows moved from the settings to the Spider menu
+    ({showClock, ...settings}) => {
+        if (showClock !== false) return settings;
+        const choices = isStoredObject(settings.choices) ? settings.choices : {};
+        const spider = isStoredObject(choices.spider) ? choices.spider : {};
+        return {...settings, choices: {...choices, spider: {...spider, clock: 0}}};
+    },
 ];
 const SCHEMA_VERSION = MIGRATIONS.length;
 

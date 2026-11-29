@@ -13,8 +13,6 @@ export type Settings = {
     seats: Partial<Record<GameId, SeatKind[]>>;
     // the names typed for each seat, shared by all the games ("" when none was typed)
     playerNames: string[];
-    // the time played shows during a game of Spider
-    showClock: boolean;
     // the other options of the setup screen, by game
     choices: Partial<Record<GameId, Choices>>;
 };
@@ -27,7 +25,6 @@ export const DEFAULT_SETTINGS: Settings = {
     suitCount: 1,
     seats: {},
     playerNames: [],
-    showClock: true,
     choices: {},
 };
 

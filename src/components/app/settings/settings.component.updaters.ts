@@ -16,7 +16,4 @@ export const stateUpdaters: StateUpdaters<Contract, State> = {
     setSoundsVolumeRequested: ({state, payload: volume}) => {
         state.soundsVolume = volume;
     },
-    setShowClockRequested: ({state, payload: showClock}) => {
-        state.showClock = showClock;
-    },
 };

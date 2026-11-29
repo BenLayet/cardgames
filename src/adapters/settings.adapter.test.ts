@@ -57,15 +57,29 @@ describe("settings stored in the browser", () => {
         storeRaw({cardCount: 16, musicEnabled: true, soundsEnabled: false});
         new LocalStorageSettingsAdapter().load();
         const saved = JSON.parse(stored[STORAGE_KEY]) as Record<string, unknown>;
-        expect(saved).toMatchObject({schemaVersion: 3, cardCounts: {bataille: 16}, soundsVolume: 0});
+        expect(saved).toMatchObject({schemaVersion: 4, cardCounts: {bataille: 16}, soundsVolume: 0});
         expect(saved).not.toHaveProperty("cardCount");
     });
 
     it("reads the settings of the current version as they are", () => {
-        storeRaw({schemaVersion: 3, musicVolume: 70, soundsEnabled: false});
+        storeRaw({schemaVersion: 4, musicVolume: 70, soundsEnabled: false});
         const settings = new LocalStorageSettingsAdapter().load();
         expect(settings.musicVolume).toBe(70);
         expect(settings.soundsVolume).toBe(50);
+    });
+
+    it("keeps the clock of Spider hidden in its menu when it was hidden in the settings", () => {
+        storeRaw({schemaVersion: 3, showClock: false, choices: {bataille: {rounds: 20}, spider: {}}});
+        const settings = new LocalStorageSettingsAdapter().load();
+        expect(settings.choices).toEqual({bataille: {rounds: 20}, spider: {clock: 0}});
+        expect(settings).not.toHaveProperty("showClock");
+    });
+
+    it("leaves the clock of Spider shown when it was shown in the settings", () => {
+        storeRaw({schemaVersion: 3, showClock: true});
+        const settings = new LocalStorageSettingsAdapter().load();
+        expect(settings.choices).toEqual({});
+        expect(settings).not.toHaveProperty("showClock");
     });
 
     it("starts from the defaults with settings written by a newer version", () => {

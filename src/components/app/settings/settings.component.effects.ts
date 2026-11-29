@@ -23,5 +23,4 @@ export const effects = ({audioService, settingsService, languageService}: Depend
         audioService.setSoundsVolume(soundsVolume);
         settingsService.save({soundsVolume});
     },
-    setShowClockRequested: (_, {payload: showClock}) => settingsService.save({showClock}),
 });

@@ -96,6 +96,18 @@ describe("spider", () => {
         expect(store.getValues("").canResume()).toBe(false);
     });
 
+    it("shows the clock at first, and hides it when the menu says so, the choice being kept", async () => {
+        const settingsService = fakeSettingsService({suitCount: 1});
+        const services = {audioService, settingsService, spiderSaveService: fakeSpiderSaveService(), spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()};
+        const spider = initTestStore(spiderDef(services));
+        expect(spider.getValues("").showClock()).toBe(true);
+
+        await spider.when({name: "setChoiceRequested", payload: {id: "clock", value: 0}, statePath: setupPath});
+
+        expect(spider.getValues("").showClock()).toBe(false);
+        expect(initTestStore(spiderDef(services)).getValues("").showClock()).toBe(false);
+    });
+
     it("keeps one game for each number of suits, and resumes the one of the chosen number", async () => {
         const spiderSaveService = fakeSpiderSaveService();
         const spider = initTestStore(spiderDef({audioService, settingsService: fakeSettingsService({suitCount: 1}), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()}));
