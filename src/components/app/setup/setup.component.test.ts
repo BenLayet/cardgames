@@ -46,6 +46,24 @@ describe("setup screen", () => {
         expect(values().isDeckShared()).toBe(false);
     });
 
+    it("mixes humans and computers in Pouilleux, the first seat always a human", async () => {
+        const {store, values, settingsService} = setup({}, gameDefinition("pouilleux"));
+        expect(values().isMixedSeats()).toBe(true);
+        expect(values().seats()).toEqual(["human", "computer", "computer"]);
+        expect(values().seatCountOptions()).toEqual([2, 3, 4, 5, 6]);
+        expect(values().computerNumbers()).toEqual([null, 1, 2]);
+
+        await store.when({name: "toggleSeatRequested", payload: 1, statePath: []});
+        await store.when({name: "toggleSeatRequested", payload: 0, statePath: []});
+        expect(values().seats()).toEqual(["human", "human", "computer"]);
+        await store.when({name: "setSeatCountRequested", payload: 4, statePath: []});
+        expect(values().seats()).toEqual(["human", "human", "computer", "computer"]);
+        await store.when({name: "setSeatCountRequested", payload: 1, statePath: []});
+        await store.when({name: "setSeatCountRequested", payload: 2, statePath: []});
+        expect(values().seats()).toEqual(["human", "human"]);
+        expect(settingsService.load().seats.pouilleux).toEqual(["human", "human"]);
+    });
+
     it("starts with the stored card count", () => {
         const {values} = setup({cardCounts: {bataille: 16}});
         expect(values().cardCount()).toBe(16);

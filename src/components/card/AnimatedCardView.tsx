@@ -31,7 +31,7 @@ export type LayoutState = {
 
 export const MAX_STACK_DEPTH = 8;
 
-function computeFinalPosition(card: Card, location: Pick<CardPlacement, "stackLocation" | "index" | "messyLevel">, layoutState: LayoutState) {
+function computeFinalPosition(card: Card, location: Pick<CardPlacement, "stackLocation" | "index" | "messyLevel" | "angle">, layoutState: LayoutState) {
     const stackCoordinates = {
         top: (layoutState.stackLocations[location.stackLocation]?.top ?? 0) - (layoutState.table?.top ?? 0),
         left: (layoutState.stackLocations[location.stackLocation]?.left ?? 0) - (layoutState.table?.left ?? 0)
@@ -45,7 +45,7 @@ function computeFinalPosition(card: Card, location: Pick<CardPlacement, "stackLo
     return {
         x,
         y,
-        rotation: cardTilt(card, location.stackLocation, location.messyLevel),
+        rotation: (location.angle ?? 0) + cardTilt(card, location.stackLocation, location.messyLevel),
     };
 }
 
@@ -77,7 +77,7 @@ export function AnimatedCardView({card, placement, layoutState, entry = 0, compa
     const stackRef = useRef(placement.stackLocation);
     // the end of a landing under way: the card keeps flying over everything if its place changes again before
     const landingEndRef = useRef(0);
-    const {stackLocation, index, stackIndex, messyLevel} = placement;
+    const {stackLocation, index, stackIndex, messyLevel, angle} = placement;
     const zIndex = index + stackIndex * 100;
     const landingLeft = landing?.left;
     const landingTop = landing?.top;
@@ -100,7 +100,7 @@ export function AnimatedCardView({card, placement, layoutState, entry = 0, compa
         if (!element) return;
         const comesFromAnotherStack = stackRef.current !== stackLocation;
         stackRef.current = stackLocation;
-        const position = computeFinalPosition(card, {stackLocation, index, messyLevel}, layoutState);
+        const position = computeFinalPosition(card, {stackLocation, index, messyLevel, angle}, layoutState);
         const target = raised
             ? transformOf({x: position.x, y: position.y - element.offsetHeight * RAISE.height, rotation: 0}, RAISE.scale)
             : transformOf(position);
@@ -125,7 +125,7 @@ export function AnimatedCardView({card, placement, layoutState, entry = 0, compa
         // a dealt card waits on the deck for its turn
         movement.current = element.animate([{transform: current}, {transform: target}],
             {duration: MOVE_MS, delay, easing: raised ? EASE_BOUNCE : EASE_OUT, fill: "backwards"});
-    }, [card, stackLocation, index, messyLevel, layoutState, raised, landingLeft, landingTop, zIndex]);
+    }, [card, stackLocation, index, messyLevel, angle, layoutState, raised, landingLeft, landingTop, zIndex]);
 
     return (
         <div ref={ref} className={["animated-card", raised && "animated-card--raised", dimmed && "animated-card--dimmed"].filter(Boolean).join(" ")} style={{position: "absolute", zIndex}}>

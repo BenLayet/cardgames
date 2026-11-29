@@ -1,19 +1,20 @@
 import type {PouilleuxGame} from "../model/pouilleux.model.ts";
+import type {SeatKind} from "../model/games.model.ts";
 
 // a game of Pouilleux in progress, as it is kept to be resumed
 export type SavedPouilleuxGame = {
     game: PouilleuxGame,
-    // one human against the computer, which plays the second seat, or only humans
-    isSolo: boolean,
+    // who plays each seat: the first one is always a human, the others humans or the computer
+    seats: SeatKind[],
     playerNames: (string | null)[],
     // the moves played since the deal
     moveCount: number,
 };
 
-// a kind of game: alone against the computer, or the number of humans
-export type PouilleuxVariant = { players: "solo" | number };
-export const samePouilleuxVariant = (a: PouilleuxVariant, b: PouilleuxVariant) => a.players === b.players;
-export const pouilleuxVariant = (isSolo: boolean, playerCount: number): PouilleuxVariant => ({players: isSolo ? "solo" : playerCount});
+// a kind of game: who plays each seat
+export type PouilleuxVariant = { seats: SeatKind[] };
+export const samePouilleuxVariant = (a: PouilleuxVariant, b: PouilleuxVariant) => a.seats.join() === b.seats.join();
+export const pouilleuxVariant = (seats: SeatKind[]): PouilleuxVariant => ({seats: [...seats]});
 
 // Keeps the games of Pouilleux in progress so that they can be resumed after going back or closing the application:
 // one game for each kind of game

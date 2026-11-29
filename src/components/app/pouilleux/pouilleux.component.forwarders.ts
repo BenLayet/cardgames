@@ -6,8 +6,8 @@ export const eventForwarders = {
     children: {
         game: {
             commands: [
-                {from: "startGameRequested", to: "dealRequested", withPayload: ({values}) => ({isSolo: values.isSolo(), playerNames: values.playerNames()})},
-                {from: "resumeRequested", to: "restoreRequested", withPayload: ({values}) => ({isSolo: values.isSolo(), playerNames: values.playerNames()})},
+                {from: "startGameRequested", to: "dealRequested", withPayload: ({values}) => ({seats: values.seats(), playerNames: values.playerNames()})},
+                {from: "resumeRequested", to: "restoreRequested", withPayload: ({values}) => ({seats: values.seats(), playerNames: values.playerNames()})},
             ],
             listeners: [
                 {from: "playAgainRequested", to: "startGameRequested"},

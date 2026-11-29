@@ -506,26 +506,29 @@
     "chooseSuit": "Choose the suit to follow"
   },
   "pouilleuxStatus": {
-    "draw": "{{name}}: draw a card from {{from}}",
-    "draw_you": "Your turn: draw a card from the computer's hand",
-    "computerDraws": "The computer draws a card from your hand…",
-    "paired": "A pair for {{name}}: {{card}}",
-    "paired_you": "You lay a pair: {{card}}",
-    "youDrew": "You drew: {{card}}",
-    "drewFromYou": "{{name}} took: {{card}}",
+    "draw": "{{name}}: pick a card from {{from}}",
+    "draw_you": "Your turn: pick a card from {{from}}",
+    "drewFromYou": "{{name}} took from you: {{card}}",
     "out": "Out",
     "pairs_one": "{{count}} pair",
     "pairs_other": "{{count}} pairs",
     "drawAction": "Draw card {{number}} of {{name}}",
     "yourHand": "Your hand",
-    "paired_computer": "The computer lays a pair: {{card}}",
-    "drewFromYou_computer": "The computer took: {{card}}"
+    "firstTurn": "{{name}}: lay your pairs, then pick a card from {{from}}",
+    "firstTurn_you": "Your turn: lay your pairs, then pick a card from {{from}}",
+    "drew": "{{name}} drew: {{card}}. Lay your pairs, then \"End turn\"",
+    "drew_you": "You drew: {{card}}. Lay your pairs, then \"End turn\"",
+    "selected": "Tap the card that makes the pair",
+    "notAPair": "Not a pair: same rank, both red or both black",
+    "computerPlays": "{{name}} is playing…",
+    "turnOf": "{{name}}'s turn",
+    "endTurn": "End turn"
   },
   "pouilleuxEnd": {
     "youLost": "You are the Old Maid!",
     "loser": "{{name}} is the Old Maid!",
     "kept": "The jack of spades was left without a pair.",
-    "computerKept": "The computer keeps the jack of spades."
+    "keptBy": "{{name}} keeps the jack of spades."
   },
   "computerNumber": "Computer {{number}}",
   "seatKind": "Player {{number}}: {{kind}}, tap to change"

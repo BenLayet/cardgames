@@ -71,7 +71,8 @@ export const GAMES: readonly GameDefinition[] = [
         // clock: 1 when the time played shows during the game, 0 when it is hidden (it keeps counting for the records)
         choices: [{id: "clock", options: [1, 0]}]},
     {id: "crapette", minPlayers: 2, maxPlayers: 2, computerOpponents: true, available: false, cardCountOptions: [], suitCountOptions: []},
-    {id: "pouilleux", minPlayers: 2, maxPlayers: 6, computerOpponents: true, soloOrHumans: true, available: true, cardCountOptions: [], suitCountOptions: []},
+    // more fun at 3 or 4: the player against two computers by default
+    {id: "pouilleux", minPlayers: 2, maxPlayers: 6, defaultPlayers: 3, computerOpponents: true, mixedSeats: true, available: true, cardCountOptions: [], suitCountOptions: []},
 ];
 
 export const gameDefinition = (id: GameId): GameDefinition => {
