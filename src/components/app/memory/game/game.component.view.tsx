@@ -1,8 +1,9 @@
-import {useSofter} from "@softer-components/redux-adapter";
 import {type CSSProperties, type MouseEvent, useMemo, useRef} from "react";
 import {useTranslation} from "react-i18next";
 
-import type {GameContract} from "./game.component.ts";
+import type {MemoryGameStore} from "./game.component.store.ts";
+import {selectors} from "./game.component.selectors.ts";
+import {useValues} from "../../../../state/store.ts";
 import {useMeasure} from "../../../../hooks/useMeasure.ts";
 import {AnimatedCardView, type LayoutState} from "../../../card/AnimatedCardView.tsx";
 import {isCompactWidth} from "../../../card/card-size.ts";
@@ -15,14 +16,16 @@ import {gridLayout} from "./game.component.layout.ts";
 // the cards are dealt one after the other, row by row
 const DEAL_STAGGER_MS = 30;
 
-export const View = ({path = ""}) => {
-    const [v] = useSofter<GameContract>(path);
+type GameProps = { store: MemoryGameStore, onPlayAgain: () => void, onMenu: () => void };
+
+export const Game = (props: GameProps) => {
+    const v = useValues(props.store, selectors);
     // the grid is laid out again for another number of cards
-    return v.isDealt ? <Table key={v.pairCount} path={path}/> : null;
+    return v.isDealt ? <Table key={v.pairCount} {...props}/> : null;
 };
 
-const Table = ({path}: { path: string }) => {
-    const [v, d] = useSofter<GameContract>(path);
+const Table = ({store, onPlayAgain, onMenu}: GameProps) => {
+    const v = useValues(store, selectors);
     const {t} = useTranslation();
     const cardName = useCardName();
     const tableRef = useRef<HTMLDivElement>(null);
@@ -45,7 +48,7 @@ const Table = ({path}: { path: string }) => {
     const seatName = (seat: number) => v.playerNames[seat] ?? t("playerNumber", {number: seat + 1});
     // a tap beside the cards also turns back two cards that do not match
     const onTableClicked = (event: MouseEvent<HTMLDivElement>) => {
-        if (event.target === event.currentTarget && v.isWaitingToHide) d.placeClicked(0);
+        if (event.target === event.currentTarget && v.isWaitingToHide) store.placeClicked(0);
     };
 
     const status = () => {
@@ -89,15 +92,15 @@ const Table = ({path}: { path: string }) => {
                                    style={{left: x, top: y, ...(owner !== null ? {"--seat-color": `var(--app-seat-${owner})`} : {})} as CSSProperties}
                                    aria-label={faceUp ? cardName(v.cardsWithLocation[index].card) : t("memoryStatus.hiddenCard", {number: index + 1})}
                                    aria-disabled={move === null}
-                                   onClick={() => d.placeClicked(index)}>
+                                   onClick={() => store.placeClicked(index)}>
                         {owner !== null && !v.isSolo && <i className="memory-owner" aria-hidden="true"/>}
                     </button>;
                 })}
             </div>
         </div>
         <TableActions status={status()}/>
-        {v.hasGameEnded && <EndMessage onPlayAgain={() => d.playAgainRequested()} onMenu={() => d.menuRequested()}
-                                       onReplay={() => d.replayRequested()}>
+        {v.hasGameEnded && <EndMessage onPlayAgain={() => onPlayAgain()} onMenu={() => onMenu()}
+                                       onReplay={() => store.replay()}>
             {v.winners.length === 1 && <Fireworks/>}
             {v.isSolo && <>
                 <h2>{t("memoryEnd.solo")}</h2>

@@ -1,10 +1,11 @@
-import {useSofter} from "@softer-components/redux-adapter";
 import {type CSSProperties, useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faForward, faHandPointer, faRobot} from "@fortawesome/free-solid-svg-icons";
 
-import type {GameContract} from "./game.component.ts";
+import type {EightsGameStore} from "./game.component.store.ts";
+import {selectors} from "./game.component.selectors.ts";
+import {useValues} from "../../../../state/store.ts";
 import {COMPUTER_SEAT} from "./game.component.state.ts";
 import {eightsLayout} from "./game.component.layout.ts";
 import {useMeasure} from "../../../../hooks/useMeasure.ts";
@@ -25,15 +26,17 @@ const MESSY_LEVEL = 6;
 // the cards are dealt one after the other
 const DEAL_STAGGER_MS = 25;
 
-export const View = ({path = ""}) => {
-    const [v] = useSofter<GameContract>(path);
-    return v.isDealt ? <Table key={v.seatCount} path={path}/> : null;
+type GameProps = { store: EightsGameStore, onPlayAgain: () => void, onMenu: () => void };
+
+export const Game = (props: GameProps) => {
+    const v = useValues(props.store, selectors);
+    return v.isDealt ? <Table key={v.seatCount} {...props}/> : null;
 };
 
 type Placed = { card: Card, placement: CardPlacement };
 
-const Table = ({path}: { path: string }) => {
-    const [v, d] = useSofter<GameContract>(path);
+const Table = ({store, onPlayAgain, onMenu}: GameProps) => {
+    const v = useValues(store, selectors);
     const {t} = useTranslation();
     const cardName = useCardName();
     const tableRef = useRef<HTMLDivElement>(null);
@@ -85,10 +88,10 @@ const Table = ({path}: { path: string }) => {
     const onCardClicked = (card: Card) => {
         if (!v.playableCards.includes(card)) return;
         if (isEight(card)) setEight(card);
-        else d.playRequested({card});
+        else store.playCard(card);
     };
     const onSuitChosen = (suit: Suit) => {
-        if (eight !== null) d.playRequested({card: eight, suit});
+        if (eight !== null) store.playCard(eight, suit);
         setEight(null);
     };
 
@@ -138,7 +141,7 @@ const Table = ({path}: { path: string }) => {
                     <button type="button" className="eights-place" disabled={!v.canDraw}
                             style={{left: layout.stock.x, top: layout.stock.y}}
                             aria-label={t("eightsStatus.drawAction", {count: v.stockCount})}
-                            onClick={() => d.drawRequested()}/>
+                            onClick={() => store.draw()}/>
                     {/* the suit to follow, named with the eight on top */}
                     {v.isSuitNamed && <span className={`eights-suit${isRed(v.suit) ? " eights-suit--red" : ""}`}
                                             style={{left: layout.discard.x + layout.cardWidth / 2, top: layout.discard.y - layout.cardHeight / 2}}
@@ -172,18 +175,18 @@ const Table = ({path}: { path: string }) => {
             {v.isWaitingForHandover && <div className="eights-panel" style={{"--seat-color": `var(--app-seat-${v.turn})`} as CSSProperties}>
                 <p className="eights-handover-name"><i className="seat-dot" aria-hidden="true"/> {t("eightsStatus.turnOf", {name: seatName(v.turn)})}</p>
                 <p>{t("eightsStatus.handoverHint")}</p>
-                <button type="button" className="btn btn-lg btn-primary" onClick={() => d.handShown()}>
+                <button type="button" className="btn btn-lg btn-primary" onClick={() => store.showHand()}>
                     <FontAwesomeIcon icon={faHandPointer}/> {t("eightsStatus.showHand")}
                 </button>
             </div>}
         </div>
         <TableActions status={status()}>
-            <button className="btn table-action" disabled={!v.canPass} onClick={() => d.passRequested()}>
+            <button className="btn table-action" disabled={!v.canPass} onClick={() => store.pass()}>
                 <FontAwesomeIcon icon={faForward}/>
                 <span>{t("eightsStatus.passAction")}</span>
             </button>
         </TableActions>
-        {v.hasGameEnded && v.winner !== null && <EndMessage onPlayAgain={() => d.playAgainRequested()} onMenu={() => d.menuRequested()}>
+        {v.hasGameEnded && v.winner !== null && <EndMessage onPlayAgain={() => onPlayAgain()} onMenu={() => onMenu()}>
             {v.isSolo && v.winner === COMPUTER_SEAT
                 ? <>
                     <h2>{t("battleEnd.computerWon")}</h2>

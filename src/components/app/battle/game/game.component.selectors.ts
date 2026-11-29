@@ -1,5 +1,5 @@
 import type {SavedBattleGame} from "../../../../services/battle-save.service.ts";
-import type {ExtractComponentValuesContract, Selectors} from "@softer-components/types";
+import type {Selectors} from "../../../../state/store.ts";
 
 import type {BattleStackLocation, State} from "./game.component.state.ts";
 import type {Card, CardWithPlacement} from "../../../../model/deck.model.ts";
@@ -165,4 +165,3 @@ export const selectors = {
     savedGame,
     variant: (state: State) => state.variant,
 } satisfies Selectors<State>;
-export type Values = ExtractComponentValuesContract<typeof selectors>;

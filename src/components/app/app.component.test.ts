@@ -1,16 +1,14 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
-import {initTestStore, type TestStore} from "@softer-components/test-utilities";
 
-import {appDef, type AppContract} from "./app.component.ts";
+import {AppStore} from "./app.component.store.ts";
 import {fakeAudioService, fakeBattleSaveService, fakeMemorySaveService, fakeEightsSaveService, fakePouilleuxSaveService, fakeSettingsService, fakeSpiderSaveService, fakeSpiderRecordsService, fakeSpiderProgressService, fakeClockService, fakeStopwatchService} from "../../test/fakes.ts";
 import {TimeoutSchedulerAdapter} from "../../adapters/scheduler.adapter.ts";
 
-const setupPath: [string, string][] = [["battle", "0"], ["setup", "0"]];
-let store: TestStore<AppContract>;
+let store: AppStore;
 
 beforeEach(() => {
     vi.useFakeTimers();
-    store = initTestStore(appDef({
+    store = new AppStore({
         audioService: fakeAudioService(),
         settingsService: fakeSettingsService(),
         schedulerService: new TimeoutSchedulerAdapter(),
@@ -23,7 +21,7 @@ beforeEach(() => {
         memorySaveService: fakeMemorySaveService(),
         eightsSaveService: fakeEightsSaveService(),
         pouilleuxSaveService: fakePouilleuxSaveService(),
-    }));
+    });
 });
 afterEach(() => {
     vi.useRealTimers();
@@ -31,27 +29,28 @@ afterEach(() => {
 
 describe("app", () => {
     it("opens on the home page", () => {
-        expect(store.getValues("").page()).toBe("HOME");
+        expect(store.getState().page).toBe("HOME");
     });
 
-    it("opens the setup of the chosen game, and goes back to the home page", async () => {
-        await store.when({name: "gameSelected", payload: "bataille", statePath: []});
-        expect(store.getValues("").page()).toBe("bataille");
+    it("opens the setup of the chosen game, and goes back to the home page", () => {
+        store.selectGame("bataille");
+        expect(store.getState().page).toBe("bataille");
 
-        await store.when({name: "backRequested", statePath: setupPath});
-        expect(store.getValues("").page()).toBe("HOME");
+        // the Back of the setup screen
+        store.goHome();
+        expect(store.getState().page).toBe("HOME");
     });
 
-    it("stays on the home page when the chosen game is not playable yet", async () => {
-        await store.when({name: "gameSelected", payload: "crapette", statePath: []});
-        expect(store.getValues("").page()).toBe("HOME");
+    it("stays on the home page when the chosen game is not playable yet", () => {
+        store.selectGame("crapette");
+        expect(store.getState().page).toBe("HOME");
     });
 
-    it("opens the spider solitaire and goes back to the home page from its setup", async () => {
-        await store.when({name: "gameSelected", payload: "spider", statePath: []});
-        expect(store.getValues("").page()).toBe("spider");
+    it("opens the spider solitaire and goes back to the home page", () => {
+        store.selectGame("spider");
+        expect(store.getState().page).toBe("spider");
 
-        await store.when({name: "backRequested", statePath: [["spider", "0"], ["setup", "0"]]});
-        expect(store.getValues("").page()).toBe("HOME");
+        store.goHome();
+        expect(store.getState().page).toBe("HOME");
     });
 });

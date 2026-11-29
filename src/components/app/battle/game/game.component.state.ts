@@ -61,3 +61,6 @@ export const initialState = {
 
 export type State = typeof initialState;
 export type SeatState = typeof initialSeatState;
+
+// a new table, with its own lists, as the steps change them in place
+export const createInitialState = (): State => structuredClone(initialState);

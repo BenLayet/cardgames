@@ -6,7 +6,7 @@ position, face up or down). The view turns that into positions on screen, and th
 (`element.animate`) moves each card from where it is to where it should be. No animation library is used.
 
 ```
-action → updater changes the stacks → cardsWithLocation selector → AnimatedCardView → element.animate(...)
+action → the store changes the stacks → cardsWithLocation selector → AnimatedCardView → element.animate(...)
 ```
 
 ## Card movements in Battle
@@ -110,9 +110,9 @@ for reduced motion.
 
 ## Timing of a round
 
-`src/components/app/battle/game/game.component.timings.ts` and `game.component.effects.ts`
+`src/components/app/battle/game/game.component.timings.ts` and `game.component.store.ts`
 
-The pauses between the steps of a round are delays in effects, not animation callbacks.
+The pauses between the steps of a round are delays scheduled by the store, not animation callbacks.
 `DELAYS_MS` holds them:
 
 | Delay               | Value   | Between                                                      |
@@ -125,15 +125,15 @@ The pauses between the steps of a round are delays in effects, not animation cal
 | `collected`         | 1000 ms | the cards going under the winner's pile and the next round   |
 | `autoCollect`       | 2000 ms | a round won (or a step of its collection) and the next step done on its own, without a tap |
 
-Effects schedule the next action through `SchedulerService`
+The store schedules the next action through `SchedulerService`
 (`src/services/scheduler.service.ts`, implemented with `setTimeout` by
 `TimeoutSchedulerAdapter` in `src/adapters/scheduler.adapter.ts`), for example:
 
 ```ts
-suspenseStarted: ({suspenseCompleted}) => after(DELAYS_MS.suspense, suspenseCompleted),
+this.after(DELAYS_MS.suspense, () => this.cardsShown());
 ```
 
-`dealRequested` calls `schedulerService.cancelAll()` first, so nothing pending from a previous
+`deal` calls `schedulerService.cancelAll()` first, so nothing pending from a previous
 game runs in the new one.
 
 When a delay is shorter than a movement (0.5 s), the next movement starts from wherever
@@ -155,16 +155,16 @@ for each new battle and the keyframes play again.
 
 ## Adding a movement
 
-1. Change the state so the card is in another stack (or at another index) in an updater.
+1. Change the state so the card is in another stack (or at another index) in a method of the store (`this.update(...)`).
    `cardsWithLocation` and `AnimatedCardView` move it with no other change.
 2. For a new stack: add it to `StackLocation` (`deck.model.ts`) and to `cardsWithLocation` (selectors),
    and give it a place in `tableLayout` and in the `LayoutState` built by the view.
-3. If the next step must wait for the movement, schedule it in an effect with a new entry
+3. If the next step must wait for the movement, schedule it with `this.after(...)` and a new entry
    in `DELAYS_MS`.
 
 ## Debugging
 
-1. Redux DevTools (the store is a Redux store, from `configureSofterStore`): is the card in the expected stack after the action?
+1. The store's state (`store.game.getState()`, or a breakpoint in the method): is the card in the expected stack after the action?
 2. `cardsWithLocation`: does the card have the expected `stackLocation` and `index`?
 3. React DevTools: is `layoutState` measured (not null) and are the stack coordinates set?
 4. Browser DevTools: does the card's `transform` change when the placement changes?

@@ -1,4 +1,4 @@
-import type {ExtractComponentValuesContract, Selectors} from "@softer-components/types";
+import type {Selectors} from "../../../../state/store.ts";
 
 import type {State} from "./game.component.state.ts";
 import {
@@ -65,4 +65,3 @@ export const selectors = {
     // the time of the game is measured, unless it was started before the time was measured
     isTimed: (state: State) => state.elapsedMs !== null,
 } satisfies Selectors<State>;
-export type Values = ExtractComponentValuesContract<typeof selectors>;

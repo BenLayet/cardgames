@@ -57,3 +57,9 @@ export const gameWinner = (state: State): number | null => {
 // the rounds left before a quick game stops, the current one included; null for a game played to the end
 export const roundsLeft = (state: State): number | null =>
     state.roundLimit > 0 ? Math.max(0, state.roundLimit - state.roundNumber + 1) : null;
+
+// the other players of a battle have no card left
+export const isBattleWonByDefault = (state: State) =>
+    state.step === "down" && state.contenders.length === 1 && state.roundWinner === null && areCardsOnTable(state);
+// no player of a battle has a card left
+export const isBattleLostByAll = (state: State) => state.step === "down" && state.contenders.length === 0 && areCardsOnTable(state);
