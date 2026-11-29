@@ -211,23 +211,27 @@
       },
       {
         "title": "Un tour",
-        "text": "Chacun retourne sa carte du dessus. La plus forte remporte toutes les cartes du tour. Elles vont sous le paquet de son joueur, mélangées\u00a0: touche la table pour les ramasser tout de suite, sinon elles partent seules au bout de 2 secondes. L'as est la plus forte, le 2 la plus faible."
+        "text": "Chacun retourne la carte du dessus de son paquet. La plus forte gagne toutes les cartes retournées, qui vont sous son paquet. L'as est la plus forte, puis le roi, la dame, le valet, le 10… jusqu'au 2."
       },
       {
-        "title": "Bataille",
-        "text": "Si plusieurs joueurs ont la plus forte carte, eux seuls posent une carte cachée puis une visible. La plus forte prend tout, y compris les cartes des autres joueurs. S'il te reste une seule carte, elle sert de carte visible. Sans carte, tu perds la bataille. Une fois la bataille gagnée, chaque toucher sur la table ramasse une couche de cartes, en commençant par le dessus\u00a0; une couche de cartes cachées est d'abord révélée. Sans toucher, chaque étape se fait seule au bout de 2 secondes."
+        "title": "Bataille\u00a0!",
+        "text": "Égalité pour la plus forte carte\u00a0? C'est la bataille\u00a0! Ceux qui sont à égalité posent une carte cachée, puis une carte visible. La plus forte gagne tout. S'il ne te reste qu'une carte, elle sert de carte visible\u00a0; sans carte, tu perds la bataille."
       },
       {
-        "title": "Éliminé",
-        "text": "Sans carte, tu es éliminé. Le dernier joueur avec des cartes gagne."
+        "title": "Ramasser",
+        "text": "Touche la table pour ramasser les cartes plus vite. Sinon, elles partent seules au bout de 2 secondes."
+      },
+      {
+        "title": "Fin de la partie",
+        "text": "Sans carte, tu es éliminé. Le dernier joueur avec des cartes a gagné."
+      },
+      {
+        "title": "Options",
+        "text": "Au menu, «\u00a0Manches\u00a0» arrête la partie après 20 ou 50 manches\u00a0: celui qui a le plus de cartes gagne. «\u00a0Jokers\u00a0» ajoute deux jokers\u00a0: un joker bat toutes les cartes, et deux jokers font une bataille."
       },
       {
         "title": "Au clavier",
-        "text": "Entrée ou Espace sur ton paquet joue une carte. À plusieurs, chacun a sa touche, affichée sur son paquet\u00a0: A et L à deux (joueur 1, puis joueur 2), L, A, G, P, X, M à partir de trois. Quand un tour est gagné, Espace, Entrée ou une touche de joueur ramasse les cartes couche par couche, en révélant d'abord les cartes cachées."
-      },
-      {
-        "title": "Partie rapide et jokers",
-        "text": "Au menu, « Manches » arrête la partie après 20 ou 50 manches : celui qui a le plus de cartes gagne, et la barre du bas annonce les dernières manches. « Jokers » ajoute deux jokers au paquet : un joker bat toutes les cartes, et deux jokers font une bataille. À la fin, quelques chiffres racontent la partie."
+        "text": "Entrée ou Espace joue ta carte. À plusieurs, chacun a sa touche, écrite sur son paquet. Espace ou Entrée ramasse aussi les cartes."
       }
     ],
     "memory": [
