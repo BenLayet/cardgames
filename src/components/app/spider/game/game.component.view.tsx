@@ -40,6 +40,8 @@ const UNDO_REPEAT_MS = 250;
 // per frame; from the sequence whole in its column, then from its place when it lands there
 const WHOLE_SPARKS = {count: 70, speed: 0.045};
 const LANDED_SPARKS = {count: 50, speed: 0.04};
+// a column emptied: fewer and slower sparks, a small reward
+const EMPTIED_SPARKS = {count: 18, speed: 0.025};
 // gold, mixed with the colour of the suit
 const suitColor = (suit: string | undefined) => suit === "H" || suit === "D" ? "--app-ruby" : "--app-ink";
 
@@ -87,6 +89,24 @@ export const View = ({path = "", onBack, barActions, victory, showClock = false}
         sparks.current?.burst({...at, color: suitColor(v.completed[sequence]), count, speed: cardWidth * speed});
         if (moment === "whole") d.sequenceCelebrated();
     };
+    // a move that empties a column (not an undo, not a completed sequence leaving) gets a few sparks and a light sound
+    const previous = useRef({columns: v.columns, played: v.playedCount, completed: v.completed.length});
+    const onColumnsChanged = useEffectEvent(() => {
+        const before = previous.current;
+        previous.current = {columns: v.columns, played: v.playedCount, completed: v.completed.length};
+        if (v.playedCount <= before.played || v.completed.length > before.completed || before.columns.length !== v.columns.length) return;
+        const emptied = v.columns.findIndex((column, index) => column.length === 0 && before.columns[index].length > 0);
+        const element = columnsRef.current?.querySelector(`[data-column="${emptied}"]`);
+        if (emptied < 0 || !element) return;
+        const rect = element.getBoundingClientRect();
+        const cardWidth = (measured?.cardHeight ?? 0) / CARD_RATIO;
+        sparks.current?.burst({x: rect.left + rect.width / 2, y: rect.top + cardWidth * CARD_RATIO / 2, color: "--app-gold",
+            count: EMPTIED_SPARKS.count, speed: cardWidth * EMPTIED_SPARKS.speed});
+        d.columnEmptied();
+    });
+    useEffect(() => {
+        onColumnsChanged();
+    }, [v.columns]);
     const isCollecting = useCardFlight(tableRef, stockRef, {count: v.completed.length, slots: slotsRef, celebrate}, isDraggedElement);
     const Face = compact ? CompactCardView : CardView;
     // the victory shows once the last sequence has reached its place
@@ -198,7 +218,8 @@ export const View = ({path = "", onBack, barActions, victory, showClock = false}
         </div>
         {/* over the whole screen, so that its points are those of the screen; over the cards flying to their place */}
         <div className="spider-sparks"><Sparks ref={sparks}/></div>
-        {isVictoryShown && <EndMessage onPlayAgain={() => d.playAgainRequested()} onMenu={() => d.menuRequested()}>
+        {isVictoryShown && <EndMessage onPlayAgain={() => d.playAgainRequested()} onMenu={() => d.menuRequested()}
+                                       onReplay={v.canReplay ? () => d.replayRequested() : undefined}>
             <Fireworks/>
             <h2>{t("victory")}</h2>
             {victory ?? <p className="fs-4">{t("moves", {count: v.moveCount})}</p>}

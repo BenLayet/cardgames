@@ -20,6 +20,11 @@ export const initialState = {
     // the time played before the game was dealt or resumed, which the stopwatch goes on from;
     // null for a game started before the time was measured
     elapsedMs: 0 as number | null,
+    // the seed of the deal, to deal it again; null for a game dealt before it was kept
+    seed: null as number | null,
+    // what helped the player, for the achievements: an undo (or a saved position taken back), a hint
+    usedUndo: false,
+    usedHint: false,
 };
 
 export type State = typeof initialState;

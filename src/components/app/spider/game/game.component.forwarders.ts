@@ -1,11 +1,13 @@
 import type {EventForwarders} from "@softer-components/types";
 
 import type {Contract} from "./game.component.contract.ts";
-import {canMoveCards, clickDestinationsOf} from "../../../../model/spider.model.ts";
+import {canMoveCards, clickDestinationsOf, dealSeededTable} from "../../../../model/spider.model.ts";
 
 // the steps of a game: each event leads to the next one when its condition is met
 export const eventForwarders = {
     internal: [
+        {from: "dealPicked", to: "dealCompleted", withPayload: ({values, payload}) => dealSeededTable(values.variant(), payload)},
+        {from: "replayRequested", to: "dealRequested", onCondition: ({values}) => values.canReplay(), withPayload: ({values}) => values.replayDeal()},
         // a click on a column where the selected cards can go moves them there
         {
             from: "cardClicked", to: "moveRequested",

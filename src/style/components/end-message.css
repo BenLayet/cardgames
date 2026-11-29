@@ -38,6 +38,12 @@
     z-index: var(--z-end-effects);
 }
 
+/* the texts and lists stay within the screen: centred, they would otherwise grow as wide as their content */
+.end-message-overlay > :is(p, ul, .end-message-actions) {
+    max-width: calc(100% - 2 * var(--app-space-3));
+    text-align: center;
+}
+
 /* what to do next */
 .end-message-actions {
     display: flex;

@@ -232,11 +232,19 @@
       },
       {
         "title": "Aide",
-        "text": "L'ampoule propose un coup\u00a0; touche-la encore pour le coup suivant, puis pour cacher l'indice. La flèche annule le dernier coup\u00a0; garde-la appuyée pour annuler en boucle, quatre coups par seconde. Annuler compte comme un coup. Le marque-page « Positions » garde jusqu'à trois positions ; revenir à l'une d'elles compte comme un coup, ne s'annule pas, et Annuler continue ensuite depuis cette position. Une nouvelle partie les efface."
+        "text": "L'ampoule propose un coup\u00a0; touche-la encore pour le coup suivant, puis pour cacher l'indice. La flèche annule le dernier coup\u00a0; garde-la appuyée pour annuler en boucle, quatre coups par seconde. Annuler compte comme un coup. Le marque-page « Positions » garde jusqu'à trois positions\u00a0; revenir à l'une d'elles compte comme un coup, ne s'annule pas, et Annuler continue ensuite depuis cette position. Une nouvelle partie les efface."
       },
       {
         "title": "Records",
         "text": "Chaque partie gagnée est classée parmi les dix meilleures de son type (nombre de cartes et de couleurs), en coups et en temps, depuis toujours, sur 30 jours et sur 7 jours. Le chrono part au premier coup, s'affiche en bas à côté des coups, et ne tourne que quand la partie est à l'écran. Le trophée en haut montre les classements\u00a0; « Réinitialiser » les efface tous."
+      },
+      {
+        "title": "Défi du jour",
+        "text": "Chaque jour, une donne est la même pour tous les joueurs, pour chaque nombre de cartes et de couleurs. Elle a sa propre sauvegarde, à côté de la partie en cours. Une fois gagnée, « Partager » envoie ton résultat pour le comparer. « Rejouer cette donne », à la fin d'une partie, redonne les mêmes cartes pour battre ton score."
+      },
+      {
+        "title": "Succès et séries",
+        "text": "La médaille en haut montre les succès : gagner sans annuler, sans indice, en peu de coups… Chaque jour où tu gagnes au moins une partie allonge ta série de jours gagnés d'affilée."
       },
       {
         "title": "Au clavier",
@@ -269,5 +277,59 @@
     "computerWon": "L'ordinateur a gagné",
     "playerWon": "{{name}} a gagné\u00a0!",
     "outInRound": "éliminé au tour {{round}}"
+  },
+  "replayDeal": "Rejouer cette donne",
+  "daily": {
+    "start": "Défi du jour",
+    "resume": "Reprendre le défi du jour",
+    "title": "Défi du jour du {{date}}",
+    "best": "Ton meilleur score de ce défi\u00a0: {{best}}",
+    "share": "Partager",
+    "copied": "Copié\u00a0!",
+    "shareText": "Spider, défi du jour du {{date}} ({{kind}})\u00a0: {{result}}"
+  },
+  "streak": {
+    "current_one": "{{count}} jour gagné d'affilée",
+    "current_other": "{{count}} jours gagnés d'affilée",
+    "best_one": "Meilleure série\u00a0: {{count}} jour",
+    "best_other": "Meilleure série\u00a0: {{count}} jours"
+  },
+  "achievements": {
+    "title": "Succès",
+    "unlocked_one": "Succès débloqué",
+    "unlocked_other": "Succès débloqués",
+    "count": "{{unlocked}} sur {{total}}",
+    "locked": "À débloquer",
+    "unlockedOn": "{{date}}",
+    "names": {
+      "firstWin": "Première victoire",
+      "tenWins": "Habitué",
+      "noUndo": "Sans retour",
+      "noHint": "Sans aide",
+      "pure": "Sans filet",
+      "fewMoves": "Économe",
+      "fast": "Éclair",
+      "twoSuits": "Deux couleurs",
+      "fourSuits": "Quatre couleurs",
+      "fullFourSuits": "Grand maître",
+      "daily": "Défi relevé",
+      "streak3": "Trois jours de suite",
+      "streak7": "Une semaine"
+    },
+    "descriptions": {
+      "firstWin": "Gagne une partie.",
+      "tenWins": "Gagne 10 parties.",
+      "noUndo": "Gagne sans annuler et sans revenir à une position.",
+      "noHint": "Gagne sans demander d'indice.",
+      "pure": "Gagne sans annuler et sans indice.",
+      "fewMoves": "Gagne en moins de 40 coups avec 26 cartes, 100 avec 52, 200 avec 104.",
+      "fast": "Gagne en moins de 5 minutes.",
+      "twoSuits": "Gagne avec 2 couleurs ou plus.",
+      "fourSuits": "Gagne avec 4 couleurs.",
+      "fullFourSuits": "Gagne avec 104 cartes et 4 couleurs.",
+      "daily": "Gagne un défi du jour.",
+      "streak3": "Gagne au moins une partie trois jours de suite.",
+      "streak7": "Gagne au moins une partie sept jours de suite."
+    }
   }
 }

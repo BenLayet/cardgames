@@ -382,7 +382,7 @@ describe("spider game", () => {
 
         await store.when(event("cardsDropped", {from: {column: 1, index: 0}, to: 0}));
 
-        expect(values().win()).toEqual({...ONE_SUIT, moveCount: 1, elapsedMs: 0, wonAt: clockService.now()});
+        expect(values().win()).toEqual({...ONE_SUIT, moveCount: 1, elapsedMs: 0, wonAt: clockService.now(), usedUndo: false, usedHint: false});
     });
 
     describe("time", () => {
@@ -456,6 +456,62 @@ describe("spider game", () => {
             await store.when(event("positionRestoreRequested", 0));
 
             expect(stopwatchService.isRunning()).toBe(true);
+        });
+    });
+
+    describe("deal again, daily challenge, what helped", () => {
+        it("deals the won deal again, and keeps its seed with the saved game", async () => {
+            await store.when(event("dealRequested", {suitCount: 2, cardCount: 52}));
+            const dealt = values().columns();
+            await store.when(event("stockClicked"));
+            expect(spiderSaveService.load({suitCount: 2, cardCount: 52})?.seed).toEqual(expect.any(Number));
+
+            await store.when(event("replayRequested"));
+
+            expect(values().columns()).toEqual(dealt);
+            expect(values().moveCount()).toBe(0);
+        });
+
+        it("cannot deal again a game whose deal is not known", async () => {
+            await deal([cards("7S"), cards("9H")]);
+            expect(values().canReplay()).toBe(false);
+
+            await store.when(event("replayRequested"));
+
+            expect(column(0)).toEqual(["7S"]);
+        });
+
+        it("deals the daily challenge of a day the same each time, and saves it apart", async () => {
+            const daily = {suitCount: 1, cardCount: 26, daily: "2026-11-29"};
+            await store.when(event("dealRequested", daily));
+            const dealt = values().columns();
+            await store.when(event("stockClicked"));
+            expect(spiderSaveService.load(daily)).not.toBeNull();
+            expect(spiderSaveService.load({suitCount: 1, cardCount: 26})).toBeNull();
+
+            await store.when(event("dealRequested", daily));
+            expect(values().columns()).toEqual(dealt);
+        });
+
+        it("remembers an undo and a hint, for the achievements", async () => {
+            await deal([cards("_4D", "8S"), cards("9H")]);
+            expect(values().savedGame()).toEqual(expect.objectContaining({usedUndo: false, usedHint: false}));
+
+            await store.when(event("hintRequested"));
+            expect(values().savedGame().usedHint).toBe(true);
+            await store.when(event("cardsDropped", {from: {column: 0, index: 1}, to: 1}));
+            expect(values().savedGame().usedUndo).toBe(false);
+            await store.when(event("undoRequested"));
+
+            expect(values().savedGame().usedUndo).toBe(true);
+        });
+
+        it("plays a light sound when a column is emptied", async () => {
+            await deal([cards("8S"), cards("9H")]);
+
+            await store.when(event("columnEmptied"));
+
+            expect(audioService.playPop).toHaveBeenCalled();
         });
     });
 });

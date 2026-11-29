@@ -29,8 +29,11 @@ const onNameEnter = (event: KeyboardEvent<HTMLInputElement>) => {
     else event.currentTarget.blur();
 };
 
-// barActions: what the game adds to the top bar, between the rules and the settings
-export const View = ({path = "", onResume, barActions}: { path?: string, onResume?: () => void, barActions?: ReactNode }) => {
+// barActions: what the game adds to the top bar, between the rules and the settings;
+// extraActions: other ways the game offers to start, under the main actions (Spider: the daily challenge)
+export const View = ({path = "", onResume, barActions, extraActions}: {
+    path?: string, onResume?: () => void, barActions?: ReactNode, extraActions?: ReactNode,
+}) => {
     const [v, d] = useSofter<SetupContract>(path);
     const {t} = useTranslation();
     const suitCountLabel = (count: number, hint: OptionHintKey | null) =>
@@ -122,6 +125,7 @@ export const View = ({path = "", onResume, barActions}: { path?: string, onResum
                         : <button onClick={() => d.startGameRequested()} className="btn btn-lg btn-primary">
                             {t("start")}
                         </button>}
+                    {extraActions}
                 </div>
             </div>
         </div>

@@ -3,8 +3,19 @@ import type {SpiderSaveService} from "../services/spider-save.service.ts";
 import {LocalStorageVariantStore} from "./local-storage-variant-store.ts";
 import {decodeSavedGame, encodeSavedGame} from "./spider-save.codec.ts";
 
-// one game for each number of cards and of suits
-const storageKey = ({cardCount, suitCount}: SpiderVariant) => `cardgames.spider.game.${cardCount}.${suitCount}`;
+// one game for each number of cards and of suits, and one daily challenge
+const storageKey = ({cardCount, suitCount, daily}: SpiderVariant) => daily === undefined
+    ? `cardgames.spider.game.${cardCount}.${suitCount}`
+    : `cardgames.spider.daily.${daily}.${cardCount}.${suitCount}`;
+const DAILY_KEY = /^cardgames\.spider\.daily\.(\d{4}-\d{2}-\d{2})\.(\d+)\.(\d+)$/;
+const variantOfKey = (key: string): SpiderVariant | null => {
+    const daily = DAILY_KEY.exec(key);
+    if (daily !== null) {
+        const variant = SPIDER_VARIANTS.find(v => v.cardCount === Number(daily[2]) && v.suitCount === Number(daily[3]));
+        return variant ? {...variant, daily: daily[1]} : null;
+    }
+    return SPIDER_VARIANTS.find(variant => storageKey(variant) === key) ?? null;
+};
 
 // the newer half of an undo history
 const newerHalf = <T>(history: T[]) => history.slice(Math.ceil(history.length / 2));
@@ -26,7 +37,7 @@ export class LocalStorageSpiderSaveAdapter implements SpiderSaveService {
     private readonly store = new LocalStorageVariantStore<SpiderVariant, SavedSpiderGame>({
         name: "spider",
         storageKey,
-        variantOfKey: key => SPIDER_VARIANTS.find(variant => storageKey(variant) === key) ?? null,
+        variantOfKey,
         encode: encodeSavedGame,
         decode: decodeSavedGame,
         // where the single game was kept before
@@ -36,6 +47,13 @@ export class LocalStorageSpiderSaveAdapter implements SpiderSaveService {
 
     load = (variant: SpiderVariant) => this.store.load(variant);
     savedVariants = () => this.store.savedVariants();
-    save = (variant: SpiderVariant, game: SavedSpiderGame) => this.store.save(variant, game);
+    save = (variant: SpiderVariant, game: SavedSpiderGame) => {
+        // the daily challenge of an earlier day can no longer be played
+        if (variant.daily !== undefined) this.store.savedVariants()
+            .filter(saved => saved.daily !== undefined && saved.daily !== variant.daily
+                && saved.cardCount === variant.cardCount && saved.suitCount === variant.suitCount)
+            .forEach(saved => this.store.clear(saved));
+        this.store.save(variant, game);
+    };
     clear = (variant: SpiderVariant) => this.store.clear(variant);
 }

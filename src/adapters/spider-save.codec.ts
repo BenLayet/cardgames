@@ -9,7 +9,8 @@ import {isStoredObject, migrate, type Migration} from "./migrations.ts";
 // The positions saved by the player are written the same way, each with its own undo history.
 type EncodedPosition = { table: string, history: string[], moveCount: number, savedAt: number };
 type EncodedGame = {
-    format: 4, table: string, history: string[], moveCount: number, positions: EncodedPosition[], elapsedMs: number | null,
+    format: 5, table: string, history: string[], moveCount: number, positions: EncodedPosition[], elapsedMs: number | null,
+    seed: number | null, usedUndo: boolean, usedHint: boolean,
 };
 
 const encodeCards = (cards: SpiderCard[]) => cards.map(c => `${c.card}${c.faceUp ? "+" : "-"}${c.id}`).join(",");
@@ -37,12 +38,15 @@ const encodePosition = (position: SavedPosition): EncodedPosition => ({
     savedAt: position.savedAt,
 });
 const encode = (game: SavedSpiderGame): EncodedGame => ({
-    format: 4,
+    format: 5,
     table: encodeTable(game.table),
     history: game.history.map(encodeTable),
     moveCount: game.moveCount,
     positions: game.positions.map(encodePosition),
     elapsedMs: game.elapsedMs,
+    seed: game.seed,
+    usedUndo: game.usedUndo,
+    usedHint: game.usedHint,
 });
 
 class NotASavedGame extends Error {
@@ -54,7 +58,7 @@ const MIGRATIONS: readonly (Migration | undefined)[] = [
     undefined,
     // 1 → 2: the tables are written as short texts
     game => {
-        const withoutPositions = {...game, positions: [], elapsedMs: null};
+        const withoutPositions = {...game, positions: [], elapsedMs: null, seed: null, usedUndo: true, usedHint: true};
         if (!isSavedSpiderGame(withoutPositions)) throw new NotASavedGame();
         return {
             format: 2,
@@ -67,6 +71,9 @@ const MIGRATIONS: readonly (Migration | undefined)[] = [
     game => ({...game, format: 3, positions: []}),
     // 3 → 4: the time played, unknown before
     game => ({...game, format: 4, elapsedMs: null}),
+    // 4 → 5: the seed of the deal, unknown before, and what helped the player, taken as used so that no achievement is
+    // given for a game that may have been helped
+    game => ({...game, format: 5, seed: null, usedUndo: true, usedHint: true}),
 ];
 
 export const encodeSavedGame = (game: SavedSpiderGame): string => JSON.stringify(encode(game));
@@ -77,7 +84,7 @@ const isEncodedPosition = (value: unknown): value is EncodedPosition => {
     return typeof position === "object" && position !== null
         && typeof position.table === "string" && isTextList(position.history);
 };
-const isEncodedGame = (data: Record<string, unknown>): data is EncodedGame => data.format === 4
+const isEncodedGame = (data: Record<string, unknown>): data is EncodedGame => data.format === 5
     && typeof data.table === "string"
     && isTextList(data.history)
     && Array.isArray(data.positions) && data.positions.every(isEncodedPosition);
@@ -100,6 +107,9 @@ export const decodeSavedGame = (text: string): SavedSpiderGame | null => {
                 savedAt: position.savedAt,
             })),
             elapsedMs: encoded.elapsedMs,
+            seed: encoded.seed,
+            usedUndo: encoded.usedUndo,
+            usedHint: encoded.usedHint,
         };
         return isSavedSpiderGame(game) ? game : null;
     } catch {

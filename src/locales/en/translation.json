@@ -239,6 +239,14 @@
         "text": "Each won game is ranked among the ten best of its kind (number of cards and of suits), by moves and by time, of all time, over 30 days and over 7 days. The clock starts with the first move, shows at the bottom next to the moves, and runs only while the game is on screen. The trophy at the top shows the rankings; Reset clears them all."
       },
       {
+        "title": "Daily challenge",
+        "text": "Each day, one deal is the same for every player, for each number of cards and suits. It has its own save, next to the game in progress. Once won, \"Share\" sends your result to compare it. \"Replay this deal\", at the end of a game, deals the same cards again to beat your score."
+      },
+      {
+        "title": "Achievements and streaks",
+        "text": "The medal at the top shows the achievements: win without undo, without hint, in few moves… Each day you win at least one game makes your streak of days won in a row longer."
+      },
+      {
         "title": "With a keyboard",
         "text": "Tab goes from card to card, Enter or Space plays the card as a tap would, then picks the column. Escape puts the raised cards down."
       }
@@ -271,5 +279,59 @@
     "computerWon": "The computer won",
     "playerWon": "{{name}} won!",
     "outInRound": "out in round {{round}}"
+  },
+  "replayDeal": "Replay this deal",
+  "daily": {
+    "start": "Daily challenge",
+    "resume": "Resume the daily challenge",
+    "title": "Daily challenge of {{date}}",
+    "best": "Your best score on this challenge: {{best}}",
+    "share": "Share",
+    "copied": "Copied!",
+    "shareText": "Spider, daily challenge of {{date}} ({{kind}}): {{result}}"
+  },
+  "streak": {
+    "current_one": "{{count}} day won in a row",
+    "current_other": "{{count}} days won in a row",
+    "best_one": "Best streak: {{count}} day",
+    "best_other": "Best streak: {{count}} days"
+  },
+  "achievements": {
+    "title": "Achievements",
+    "unlocked_one": "Achievement unlocked",
+    "unlocked_other": "Achievements unlocked",
+    "count": "{{unlocked}} of {{total}}",
+    "locked": "To unlock",
+    "unlockedOn": "{{date}}",
+    "names": {
+      "firstWin": "First win",
+      "tenWins": "Regular",
+      "noUndo": "No way back",
+      "noHint": "No help",
+      "pure": "No safety net",
+      "fewMoves": "Thrifty",
+      "fast": "Lightning",
+      "twoSuits": "Two suits",
+      "fourSuits": "Four suits",
+      "fullFourSuits": "Grand master",
+      "daily": "Challenge met",
+      "streak3": "Three days in a row",
+      "streak7": "A whole week"
+    },
+    "descriptions": {
+      "firstWin": "Win a game.",
+      "tenWins": "Win 10 games.",
+      "noUndo": "Win without undoing and without going back to a position.",
+      "noHint": "Win without asking for a hint.",
+      "pure": "Win without undo and without hint.",
+      "fewMoves": "Win in fewer than 40 moves with 26 cards, 100 with 52, 200 with 104.",
+      "fast": "Win in less than 5 minutes.",
+      "twoSuits": "Win with 2 suits or more.",
+      "fourSuits": "Win with 4 suits.",
+      "fullFourSuits": "Win with 104 cards and 4 suits.",
+      "daily": "Win a daily challenge.",
+      "streak3": "Win at least one game three days in a row.",
+      "streak7": "Win at least one game seven days in a row."
+    }
   }
 }
