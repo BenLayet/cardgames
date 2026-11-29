@@ -81,12 +81,6 @@ export const View = ({path = ""}) => {
                         label={t("sounds")} offLabel={t("soundsOff")} icon={v.soundsVolume < 50 ? faVolumeLow : faVolumeHigh}
                         volume={v.soundsVolume}
                         onChange={volume => d.setSoundsVolumeRequested(volume)}/>
-                    {/* the clock of Spider keeps counting for the records when it is hidden */}
-                    <label className="settings-menu-row settings-switch">
-                        <span>{t("showClock")}</span>
-                        <input type="checkbox" role="switch" checked={v.showClock}
-                               onChange={e => d.setShowClockRequested(e.target.checked)}/>
-                    </label>
                 </div>
             </>}
         </div>

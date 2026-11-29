@@ -35,7 +35,7 @@ export type GameDefinition = {
 };
 // An option of the setup screen beyond the players, the cards and the suits: its values, the first one by default;
 // see "choices" in the translations for their names
-export type ChoiceId = "rounds" | "jokers";
+export type ChoiceId = "rounds" | "jokers" | "clock";
 export type ChoiceDefinition = { id: ChoiceId, options: readonly number[] };
 export type Choices = Partial<Record<ChoiceId, number>>;
 // the value of each choice of a game: the given one when the game offers it, otherwise its first option
@@ -63,7 +63,9 @@ export const GAMES: readonly GameDefinition[] = [
     {id: "spider", minPlayers: 1, maxPlayers: 1, computerOpponents: false, available: true,
         // the options of the Spider are those of its rules
         cardCountOptions: [...CARD_COUNT_OPTIONS], suitCountOptions: [...SUIT_COUNT_OPTIONS], unavailableSuitCounts: unavailableSuitCounts(),
-        cardCountHints: {26: "short", 52: "medium", 104: "long"}, suitCountHints: {1: "easy", 2: "normal", 4: "hard"}},
+        cardCountHints: {26: "short", 52: "medium", 104: "long"}, suitCountHints: {1: "easy", 2: "normal", 4: "hard"},
+        // clock: 1 when the time played shows during the game, 0 when it is hidden (it keeps counting for the records)
+        choices: [{id: "clock", options: [1, 0]}]},
     {id: "crapette", minPlayers: 2, maxPlayers: 2, computerOpponents: true, available: false, cardCountOptions: [], suitCountOptions: []},
     {id: "pouilleux", minPlayers: 2, maxPlayers: 6, computerOpponents: true, soloOrHumans: true, available: true, cardCountOptions: [], suitCountOptions: []},
 ];

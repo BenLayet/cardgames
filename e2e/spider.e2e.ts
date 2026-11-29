@@ -284,9 +284,9 @@ test("a won game is ranked among the records, which the trophy of the top bar sh
     await expect(records.getByRole("listitem")).toHaveCount(0);
 });
 
-test("the clock shows from the first move, after the moves, and the settings hide it", async ({page}) => {
+test("the clock shows from the first move, after the moves, and the menu hides it", async ({page}) => {
     await page.addInitScript(() => {
-        localStorage.setItem("cardgames.settings", JSON.stringify({schemaVersion: 3, language: "fr"}));
+        localStorage.setItem("cardgames.settings", JSON.stringify({schemaVersion: 4, language: "fr"}));
     });
     await page.goto("/");
     await page.getByText("Spider").first().click();
@@ -297,7 +297,11 @@ test("the clock shows from the first move, after the moves, and the settings hid
     await page.locator(".spider-stock").click();
     await expect(status).toHaveText(/^1 coup · \d+:\d\d$/);
 
-    await page.getByRole("button", {name: "Réglages"}).click();
-    await page.getByRole("switch", {name: "Afficher le chrono"}).uncheck();
+    // hidden from the menu, it keeps counting
+    await page.getByRole("button", {name: "Retour"}).click();
+    await page.getByRole("button", {name: "Caché"}).click();
+    await page.getByRole("button", {name: "Reprendre"}).click();
     await expect(status).toHaveText("1 coup");
+    await page.getByRole("button", {name: "Réglages"}).click();
+    await expect(page.getByRole("switch", {name: "Afficher le chrono"})).toHaveCount(0);
 });

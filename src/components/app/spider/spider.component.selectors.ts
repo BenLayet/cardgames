@@ -39,7 +39,10 @@ const victory = ((state: State, childrenValues) => {
         unlocked: state.unlocked,
     };
 }) satisfies Selector<State, Children>;
+// the time played shows during the game, as chosen in the menu
+const showClock = ((_, childrenValues) => childrenValues.setup.values.choices().clock !== 0) satisfies Selector<State, Children>;
 export const selectors = {
+    showClock,
     isStarted,
     isStartable,
     canResume,

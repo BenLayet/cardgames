@@ -10,11 +10,9 @@ import {Settings} from "./settings";
 import {Spider} from "./spider";
 import {Home} from "./home/home.view";
 import {SettingsSlot} from "../navigation/settings-slot.ts";
-import type {SettingsContract} from "./settings/settings.component.ts";
 
 export const View = ({path = ""}) => {
     const [v, d, c] = useSofter<AppContract>(path);
-    const [settings] = useSofter<SettingsContract>(c.settings);
     useEffect(() => {
         d.displayed();
     }, [d]);
@@ -27,7 +25,7 @@ export const View = ({path = ""}) => {
                 {v.page === "huitAmericain" && <Eights path={c.eights}/>}
                 {v.page === "memory" && <Memory path={c.memory}/>}
                 {v.page === "pouilleux" && <Pouilleux path={c.pouilleux}/>}
-                {v.page === "spider" && <Spider path={c.spider} showClock={settings.showClock}/>}
+                {v.page === "spider" && <Spider path={c.spider}/>}
             </SettingsSlot.Provider>
         </>
     );
