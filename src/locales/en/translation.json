@@ -275,6 +275,28 @@
         "text": "Everyone plays in turn on the same device. Between two turns, pass the device to the next player, who taps \"Show my cards\" when the others are not looking."
       }
     ],
+    "pouilleux": [
+      {
+        "title": "Goal",
+        "text": "Do not be left with the jack of spades, the Old Maid. Alone against the computer, or with 2 to 6 players on the same device."
+      },
+      {
+        "title": "The deal",
+        "text": "The jack of clubs is taken out: the jack of spades has no pair. The other 51 cards are all dealt, and everyone lays down their pairs at once: two cards of the same rank and colour, such as the 7 of spades and the 7 of clubs."
+      },
+      {
+        "title": "A turn",
+        "text": "On your turn, tap a hidden card of the next player's hand to take it. If it makes a pair with one of your cards, the pair is laid down. Then the next player plays."
+      },
+      {
+        "title": "The end",
+        "text": "A player without cards is out, and has won. The last player with cards keeps the jack of spades: the Old Maid."
+      },
+      {
+        "title": "With others",
+        "text": "Between two turns, pass the device to the next player, who taps \"Show my cards\" when the others are not looking."
+      }
+    ],
     "spider": [
       {
         "title": "Goal",
@@ -476,5 +498,27 @@
     "drawAction_other": "Draw, {{count}} cards",
     "passAction": "Pass",
     "chooseSuit": "Choose the suit to follow"
+  },
+  "pouilleuxStatus": {
+    "draw": "{{name}}: draw a card from {{from}}",
+    "draw_you": "Your turn: draw a card from the computer's hand",
+    "computerDraws": "The computer draws a card from your hand…",
+    "paired": "A pair for {{name}}: {{card}}",
+    "paired_you": "You lay a pair: {{card}}",
+    "youDrew": "You drew: {{card}}",
+    "drewFromYou": "{{name}} took: {{card}}",
+    "out": "Out",
+    "pairs_one": "{{count}} pair",
+    "pairs_other": "{{count}} pairs",
+    "drawAction": "Draw card {{number}} of {{name}}",
+    "yourHand": "Your hand",
+    "paired_computer": "The computer lays a pair: {{card}}",
+    "drewFromYou_computer": "The computer took: {{card}}"
+  },
+  "pouilleuxEnd": {
+    "youLost": "You are the Old Maid!",
+    "loser": "{{name}} is the Old Maid!",
+    "kept": "The jack of spades was left without a pair.",
+    "computerKept": "The computer keeps the jack of spades."
   }
 }

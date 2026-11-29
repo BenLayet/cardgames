@@ -5,6 +5,7 @@ A browser collection of card games. The home page lists the games. Two are playa
 - **Battle** (*la bataille*), against the computer or between 2 to 6 people on the same device. Each player turns over the top card of their pile; the highest card takes all the cards of the round, which go under its pile. When several players tie on the highest card, only they play a battle: each one adds a face-down card and a face-up one. A player without any card is out; the last player with cards wins.
 - **Memory**, alone or between 2 to 6 people on the same device, with 16, 24, 36 or 52 cards laid face down in a grid. Two cards of the same rank and colour make a pair. A player turns two cards over: a pair is kept and the player plays again; otherwise the cards are turned back, by a tap or after 2 seconds, and the next player plays. Alone, the game counts the attempts; otherwise the player with the most pairs wins. The same grid can be dealt again at the end.
 - **Crazy Eights** (*huit américain*), against the computer or between 2 to 6 people on the same device, 7 cards each between two, 5 from three. A card is laid on the discard pile when it has the suit to follow or the rank of the top card; an eight is laid on anything and its player names the suit to follow. Without a card to lay, the player draws one, and may lay it. The first player without cards wins. Between humans, each hand stays hidden until its player, the device in their hands, shows it.
+- **Old Maid** (*pouilleux*), against the computer or between 2 to 6 people on the same device. The jack of clubs is taken out and the 51 other cards are all dealt; everyone lays down their pairs (same rank and colour). In turn, each player draws a hidden card from the hand of the next player and lays down the pair it makes. The player left with the jack of spades loses.
 - **Spider solitaire**, with 1, 2 or 4 suits. Two decks are dealt into ten columns. A card goes on a card one rank higher of any suit, or on an empty column; a run of the same suit in descending order moves as a whole. Each deal from the stock adds one card to every column, and needs every column to hold a card. A run from king to ace of the same suit is removed; removing eight wins. Cards move by drag and drop or by a click: a card that can go to a single column goes there right away, otherwise the possible columns light up and the next click picks one. A hint button shows the useful moves one after the other, most useful first, or suggests dealing. Moves can be undone. The game in progress is saved in the browser after each move and can be resumed from the Spider screen after the application is closed.
 
 Features: a setup screen per game (for Battle: Solo against the computer or 2 to 6 players, and the deck size, 12, 16, 32 or 52 cards, among those that give each player at least 4 cards), number of suits for Spider, English and French, music and sound effects, animated cards, and installable as a PWA that works offline.
@@ -55,10 +56,11 @@ src/
       battle/         battle flow: setup, game
       memory/         memory flow: setup, game (grid layout)
       eights/         crazy eights flow: setup, game (table layout, pass the device)
+      pouilleux/      old maid flow: setup, game (same table as crazy eights)
       spider/         spider solitaire flow: setup, game
     card/             card views and animation
     fireworks/, tomatoes/  end-of-game effects
-  model/              deck creation, card values, game registry, spider, memory and crazy eights rules
+  model/              deck creation, card values, game registry, spider, memory, crazy eights and old maid rules
   services/           service interfaces (audio, language, scheduler, settings)
   adapters/           browser implementations of those services
   configuration.tsx   wires adapters into the app

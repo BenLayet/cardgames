@@ -5,6 +5,7 @@ import type {AppContract} from "./app.component";
 import {Battle} from "./battle";
 import {Eights} from "./eights";
 import {Memory} from "./memory";
+import {Pouilleux} from "./pouilleux";
 import {Settings} from "./settings";
 import {Spider} from "./spider";
 import {Home} from "./home/home.view";
@@ -25,6 +26,7 @@ export const View = ({path = ""}) => {
                 {v.page === "bataille" && <Battle path={c.battle}/>}
                 {v.page === "huitAmericain" && <Eights path={c.eights}/>}
                 {v.page === "memory" && <Memory path={c.memory}/>}
+                {v.page === "pouilleux" && <Pouilleux path={c.pouilleux}/>}
                 {v.page === "spider" && <Spider path={c.spider} showClock={settings.showClock}/>}
             </SettingsSlot.Provider>
         </>

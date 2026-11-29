@@ -1,3 +1,4 @@
+import type {PouilleuxSaveService, PouilleuxVariant, SavedPouilleuxGame} from "../services/pouilleux-save.service.ts";
 import type {EightsSaveService, EightsVariant, SavedEightsGame} from "../services/eights-save.service.ts";
 import type {MemorySaveService, MemoryVariant, SavedMemoryGame} from "../services/memory-save.service.ts";
 import {vi} from "vitest";
@@ -153,4 +154,19 @@ export const fakeEightsSaveService = () => {
         }),
         savedVariants: () => [...saved.values()].map(({variant}) => variant),
     } satisfies EightsSaveService;
+};
+
+export const fakePouilleuxSaveService = () => {
+    const saved = new Map<string, { variant: PouilleuxVariant, game: SavedPouilleuxGame }>();
+    const key = ({players}: PouilleuxVariant) => String(players);
+    return {
+        load: (variant: PouilleuxVariant) => saved.get(key(variant))?.game ?? null,
+        save: vi.fn((variant: PouilleuxVariant, game: SavedPouilleuxGame) => {
+            saved.set(key(variant), {variant, game: structuredClone(game)});
+        }),
+        clear: vi.fn((variant: PouilleuxVariant) => {
+            saved.delete(key(variant));
+        }),
+        savedVariants: () => [...saved.values()].map(({variant}) => variant),
+    } satisfies PouilleuxSaveService;
 };

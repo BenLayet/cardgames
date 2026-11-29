@@ -275,6 +275,28 @@
         "text": "Chacun joue à son tour sur le même appareil. Entre deux tours, passe l'appareil au joueur suivant : il touche « Voir mes cartes » quand les autres ne regardent pas."
       }
     ],
+    "pouilleux": [
+      {
+        "title": "But",
+        "text": "Ne pas rester avec le valet de pique, le pouilleux. Seul contre l'ordinateur, ou de 2 à 6 joueurs sur le même appareil."
+      },
+      {
+        "title": "La donne",
+        "text": "Le valet de trèfle est retiré : le valet de pique reste sans paire. Les 51 autres cartes sont toutes distribuées, et chacun pose aussitôt ses paires : deux cartes de même valeur et de même couleur, comme le 7 de pique et le 7 de trèfle."
+      },
+      {
+        "title": "Un tour",
+        "text": "À ton tour, touche une carte cachée dans la main du joueur suivant pour la prendre. Si elle fait une paire avec une de tes cartes, la paire est posée. Puis c'est au joueur suivant."
+      },
+      {
+        "title": "Fin",
+        "text": "Un joueur sans carte est sorti, il a gagné. Le dernier joueur avec des cartes garde le valet de pique : c'est le pouilleux."
+      },
+      {
+        "title": "À plusieurs",
+        "text": "Entre deux tours, passe l'appareil au joueur suivant : il touche « Voir mes cartes » quand les autres ne regardent pas."
+      }
+    ],
     "spider": [
       {
         "title": "But",
@@ -474,5 +496,27 @@
     "drawAction_other": "Piocher, {{count}} cartes",
     "passAction": "Passer",
     "chooseSuit": "Choisis la couleur à suivre"
+  },
+  "pouilleuxStatus": {
+    "draw": "{{name}}\u00a0: pioche une carte chez {{from}}",
+    "draw_you": "À toi\u00a0: pioche une carte dans la main de l'ordinateur",
+    "computerDraws": "L'ordinateur pioche une carte dans ta main…",
+    "paired": "Paire pour {{name}}\u00a0: {{card}}",
+    "paired_you": "Tu poses une paire\u00a0: {{card}}",
+    "youDrew": "Tu as pioché\u00a0: {{card}}",
+    "drewFromYou": "{{name}} t'a pris\u00a0: {{card}}",
+    "out": "Sorti",
+    "pairs_one": "{{count}} paire",
+    "pairs_other": "{{count}} paires",
+    "drawAction": "Piocher la carte {{number}} de {{name}}",
+    "yourHand": "Ta main",
+    "paired_computer": "L'ordinateur pose une paire\u00a0: {{card}}",
+    "drewFromYou_computer": "L'ordinateur t'a pris\u00a0: {{card}}"
+  },
+  "pouilleuxEnd": {
+    "youLost": "Tu es le pouilleux\u00a0!",
+    "loser": "{{name}} est le pouilleux\u00a0!",
+    "kept": "Le valet de pique est resté sans paire.",
+    "computerKept": "L'ordinateur garde le valet de pique."
   }
 }

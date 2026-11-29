@@ -65,7 +65,7 @@ export const GAMES: readonly GameDefinition[] = [
         cardCountOptions: [...CARD_COUNT_OPTIONS], suitCountOptions: [...SUIT_COUNT_OPTIONS], unavailableSuitCounts: unavailableSuitCounts(),
         cardCountHints: {26: "short", 52: "medium", 104: "long"}, suitCountHints: {1: "easy", 2: "normal", 4: "hard"}},
     {id: "crapette", minPlayers: 2, maxPlayers: 2, computerOpponents: true, available: false, cardCountOptions: [], suitCountOptions: []},
-    {id: "pouilleux", minPlayers: 2, maxPlayers: 6, computerOpponents: true, available: false, cardCountOptions: [], suitCountOptions: []},
+    {id: "pouilleux", minPlayers: 2, maxPlayers: 6, computerOpponents: true, soloOrHumans: true, available: true, cardCountOptions: [], suitCountOptions: []},
 ];
 
 export const gameDefinition = (id: GameId): GameDefinition => {
