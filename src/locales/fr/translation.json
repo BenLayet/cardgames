@@ -303,35 +303,39 @@
     "spider": [
       {
         "title": "But",
-        "text": "Faire des suites du roi à l'as dans la même couleur. Une suite complète part dans les emplacements en haut à gauche\u00a0; remplis-les tous pour gagner."
+        "text": "Range les cartes en suites, du roi jusqu'à l'as, dans la même couleur (tout en pique, par exemple). Une suite complète part en haut à gauche. Quand toutes les suites sont parties, tu as gagné."
       },
       {
         "title": "Déplacer",
-        "text": "Une carte va sur la valeur juste au-dessus : un 6 sur un 7. Une suite de même couleur bouge d'un bloc. Une rangée vide accepte tout. Une carte grisée ne peut pas bouger pour l'instant."
+        "text": "Pose une carte sur une carte juste au-dessus, de n'importe quelle couleur\u00a0: un 6 sur un 7. Des cartes qui se suivent dans la même couleur bougent ensemble. Une rangée vide accepte n'importe quelle carte. Une carte grisée ne peut pas bouger pour l'instant."
       },
       {
         "title": "Pioche",
-        "text": "Elle pose une carte sur chaque rangée. Elle n'est possible que si toutes les rangées ont au moins une carte."
+        "text": "Bloqué\u00a0? Touche la pioche\u00a0: elle pose une carte sur chaque rangée. Il faut d'abord qu'aucune rangée ne soit vide."
       },
       {
         "title": "Aide",
-        "text": "L'ampoule propose un coup\u00a0; touche-la encore pour le coup suivant, puis pour cacher l'indice. La flèche annule le dernier coup\u00a0; garde-la appuyée pour annuler en boucle, quatre coups par seconde. Annuler compte comme un coup. Le marque-page « Positions » garde jusqu'à trois positions\u00a0; revenir à l'une d'elles compte comme un coup, ne s'annule pas, et Annuler continue ensuite depuis cette position. Une nouvelle partie les efface."
+        "text": "L'ampoule montre un coup possible. Touche-la encore pour en voir un autre. La flèche annule le dernier coup\u00a0; garde-la appuyée pour annuler plusieurs coups. Annuler compte comme un coup."
+      },
+      {
+        "title": "Positions",
+        "text": "Le marque-page garde jusqu'à trois positions, pour y revenir plus tard. Revenir à une position compte comme un coup, et ne s'annule pas. Une nouvelle partie les efface."
       },
       {
         "title": "Records",
-        "text": "Chaque partie gagnée est classée parmi les dix meilleures de son type (nombre de cartes et de couleurs), en coups et en temps, depuis toujours, sur 30 jours et sur 7 jours. Le chrono part au premier coup, s'affiche en bas à côté des coups, et ne tourne que quand la partie est à l'écran ; le menu de Spider permet de le cacher. Le trophée en haut montre les classements\u00a0; « Réinitialiser » les efface tous."
+        "text": "Chaque partie gagnée entre dans le classement des dix meilleures, en coups et en temps. Le trophée en haut montre les classements. Le chrono part au premier coup\u00a0; tu peux le cacher dans le menu de Spider."
       },
       {
         "title": "Défi du jour",
-        "text": "Chaque jour, une donne est la même pour tous les joueurs, pour chaque nombre de cartes et de couleurs. Elle a sa propre sauvegarde, à côté de la partie en cours. Une fois gagnée, « Partager » envoie ton résultat pour le comparer. « Rejouer cette donne », à la fin d'une partie, redonne les mêmes cartes pour battre ton score."
+        "text": "Chaque jour, une donne est la même pour tout le monde. Gagne-la, puis touche «\u00a0Partager\u00a0» pour comparer ton résultat. À la fin d'une partie, «\u00a0Rejouer cette donne\u00a0» redonne les mêmes cartes."
       },
       {
         "title": "Succès et séries",
-        "text": "La médaille en haut montre les succès : gagner sans annuler, sans indice, en peu de coups… Chaque jour où tu gagnes au moins une partie allonge ta série de jours gagnés d'affilée."
+        "text": "La médaille en haut montre les succès\u00a0: gagner sans annuler, sans indice… Gagne au moins une partie chaque jour pour allonger ta série."
       },
       {
         "title": "Au clavier",
-        "text": "Tab passe d'une carte à l'autre, Entrée ou Espace joue la carte comme un toucher, puis choisit la rangée. Échap repose les cartes levées."
+        "text": "Tab passe d'une carte à l'autre. Entrée ou Espace prend la carte, puis choisit la rangée. Échap repose les cartes."
       }
     ]
   },
