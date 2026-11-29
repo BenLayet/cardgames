@@ -241,15 +241,15 @@
       },
       {
         "title": "Pairs",
-        "text": "Two cards of the same rank and the same colour make a pair: the 7 of spades and the 7 of clubs, the queen of hearts and the queen of diamonds."
+        "text": "A pair is two cards of the same rank, both red or both black. For example the 7 of spades and the 7 of clubs, or the queen of hearts and the queen of diamonds."
       },
       {
-        "title": "A turn",
-        "text": "Turn two cards over. If they make a pair, you keep it and play again. Otherwise, look at them carefully: tap the table to turn them back, or they turn back on their own after 2 seconds, and the next player plays."
+        "title": "Your turn",
+        "text": "Turn two cards over. A pair? You keep it and play again. Otherwise, remember where they are: they turn back (tap the table, or wait 2 seconds) and the next player plays."
       },
       {
         "title": "The grid",
-        "text": "On the menu, choose 16, 24, 36 or 52 cards: the more cards, the longer the game. At the end, \"Replay this deal\" deals the same grid again, to do better."
+        "text": "On the menu, choose the number of cards: the more cards, the longer the game. At the end, \"Replay this deal\" deals the same grid again, to do better."
       }
     ],
     "huitAmericain": [
