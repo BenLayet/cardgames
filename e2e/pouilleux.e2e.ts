@@ -21,7 +21,8 @@ test("the player picks a card in the fan, lays the pair down and wins: the compu
     await expect(page.getByRole("status")).toHaveText("À toi : choisis une carte chez Ordinateur");
 
     // the jack of spades lies second: the first card is the 7 of clubs
-    await page.getByRole("button", {name: "Piocher la carte 1 de Ordinateur"}).click();
+    // on the part of the card that shows, on the left of the second one
+    await page.getByRole("button", {name: "Piocher la carte 1 de Ordinateur"}).click({position: {x: 10, y: 60}});
     await expect(page.getByRole("status")).toContainText("Tu as pioché : Sept de trèfle");
     await page.getByRole("button", {name: "Sept de pique"}).click();
     await expect(page.getByRole("status")).toHaveText("Touche la carte qui fait la paire");
