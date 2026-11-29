@@ -255,27 +255,23 @@
     "huitAmericain": [
       {
         "title": "But",
-        "text": "Être le premier à poser toutes ses cartes. Seul contre l'ordinateur, ou de 2 à 6 joueurs sur le même appareil."
+        "text": "Être le premier à poser toutes ses cartes. Seul contre l'ordinateur, ou de 2 à 6 joueurs. Chacun reçoit 7 cartes à deux joueurs, 5 à partir de trois."
       },
       {
-        "title": "La donne",
-        "text": "52 cartes : 7 cartes chacun à deux, 5 à partir de trois. Une carte est retournée pour commencer la défausse, le reste forme la pioche."
-      },
-      {
-        "title": "Un tour",
-        "text": "Pose sur la défausse une carte de la même couleur ou de la même valeur que la carte du dessus. Les cartes que tu ne peux pas poser sont grisées."
+        "title": "Ton tour",
+        "text": "Pose une de tes cartes sur le tas du milieu. Elle doit être de la même couleur que la carte du dessus (un cœur sur un cœur) ou de la même valeur (un 5 sur un 5). Les cartes que tu ne peux pas poser sont grisées."
       },
       {
         "title": "Le huit",
-        "text": "Un 8 se pose sur n'importe quelle carte, et tu choisis la couleur que le joueur suivant doit suivre."
+        "text": "Un 8 se pose sur n'importe quelle carte. Tu choisis alors la couleur que le joueur suivant devra poser."
       },
       {
         "title": "Piocher",
-        "text": "Sans carte à poser, touche la pioche pour prendre une carte. Si tu peux la poser, pose-la ou passe ; sinon, ton tour s'arrête. Quand la pioche est vide, la défausse est mélangée pour en refaire une."
+        "text": "Aucune carte à poser\u00a0? Touche la pioche. Si la carte piochée peut être posée, pose-la ou passe. Sinon, c'est au joueur suivant. Quand la pioche est vide, le tas du milieu est mélangé pour en refaire une."
       },
       {
         "title": "À plusieurs",
-        "text": "Chacun joue à son tour sur le même appareil. Entre deux tours, passe l'appareil au joueur suivant : il touche « Voir mes cartes » quand les autres ne regardent pas."
+        "text": "Vous jouez sur le même appareil. À la fin de ton tour, passe l'appareil au joueur suivant. Il touche «\u00a0Voir mes cartes\u00a0» quand les autres ne regardent pas."
       }
     ],
     "pouilleux": [

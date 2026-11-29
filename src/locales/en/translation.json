@@ -255,27 +255,23 @@
     "huitAmericain": [
       {
         "title": "Goal",
-        "text": "Be the first to lay all your cards. Alone against the computer, or with 2 to 6 players on the same device."
+        "text": "Be the first to lay all your cards. Alone against the computer, or with 2 to 6 players. Each player gets 7 cards between two, 5 from three players on."
       },
       {
-        "title": "The deal",
-        "text": "52 cards: 7 cards each between two, 5 from three players on. One card is turned over to start the discard pile; the rest is the stock."
-      },
-      {
-        "title": "A turn",
-        "text": "Lay on the discard pile a card of the same suit or the same rank as its top card. The cards you cannot lay are greyed."
+        "title": "Your turn",
+        "text": "Lay one of your cards on the pile in the middle. It must be of the same suit as the top card (a heart on a heart) or of the same rank (a 5 on a 5). The cards you cannot lay are greyed."
       },
       {
         "title": "The eight",
-        "text": "An 8 can be laid on any card, and you choose the suit the next player must follow."
+        "text": "An 8 can be laid on any card. You then choose the suit the next player must lay."
       },
       {
         "title": "Drawing",
-        "text": "Without a card to lay, tap the stock to draw one. If you can lay it, lay it or pass; otherwise your turn ends. When the stock is empty, the discard pile is shuffled into a new one."
+        "text": "No card to lay? Tap the stock. If the card drawn can be laid, lay it or pass. Otherwise, the next player plays. When the stock is empty, the pile in the middle is shuffled into a new one."
       },
       {
         "title": "With others",
-        "text": "Everyone plays in turn on the same device. Between two turns, pass the device to the next player, who taps \"Show my cards\" when the others are not looking."
+        "text": "You play on the same device. At the end of your turn, pass the device to the next player, who taps \"Show my cards\" when the others are not looking."
       }
     ],
     "pouilleux": [
