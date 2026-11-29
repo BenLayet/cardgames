@@ -7,34 +7,6 @@ settings:
 importers:
 
   .:
-    dependencies:
-      '@fortawesome/free-solid-svg-icons':
-        specifier: ^7.2.0
-        version: 7.2.0
-      '@fortawesome/react-fontawesome':
-        specifier: ^3.2.0
-        version: 3.2.0(@fortawesome/fontawesome-svg-core@7.2.0)(react@19.2.4)
-      bootstrap:
-        specifier: ^5.3.8
-        version: 5.3.8(@popperjs/core@2.11.8)
-      i18next:
-        specifier: ^25.8.13
-        version: 25.8.13(typescript@5.9.3)
-      immer:
-        specifier: 11.1.4
-        version: 11.1.4
-      react:
-        specifier: ^19.2.0
-        version: 19.2.4
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.4(react@19.2.4)
-      react-i18next:
-        specifier: ^16.5.4
-        version: 16.5.4(i18next@25.8.13(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
-      workbox-window:
-        specifier: ^7.4.1
-        version: 7.4.1
     devDependencies:
       '@eslint/js':
         specifier: ^9.39.1
@@ -81,6 +53,212 @@ importers:
       vitest:
         specifier: ^3.2.7
         version: 3.2.7(@types/node@24.10.13)(terser@5.51.2)
+
+  apps/shell:
+    dependencies:
+      '@cardgames/battle':
+        specifier: workspace:*
+        version: link:../../games/battle
+      '@cardgames/cards':
+        specifier: workspace:*
+        version: link:../../packages/cards
+      '@cardgames/eights':
+        specifier: workspace:*
+        version: link:../../games/eights
+      '@cardgames/game-api':
+        specifier: workspace:*
+        version: link:../../packages/game-api
+      '@cardgames/memory':
+        specifier: workspace:*
+        version: link:../../games/memory
+      '@cardgames/pouilleux':
+        specifier: workspace:*
+        version: link:../../games/pouilleux
+      '@cardgames/spider':
+        specifier: workspace:*
+        version: link:../../games/spider
+      '@cardgames/table-kit':
+        specifier: workspace:*
+        version: link:../../packages/table-kit
+      '@fortawesome/free-solid-svg-icons':
+        specifier: ^7.2.0
+        version: 7.2.0
+      '@fortawesome/react-fontawesome':
+        specifier: ^3.2.0
+        version: 3.2.0(@fortawesome/fontawesome-svg-core@7.2.0)(react@19.2.4)
+      bootstrap:
+        specifier: ^5.3.8
+        version: 5.3.8(@popperjs/core@2.11.8)
+      i18next:
+        specifier: ^25.8.13
+        version: 25.8.13(typescript@5.9.3)
+      react:
+        specifier: ^19.2.0
+        version: 19.2.4
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.2.4(react@19.2.4)
+      react-i18next:
+        specifier: ^16.5.4
+        version: 16.5.4(i18next@25.8.13(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
+      workbox-window:
+        specifier: ^7.4.1
+        version: 7.4.1
+
+  games/battle:
+    dependencies:
+      '@cardgames/cards':
+        specifier: workspace:*
+        version: link:../../packages/cards
+      '@cardgames/game-api':
+        specifier: workspace:*
+        version: link:../../packages/game-api
+      '@cardgames/table-kit':
+        specifier: workspace:*
+        version: link:../../packages/table-kit
+      '@fortawesome/free-solid-svg-icons':
+        specifier: ^7.2.0
+        version: 7.2.0
+      '@fortawesome/react-fontawesome':
+        specifier: ^3.2.0
+        version: 3.2.0(@fortawesome/fontawesome-svg-core@7.2.0)(react@19.2.4)
+      react:
+        specifier: ^19.2.0
+        version: 19.2.4
+      react-i18next:
+        specifier: ^16.5.4
+        version: 16.5.4(i18next@25.8.13(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
+
+  games/eights:
+    dependencies:
+      '@cardgames/cards':
+        specifier: workspace:*
+        version: link:../../packages/cards
+      '@cardgames/game-api':
+        specifier: workspace:*
+        version: link:../../packages/game-api
+      '@cardgames/table-kit':
+        specifier: workspace:*
+        version: link:../../packages/table-kit
+      '@fortawesome/free-solid-svg-icons':
+        specifier: ^7.2.0
+        version: 7.2.0
+      '@fortawesome/react-fontawesome':
+        specifier: ^3.2.0
+        version: 3.2.0(@fortawesome/fontawesome-svg-core@7.2.0)(react@19.2.4)
+      react:
+        specifier: ^19.2.0
+        version: 19.2.4
+      react-i18next:
+        specifier: ^16.5.4
+        version: 16.5.4(i18next@25.8.13(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
+
+  games/memory:
+    dependencies:
+      '@cardgames/cards':
+        specifier: workspace:*
+        version: link:../../packages/cards
+      '@cardgames/game-api':
+        specifier: workspace:*
+        version: link:../../packages/game-api
+      '@cardgames/table-kit':
+        specifier: workspace:*
+        version: link:../../packages/table-kit
+      react:
+        specifier: ^19.2.0
+        version: 19.2.4
+      react-i18next:
+        specifier: ^16.5.4
+        version: 16.5.4(i18next@25.8.13(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
+
+  games/pouilleux:
+    dependencies:
+      '@cardgames/cards':
+        specifier: workspace:*
+        version: link:../../packages/cards
+      '@cardgames/game-api':
+        specifier: workspace:*
+        version: link:../../packages/game-api
+      '@cardgames/table-kit':
+        specifier: workspace:*
+        version: link:../../packages/table-kit
+      '@fortawesome/free-solid-svg-icons':
+        specifier: ^7.2.0
+        version: 7.2.0
+      '@fortawesome/react-fontawesome':
+        specifier: ^3.2.0
+        version: 3.2.0(@fortawesome/fontawesome-svg-core@7.2.0)(react@19.2.4)
+      react:
+        specifier: ^19.2.0
+        version: 19.2.4
+      react-i18next:
+        specifier: ^16.5.4
+        version: 16.5.4(i18next@25.8.13(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
+
+  games/spider:
+    dependencies:
+      '@cardgames/cards':
+        specifier: workspace:*
+        version: link:../../packages/cards
+      '@cardgames/game-api':
+        specifier: workspace:*
+        version: link:../../packages/game-api
+      '@cardgames/table-kit':
+        specifier: workspace:*
+        version: link:../../packages/table-kit
+      '@fortawesome/free-solid-svg-icons':
+        specifier: ^7.2.0
+        version: 7.2.0
+      '@fortawesome/react-fontawesome':
+        specifier: ^3.2.0
+        version: 3.2.0(@fortawesome/fontawesome-svg-core@7.2.0)(react@19.2.4)
+      react:
+        specifier: ^19.2.0
+        version: 19.2.4
+      react-i18next:
+        specifier: ^16.5.4
+        version: 16.5.4(i18next@25.8.13(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
+
+  packages/cards:
+    dependencies:
+      '@cardgames/game-api':
+        specifier: workspace:*
+        version: link:../game-api
+      react:
+        specifier: ^19.2.0
+        version: 19.2.4
+      react-i18next:
+        specifier: ^16.5.4
+        version: 16.5.4(i18next@25.8.13(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
+
+  packages/game-api: {}
+
+  packages/table-kit:
+    dependencies:
+      '@cardgames/cards':
+        specifier: workspace:*
+        version: link:../cards
+      '@cardgames/game-api':
+        specifier: workspace:*
+        version: link:../game-api
+      '@fortawesome/free-solid-svg-icons':
+        specifier: ^7.2.0
+        version: 7.2.0
+      '@fortawesome/react-fontawesome':
+        specifier: ^3.2.0
+        version: 3.2.0(@fortawesome/fontawesome-svg-core@7.2.0)(react@19.2.4)
+      immer:
+        specifier: 11.1.4
+        version: 11.1.4
+      react:
+        specifier: ^19.2.0
+        version: 19.2.4
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.2.4(react@19.2.4)
+      react-i18next:
+        specifier: ^16.5.4
+        version: 16.5.4(i18next@25.8.13(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
 
 packages:
 

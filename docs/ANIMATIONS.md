@@ -13,10 +13,10 @@ action → the store changes the stacks → cardsWithLocation selector → Anima
 
 ### 1. Where each card belongs: `cardsWithLocation`
 
-`src/components/app/battle/game/game.component.selectors.ts`
+`games/battle/src/ui/game/game.component.selectors.ts`
 
 The `cardsWithLocation` selector lists every card on the table with a `CardPlacement`
-(defined in `src/model/deck.model.ts`):
+(defined in `packages/game-api/src/deck.model.ts`):
 
 | Field           | Meaning                                                                        |
 |-----------------|--------------------------------------------------------------------------------|
@@ -31,7 +31,7 @@ The cards won go under the pile of the winner, at the lowest indexes.
 
 ### 2. Where each stack is on screen: `tableLayout`
 
-`src/components/app/battle/game/game.component.layout.ts`, `game.component.view.tsx` and `src/hooks/useMeasure.ts`
+`games/battle/src/ui/game/game.component.layout.ts`, `game.component.view.tsx` and `packages/table-kit/src/hooks/useMeasure.ts`
 
 `useMeasure` reads the size of the table once it is laid out, and again when the window or the
 table is resized. `tableLayout` places the seats for the number of players (seat 0 at the bottom,
@@ -51,7 +51,7 @@ scratch for another number of players.
 
 ### 3. Moving the card: `AnimatedCardView`
 
-`src/components/card/AnimatedCardView.tsx`
+`packages/cards/src/AnimatedCardView.tsx`
 
 Each card is rendered with `key={card}`, so React keeps the same DOM element when the card
 changes stack. When its placement or the layout changes, a `useLayoutEffect` computes the
@@ -74,7 +74,7 @@ movement.current = element.animate([{transform: current}, {transform: target}], 
 
 The z-index is `index + stackIndex * 100`, so cards higher in a stack are drawn on top, and
 stacks being played are drawn above the others. It only orders the cards among themselves: the cards
-container sits in the `--z-table-cards` layer of `src/style/variables/layers.css`, over the outlines of
+container sits in the `--z-table-cards` layer of `apps/shell/src/style/variables/layers.css`, over the outlines of
 the stacks. In Bataille, what is written about the cards (names, keys) is drawn in the
 same container, at `--z-cards-marks`, over every card lying in its stack.
 
@@ -87,12 +87,12 @@ same container, at `--z-cards-marks`, over every card lying in its stack.
   A card that comes from another stack flies there in an arc, face up, at `--z-cards-landing`, over every card and mark,
   then slides to its place under the pile, at its own z-index, turning over (`LANDING_MS`, `LANDED_AT` in `card-motion.ts`).
 
-The view also bursts `Sparks` (`src/components/sparks/`), gold and in the winner's colour, from the winning card
+The view also bursts `Sparks` (`packages/table-kit/src/sparks/`), gold and in the winner's colour, from the winning card
 when the round is won, and from the pile when the cards land; none for a resumed game, nor with reduced motion.
 
 ### 4. Turning a card over (CSS transition)
 
-`src/components/card/CardView.tsx` and `src/style/components/card.css`
+`packages/cards/src/CardView.tsx` and `packages/cards/src/card.css`
 
 `CardView` renders the face and the back of the card back to back. When `faceUp` is false,
 the `card-flip--face-down` class rotates `.card-flip-inner` by 180° on the Y axis, with
@@ -100,7 +100,7 @@ the `card-flip--face-down` class rotates `.card-flip-inner` by 180° on the Y ax
 
 ## Card movements in Spider
 
-`src/hooks/useCardFlight.ts`
+`packages/cards/src/useCardFlight.ts`
 
 Spider uses the same API with the FLIP technique: after each render, the hook measures every element
 with a `data-card-id`, compares it with where it was before the render, and animates it from the old
@@ -110,7 +110,7 @@ for reduced motion.
 
 ## Timing of a round
 
-`src/components/app/battle/game/game.component.timings.ts` and `game.component.store.ts`
+`games/battle/src/ui/game/game.component.timings.ts` and `game.component.store.ts`
 
 The pauses between the steps of a round are delays scheduled by the store, not animation callbacks.
 `DELAYS_MS` holds them:
@@ -126,8 +126,8 @@ The pauses between the steps of a round are delays scheduled by the store, not a
 | `autoCollect`       | 2000 ms | a round won (or a step of its collection) and the next step done on its own, without a tap |
 
 The store schedules the next action through `SchedulerService`
-(`src/services/scheduler.service.ts`, implemented with `setTimeout` by
-`TimeoutSchedulerAdapter` in `src/adapters/scheduler.adapter.ts`), for example:
+(`packages/game-api/src/services/scheduler.service.ts`, implemented with `setTimeout` by
+`TimeoutSchedulerAdapter` in `packages/table-kit/src/adapters/scheduler.adapter.ts`), for example:
 
 ```ts
 this.after(DELAYS_MS.suspense, () => this.cardsShown());
@@ -145,10 +145,10 @@ These do not depend on the card positions. They play when their element is rende
 
 | Animation                  | Files                                                           | Shown when                         |
 |----------------------------|-----------------------------------------------------------------|------------------------------------|
-| Battle message pop / pulse | `src/style/components/battle-message.css`                       | `battleCount > 0`                  |
-| Tomatoes thrown            | `src/components/tomatoes/Tomatoes.tsx`, `src/style/components/tomatoes.css` | the computer wins the game |
-| Fireworks (SVG `<animate>`) | `src/components/fireworks/Fireworks.tsx`                       | a human wins the game              |
-| Settings menu opening      | `src/style/components/settings-menu.css`                        | the settings menu opens            |
+| Battle message pop / pulse | `games/battle/src/ui/battle-message.css`                       | `battleCount > 0`                  |
+| Tomatoes thrown            | `packages/table-kit/src/tomatoes/Tomatoes.tsx`, `packages/table-kit/src/styles/tomatoes.css` | the computer wins the game |
+| Fireworks (SVG `<animate>`) | `packages/table-kit/src/fireworks/Fireworks.tsx`                       | a human wins the game              |
+| Settings menu opening      | `apps/shell/src/style/components/settings-menu.css`                        | the settings menu opens            |
 
 The battle message is rendered with `key={v.battleCount}`, so React creates a new element
 for each new battle and the keyframes play again.

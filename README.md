@@ -14,7 +14,7 @@ Features: a setup screen per game (for Battle: Solo against the computer or 2 to
 
 - [React 19](https://react.dev/) and TypeScript
 - [Vite](https://vite.dev/) for dev server and build, [Vitest](https://vitest.dev/) for tests
-- plain TypeScript stores for state (`src/state/store.ts`): a class per component holds its state, changes it with [immer](https://immerjs.github.io/immer/) and is read by the view through `useValues` and a `selectors` object of pure functions
+- plain TypeScript stores for state (`packages/table-kit/src/state/store.ts`): a class per component holds its state, changes it with [immer](https://immerjs.github.io/immer/) and is read by the view through `useValues` and a `selectors` object of pure functions
 - [i18next](https://www.i18next.com/) / react-i18next for translations
 - the browser's Web Animations API for card animations, without a library (see `docs/ANIMATIONS.md`)
 - [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) for the manifest and service worker
@@ -37,41 +37,42 @@ pnpm preview      # serve the production build
 
 ## Solvable Spider deals
 
-Every Spider game can be won: the deal is not shuffled at random, it is picked from a list of deals that a solver has won. `src/model/spider-deals.ts` holds, for each number of cards and of suits, 1000 seeds of shuffles whose deal the solver won (`src/model/spider-solver.ts`, which sees the face down cards and the stock). Each solution is replayed with the rules of the game before its seed is kept. A list is made again with:
+Every Spider game can be won: the deal is not shuffled at random, it is picked from a list of deals that a solver has won. `games/spider/src/domain/spider-deals.ts` holds, for each number of cards and of suits, 1000 seeds of shuffles whose deal the solver won (`games/spider/src/domain/spider-solver.ts`, which sees the face down cards and the stock). Each solution is replayed with the rules of the game before its seed is kept. A list is made again with:
 
 ```sh
-node scripts/find-solvable-spider-deals.ts 104 4 1000   # card count, suit count, number of deals
+node games/spider/scripts/find-solvable-spider-deals.ts 104 4 1000   # card count, suit count, number of deals
 ```
 
 The solver does not win every deal that can be won. When the lists were made, it won 1000 deals out of 1000 tried with 104 cards and 1 suit, 1000 of 1013 with 2 suits, 1000 of 1414 with 4 suits (about 50 minutes on 4 processors), with 52 cards 1000 of 1001, 1009 and 1059, and with 26 cards (1 or 2 suits only) 1000 of 1046 and 1069. With 104 cards and 4 suits, the list therefore leaves out the deals the solver found too hard. A change to the shuffle or to the order of `createSpiderDeck` changes the deal of every seed, so the lists must then be made again.
 
 ## Structure
 
+One repository, one [pnpm workspace](https://pnpm.io/workspaces) (`pnpm-workspace.yaml`). The packages are used from their TypeScript sources, with no build of their own and no version to publish: a change to a shared package and to the games that use it goes in one pull request. A package imports another by its name and the path of a file, for example `@cardgames/cards/CardView.tsx`.
+
 ```
-src/
-  components/
-    app/              root component, settings
-      home/           list of games
-      setup/          setup screen shared by every game
-      battle/         battle flow: setup, game
-      memory/         memory flow: setup, game (grid layout)
-      eights/         crazy eights flow: setup, game (table layout, pass the device)
-      pouilleux/      old maid flow: setup, game (same table as crazy eights)
-      spider/         spider solitaire flow: setup, game
-    card/             card views and animation
-    fireworks/, tomatoes/  end-of-game effects
-  model/              deck creation, card values, game registry, spider, memory, crazy eights and old maid rules
-  services/           service interfaces (audio, language, scheduler, settings)
-  adapters/           browser implementations of those services
-  configuration.tsx   wires adapters into the app
-  locales/            en and fr translations
-  assets/             card SVGs and audio
-  style/              CSS
-  test/               test fakes
+packages/
+  game-api/           types and service interfaces shared by every game: cards and deck, game definition,
+                      audio, scheduler, settings, clock, stopwatch, language; pure TypeScript, no dependency
+  cards/              card views and their animation, card faces (src/assets/cards/), scripts/french-card-faces.ts
+  table-kit/          what every game table shares: setup screen, top bar, table actions, end message,
+                      fireworks, tomatoes, sparks, modal, the Store class (src/state/store.ts), the screen
+                      of a game (game-screen.store.ts), the table of hands (hand-table/), the saves in
+                      localStorage, the test fakes
+games/
+  battle/             Bataille       each game: src/domain/ its rules in pure TypeScript and its save service,
+  memory/             Memory                    src/save/ its localStorage adapters, src/ui/ its stores and views,
+  eights/             Huit américain            src/definition.ts what the home page and the setup screen
+  pouilleux/          Pouilleux                 need to know about it
+  spider/             Spider         (and scripts/find-solvable-spider-deals.ts)
+apps/
+  shell/              the application: home page, settings, About, update banner, audio and language,
+                      translations (src/locales/), styles (src/style/), the list of games (src/games.ts),
+                      the wiring of the services (src/configuration.tsx), Vite and the PWA (vite.config.ts)
 e2e/                  end-to-end tests of what happens on screen (Playwright)
-public/               icons for the PWA
-docs/                 notes on animations and CSS selectors
+docs/                 notes on animations
 ```
+
+The version of the application is the one of the `package.json` at the root; the build goes to `apps/shell/dist/`.
 
 ## Versioning
 

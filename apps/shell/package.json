@@ -1,0 +1,33 @@
+{
+  "name": "@cardgames/shell",
+  "private": true,
+  "version": "0.0.0",
+  "description": "The Card Games application: home page, settings, audio, language, updates, PWA; it shows each game.",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@cardgames/game-api": "workspace:*",
+    "@cardgames/cards": "workspace:*",
+    "@cardgames/table-kit": "workspace:*",
+    "@cardgames/battle": "workspace:*",
+    "@cardgames/memory": "workspace:*",
+    "@cardgames/eights": "workspace:*",
+    "@cardgames/pouilleux": "workspace:*",
+    "@cardgames/spider": "workspace:*",
+    "@fortawesome/free-solid-svg-icons": "^7.2.0",
+    "@fortawesome/react-fontawesome": "^3.2.0",
+    "bootstrap": "^5.3.8",
+    "i18next": "^25.8.13",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-i18next": "^16.5.4",
+    "workbox-window": "^7.4.1"
+  }
+}

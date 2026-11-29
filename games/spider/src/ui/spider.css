@@ -1,0 +1,413 @@
+.spider-table {
+    /* the columns share the width of the screen, and the cards stay small enough to leave room for long columns;
+       the game sets --spider-columns */
+    --spider-columns: 10;
+    --spider-gap: clamp(0.15rem, 0.8vw, 0.6rem);
+    --spider-card-w: min(calc((100vw - 2 * var(--app-frame) - var(--table-reserve-right) - 1.5rem) / var(--spider-columns) - var(--spider-gap)), calc((100dvh - var(--app-bar-h) - var(--table-reserve-bottom)) * .15), 140px);
+    --spider-card-h: calc(var(--spider-card-w) * 200 / 143);
+    user-select: none;
+    -webkit-user-select: none;
+    /* the cards are stacked among themselves only (layers.css): the status line, the actions and the top bar stay over them */
+    isolation: isolate;
+}
+
+/* a phone held upright: the columns take the whole width */
+@media (orientation: portrait) {
+    .spider-table {
+        --spider-gap: 2px;
+        --spider-card-w: min(calc((100vw - 2 * var(--app-frame) - var(--table-reserve-right) - 0.5rem - (var(--spider-columns) - 1) * var(--spider-gap)) / var(--spider-columns)), 110px);
+    }
+
+}
+
+.spider-card .card-image {
+    width: var(--spider-card-w);
+    height: var(--spider-card-h);
+}
+
+.spider-card img {
+    /* the pointer events are handled by the card, a native image drag would cancel them */
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.spider-completed {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+}
+
+.spider-slot {
+    position: relative;
+    width: calc(var(--spider-card-w) * 0.6);
+    height: calc(var(--spider-card-h) * 0.6);
+    border: 1px dashed var(--app-line);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.spider-slot .card-image {
+    width: calc(var(--spider-card-w) * 0.6);
+    height: calc(var(--spider-card-h) * 0.6);
+}
+
+.spider-stock {
+    position: relative;
+    width: calc(var(--spider-card-w) + 30px);
+    height: var(--spider-card-h);
+    padding: 0;
+    border: 1px dashed var(--app-line);
+    border-radius: 5px;
+    background: none;
+}
+
+.spider-stock:disabled {
+    cursor: default;
+}
+
+.spider-stock--blocked {
+    opacity: 0.5;
+}
+
+.spider-stock-card {
+    position: absolute;
+    top: 0;
+}
+
+.spider-columns {
+    display: flex;
+    justify-content: center;
+    gap: var(--spider-gap);
+}
+
+.spider-column {
+    position: relative;
+    width: var(--spider-card-w);
+    min-height: calc(var(--spider-card-h) * (1 + var(--column-height, 0)));
+    border-radius: 5px;
+    /* the empty column shows where a card can go */
+    background: linear-gradient(#0000001f, #0000001f) top / 100% var(--spider-card-h) no-repeat;
+}
+
+.spider-column .spider-card {
+    position: absolute;
+    left: 0;
+}
+
+.spider-card--movable {
+    cursor: grab;
+    touch-action: none;
+}
+
+/* the face up cards that cannot be moved are slightly greyed, so that the run that can be moved stands out */
+.spider-card--stuck .card-image {
+    filter: brightness(0.84) grayscale(0.2);
+}
+
+/* the selected cards cast one shadow as a group: it is drawn around the whole run by its first card,
+   the next cards are drawn over it, so that no card casts a shadow on the one beneath */
+.spider-card--selected-first::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    /* each card grows by 5% from its top: the run grows by 5% of the last card */
+    height: calc(var(--spider-card-h) * (1.05 + var(--selected-run-height, 0)));
+    border-radius: 5px;
+    box-shadow: 0 0 4px 1px var(--bs-primary), 0 14px 18px #0008, 0 4px 6px #0005;
+    pointer-events: none;
+    transform-origin: 50% 0;
+    transform: translateY(calc(var(--spider-card-h) * -0.09)) scaleX(1.05);
+}
+
+/* the selected cards are picked up while they wait for a column: lifted and slightly enlarged.
+   The face is lifted, not the card itself, so that the lift is not taken for a move and the card does not fly back down */
+.spider-card--selected > * {
+    transform-origin: 50% 0;
+    transform: translateY(calc(var(--spider-card-h) * -0.09)) scale(1.05);
+}
+
+.spider-card--dragged {
+    z-index: var(--z-table-dragged);
+    animation: none;
+    pointer-events: none;
+    cursor: grabbing;
+}
+
+/* where the selected cards can go: the top card of the column, or the empty column itself */
+.spider-column--destination > .spider-card:last-child .card-image {
+    filter: drop-shadow(0 0 5px var(--spider-highlight)) drop-shadow(0 0 2px var(--spider-highlight));
+}
+
+/* an empty column: only the place of its first card */
+.spider-column--destination:empty::before {
+    content: "";
+    display: block;
+    height: var(--spider-card-h);
+    border-radius: 5px;
+    box-shadow: inset 0 0 0 2px var(--spider-highlight);
+}
+
+.spider-column--destination {
+    --spider-highlight: #4fd1ff;
+    cursor: pointer;
+}
+
+/* the hint to deal a row: the stock pulses in yellow (the cards to move are selected instead) */
+.spider-hint {
+    --spider-highlight: #ffe14d;
+    animation: spider-hint-pulse 0.8s ease-in-out 3;
+}
+
+.spider-hint .card-image {
+    filter: drop-shadow(0 0 5px var(--spider-highlight)) drop-shadow(0 0 2px var(--spider-highlight));
+}
+
+@keyframes spider-hint-pulse {
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* a card drawn with text when the pictures would be too small to read */
+.compact-card {
+    position: relative;
+    display: block;
+    border-radius: 4px;
+    border: 1px solid #0003;
+    box-shadow: 0 1px 2px #0003;
+    background: white;
+    color: #16191c;
+    font-family: var(--app-font-body);
+    font-weight: 700;
+    line-height: 1;
+    overflow: hidden;
+}
+
+.compact-card--red {
+    color: #c8102e;
+}
+
+.compact-card-corner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 2px 0;
+    font-size: calc(var(--spider-card-w) * 0.4);
+    letter-spacing: -0.05em;
+}
+
+.compact-card-suit {
+    display: block;
+    width: 0.82em;
+    height: 0.82em;
+    fill: currentColor;
+}
+
+.compact-card-corner .compact-card-suit {
+    width: 0.78em;
+    height: 0.78em;
+}
+
+/* the symbols, placed by their center inside the area below the top line; --pip is their size in card widths */
+.compact-card-pips {
+    position: absolute;
+    top: calc(var(--spider-card-h) * 0.34 + var(--spider-card-w) * var(--pip) * 0.42);
+    bottom: calc(var(--spider-card-h) * 0.03 + var(--spider-card-w) * var(--pip) * 0.42);
+    left: 10%;
+    right: 10%;
+    font-size: calc(var(--spider-card-w) * var(--pip));
+}
+
+.compact-card-pips > span {
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+.compact-card-pips > .compact-card-pip--down {
+    transform: translate(-50%, -50%) rotate(180deg);
+}
+
+/* the head and shoulders of the figure, cut from the detailed picture of the card */
+.compact-card-face {
+    position: absolute;
+    inset: 34% 9% 5%;
+    overflow: hidden;
+    border-radius: calc(var(--spider-card-w) * 0.06);
+}
+
+.compact-card-face img {
+    position: absolute;
+    width: 300%;
+    max-width: none;
+    left: -100%;
+    top: -36%;
+}
+
+/* the same back as the detailed cards */
+.compact-card--back {
+    background: url("@cardgames/cards/assets/cards/back.svg") center / 100% 100%;
+    border: 0;
+}
+
+.spider-slot .compact-card-corner {
+    font-size: calc(var(--spider-card-w) * 0.3);
+}
+
+
+/* the cards of a completed sequence fly over the table to its place */
+/* the sparks of a completed sequence (Sparks.tsx), over the whole screen: touches go through them */
+.spider-sparks {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-card-flight-sparks);
+    pointer-events: none;
+}
+
+.card-flight-layer {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-card-flight);
+    pointer-events: none;
+}
+
+.spider-slot--waiting > * {
+    visibility: hidden;
+}
+
+/* a completed sequence: its place glows and a light sweeps over its king */
+.spider-slot--won {
+    animation: spider-slot-won 1.1s ease-out;
+}
+
+.spider-slot--won::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, #fff9 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: spider-slot-shine 0.9s ease-out 0.15s;
+    pointer-events: none;
+}
+
+@keyframes spider-slot-won {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 #ffd76a00; }
+    25% { transform: scale(1.12); box-shadow: 0 0 12px 3px #ffd76acc; }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 #ffd76a00; }
+}
+
+@keyframes spider-slot-shine {
+    to { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spider-slot--won, .spider-slot--won::after { animation: none; }
+}
+
+/* ---- the positions saved by the player (SpiderPositions.tsx) ---- */
+
+.spider-positions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.spider-position {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-3);
+    padding: var(--app-space-2);
+    background: var(--app-surface);
+    border: 1px solid var(--app-line);
+    border-radius: var(--app-radius);
+}
+
+.spider-position--free {
+    justify-content: center;
+    min-height: 3.75rem;
+    color: var(--app-muted);
+    background: none;
+    border-style: dashed;
+}
+
+.spider-position-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.spider-position-info span,
+.spider-positions-empty {
+    color: var(--app-muted);
+    font-size: .875rem;
+}
+
+.spider-position-delete {
+    flex: none;
+}
+
+.spider-position-save {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-3);
+    text-align: left;
+}
+
+.spider-position-save small {
+    display: block;
+    font-weight: 500;
+    font-size: .8rem;
+    opacity: .9;
+}
+
+/* a tiny drawing of the table: each card a small block, its back ruby, its face cream */
+.spider-thumbnail {
+    flex: none;
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    width: 5.75rem;
+    height: 3.25rem;
+    padding: 4px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 30%, var(--app-felt-light), var(--app-felt));
+    border-radius: var(--app-radius-sm);
+}
+
+.spider-thumbnail-column {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    max-width: 8px;
+}
+
+.spider-thumbnail-card {
+    flex: none;
+    height: 10px;
+    margin-top: -8px;
+    box-sizing: border-box;
+    border: 1px solid var(--app-ink);
+    border-radius: 1.5px;
+    background: var(--app-ruby);
+}
+
+.spider-thumbnail-card:first-child {
+    margin-top: 0;
+}
+
+.spider-thumbnail-card--up {
+    margin-top: -6px;
+    background: var(--app-ink);
+    border-color: var(--app-muted);
+}
+
+/* the time played, after the move count in the status line, more discreet than it */
+.spider-clock {
+    color: var(--app-muted);
+    font-variant-numeric: tabular-nums;
+}

@@ -1,2 +1,8 @@
+# One repository, one workspace: the shared packages, one package per game, and the application
+packages:
+  - packages/*
+  - games/*
+  - apps/*
+
 onlyBuiltDependencies:
   - esbuild
