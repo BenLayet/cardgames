@@ -3,6 +3,7 @@
   "title": "Jeux de cartes",
   "games": {
     "bataille": "Bataille",
+    "memory": "Memory",
     "batailleCorse": "Bataille corse",
     "spider": "Spider",
     "crapette": "Crapette",
@@ -16,6 +17,7 @@
   "aloneOrTwo": "Seul ou à deux",
   "gameDescriptions": {
     "bataille": "Le hasard décide, idéale avec un enfant",
+    "memory": "Retrouve les paires, idéal avec les plus jeunes",
     "batailleCorse": "Rapidité et réflexes",
     "spider": "Réussite à plusieurs niveaux",
     "crapette": "Réussite à deux",
@@ -227,6 +229,24 @@
         "text": "Au menu, « Manches » arrête la partie après 20 ou 50 manches : celui qui a le plus de cartes gagne, et la barre du bas annonce les dernières manches. « Jokers » ajoute deux jokers au paquet : un joker bat toutes les cartes, et deux jokers font une bataille. À la fin, quelques chiffres racontent la partie."
       }
     ],
+    "memory": [
+      {
+        "title": "But",
+        "text": "Trouver le plus de paires. Seul, trouve-les toutes en un minimum d'essais. De 2 à 6 joueurs, celui qui en trouve le plus gagne."
+      },
+      {
+        "title": "Les paires",
+        "text": "Deux cartes de même valeur et de même couleur forment une paire : le 7 de pique et le 7 de trèfle, la dame de cœur et la dame de carreau."
+      },
+      {
+        "title": "Un tour",
+        "text": "Retourne deux cartes. Si elles forment une paire, tu la gardes et tu rejoues. Sinon, regarde-les bien : touche la table pour les retourner, ou elles se retournent seules au bout de 2 secondes, et c'est au joueur suivant."
+      },
+      {
+        "title": "La grille",
+        "text": "Au menu, choisis 16, 24, 36 ou 52 cartes : plus il y en a, plus la partie est longue. À la fin, « Rejouer cette donne » redistribue la même grille pour faire mieux."
+      }
+    ],
     "spider": [
       {
         "title": "But",
@@ -278,6 +298,7 @@
   "place_ordinal_other": "{{count}}e",
   "solo": "Solo",
   "soloHint": "Tu joues contre l'ordinateur.",
+  "soloAloneHint": "Tu joues seul : trouve toutes les paires en un minimum d'essais.",
   "cardsEach_one": "{{count}} carte chacun",
   "cardsEach_other": "{{count}} cartes chacun",
   "setAside_one": "{{count}} mise de côté",
@@ -385,5 +406,22 @@
         "2": "Avec 2 jokers"
       }
     }
+  },
+  "memoryStatus": {
+    "start": "Retourne deux cartes pour trouver une paire",
+    "noPair": "Pas de paire : touche pour les retourner",
+    "pairFound": "Paire\u00a0!",
+    "pairFoundBy": "Paire pour {{name}}, qui rejoue",
+    "turnOf": "À {{name}} de jouer",
+    "attempts_one": "{{count}} essai · {{found}}/{{total}} paires",
+    "attempts_other": "{{count}} essais · {{found}}/{{total}} paires",
+    "hiddenCard": "Carte {{number}}, face cachée"
+  },
+  "memoryEnd": {
+    "solo": "Bravo\u00a0!",
+    "attempts_one": "Les {{pairs}} paires trouvées en {{count}} essai",
+    "attempts_other": "Les {{pairs}} paires trouvées en {{count}} essais",
+    "pairs_one": "{{count}} paire",
+    "pairs_other": "{{count}} paires"
   }
 }

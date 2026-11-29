@@ -1,3 +1,4 @@
+import type {MemorySaveService, MemoryVariant, SavedMemoryGame} from "../services/memory-save.service.ts";
 import {vi} from "vitest";
 import type {AudioService} from "../services/audio.service.ts";
 import {DEFAULT_SETTINGS, type Settings, type SettingsService} from "../services/settings.service.ts";
@@ -121,4 +122,19 @@ export const fakeBattleSaveService = () => {
         }),
         savedVariants: () => [...saved.values()].map(({variant}) => variant),
     } satisfies BattleSaveService;
+};
+
+export const fakeMemorySaveService = () => {
+    const saved = new Map<string, { variant: MemoryVariant, game: SavedMemoryGame }>();
+    const key = ({players, cardCount}: MemoryVariant) => `${players}.${cardCount}`;
+    return {
+        load: (variant: MemoryVariant) => saved.get(key(variant))?.game ?? null,
+        save: vi.fn((variant: MemoryVariant, game: SavedMemoryGame) => {
+            saved.set(key(variant), {variant, game: structuredClone(game)});
+        }),
+        clear: vi.fn((variant: MemoryVariant) => {
+            saved.delete(key(variant));
+        }),
+        savedVariants: () => [...saved.values()].map(({variant}) => variant),
+    } satisfies MemorySaveService;
 };

@@ -22,6 +22,11 @@ export const selectors = {
     // the players are chosen as one human against the computer, or a number of humans
     isSoloOrHumans: (state: State) => state.game.soloOrHumans ?? false,
     isSolo: (state: State) => state.seats.includes("computer"),
+    // a single human, alone or against the computer: no name to type
+    isSingleHuman: (state: State) => state.seats.filter(seat => seat === "human").length === 1,
+    hasComputer: (state: State) => state.game.computerOpponents,
+    // the cards lie on the table for everyone: they are not shared between the players
+    isDeckShared: (state: State) => state.game.cardsShared ?? false,
     // the choices of players: 1 for one human against the computer, then 2 humans and more
     humanCountOptions: (state: State) => Array.from({length: state.game.maxPlayers}, (_, i) => i + 1),
     humanCount: (state: State) => state.seats.filter(seat => seat === "human").length,

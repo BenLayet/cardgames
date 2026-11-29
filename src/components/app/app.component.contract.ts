@@ -1,6 +1,7 @@
 import type {EventsContract} from "@softer-components/types";
 
 import type {BattleContract} from "./battle";
+import type {MemoryContract} from "./memory";
 import type {SettingsContract} from "./settings";
 import type {SpiderContract} from "./spider";
 import type {Values} from "./app.component.selectors";
@@ -17,6 +18,7 @@ export type Events = EventsContract<
 
 export type Children = {
     battle: BattleContract;
+    memory: MemoryContract;
     settings: SettingsContract;
     spider: SpiderContract;
 };

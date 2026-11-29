@@ -8,16 +8,17 @@ import {AppBar} from "../../navigation/AppBar.tsx";
 // a few cards fanned out on each tile, null for a card seen from the back
 const FANS: Record<GameId, (Card | null)[]> = {
     bataille: ["KH", "AS"],
+    memory: ["7S", "7C"],
     batailleCorse: ["JD", "QC"],
     spider: [null, null, "QS"],
     crapette: ["9H", "8C"],
     pouilleux: ["JS", "JC"],
 };
 
-// a game against the computer can be played alone, whatever its number of seats
+// a game against the computer, or that one player can play alone, is played alone or with others
 const PlayerCount = ({game}: { game: GameDefinition }) => {
     const {t} = useTranslation();
-    if (game.computerOpponents) return game.maxPlayers === 2 ? t("aloneOrTwo") : t("aloneOrUpTo", {count: game.maxPlayers});
+    if (game.computerOpponents || (game.soloOrHumans && game.minPlayers === 1)) return game.maxPlayers === 2 ? t("aloneOrTwo") : t("aloneOrUpTo", {count: game.maxPlayers});
     return game.minPlayers === game.maxPlayers
         ? t("playerCount", {count: game.minPlayers})
         : t("playerRange", {min: game.minPlayers, max: game.maxPlayers});

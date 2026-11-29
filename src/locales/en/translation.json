@@ -3,6 +3,7 @@
   "title": "Card Games",
   "games": {
     "bataille": "Battle",
+    "memory": "Memory",
     "batailleCorse": "Egyptian Ratscrew",
     "spider": "Spider Solitaire",
     "crapette": "Russian Bank",
@@ -16,6 +17,7 @@
   "aloneOrTwo": "Solo or two players",
   "gameDescriptions": {
     "bataille": "Pure luck, great with a child",
+    "memory": "Find the pairs, great with the youngest",
     "batailleCorse": "Speed and reflexes",
     "spider": "Solitaire with several levels",
     "crapette": "Solitaire for two",
@@ -227,6 +229,24 @@
         "text": "On the menu, \"Rounds\" stops the game after 20 or 50 rounds: whoever holds the most cards wins, and the bottom line announces the last rounds. \"Jokers\" adds two jokers to the deck: a joker beats every card, and two jokers make a battle. At the end, a few numbers tell the story of the game."
       }
     ],
+    "memory": [
+      {
+        "title": "Goal",
+        "text": "Find the most pairs. Alone, find them all in as few attempts as you can. With 2 to 6 players, whoever finds the most wins."
+      },
+      {
+        "title": "Pairs",
+        "text": "Two cards of the same rank and the same colour make a pair: the 7 of spades and the 7 of clubs, the queen of hearts and the queen of diamonds."
+      },
+      {
+        "title": "A turn",
+        "text": "Turn two cards over. If they make a pair, you keep it and play again. Otherwise, look at them carefully: tap the table to turn them back, or they turn back on their own after 2 seconds, and the next player plays."
+      },
+      {
+        "title": "The grid",
+        "text": "On the menu, choose 16, 24, 36 or 52 cards: the more cards, the longer the game. At the end, \"Replay this deal\" deals the same grid again, to do better."
+      }
+    ],
     "spider": [
       {
         "title": "Goal",
@@ -280,6 +300,7 @@
   "place_ordinal_other": "{{count}}th",
   "solo": "Solo",
   "soloHint": "You play against the computer.",
+  "soloAloneHint": "You play alone: find all the pairs in as few attempts as you can.",
   "cardsEach_one": "{{count}} card each",
   "cardsEach_other": "{{count}} cards each",
   "setAside_one": "{{count}} set aside",
@@ -387,5 +408,22 @@
         "2": "With 2 jokers"
       }
     }
+  },
+  "memoryStatus": {
+    "start": "Turn two cards over to find a pair",
+    "noPair": "No pair: tap to turn them back",
+    "pairFound": "A pair!",
+    "pairFoundBy": "A pair for {{name}}, who plays again",
+    "turnOf": "{{name}}'s turn",
+    "attempts_one": "{{count}} attempt · {{found}}/{{total}} pairs",
+    "attempts_other": "{{count}} attempts · {{found}}/{{total}} pairs",
+    "hiddenCard": "Card {{number}}, face down"
+  },
+  "memoryEnd": {
+    "solo": "Well done!",
+    "attempts_one": "All {{pairs}} pairs found in {{count}} attempt",
+    "attempts_other": "All {{pairs}} pairs found in {{count}} attempts",
+    "pairs_one": "{{count}} pair",
+    "pairs_other": "{{count}} pairs"
   }
 }

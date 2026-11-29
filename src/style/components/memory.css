@@ -1,0 +1,79 @@
+/* The grid of a Memory game: the cards lie face down in their places (game.component.layout.ts),
+   a button over each card to turn it over, with the colour of the player who found its pair */
+.memory-table {
+    --memory-card-w: 100px;
+    --memory-card-h: calc(var(--memory-card-w) * 200 / 143);
+    /* the compact cards (spider.css) are sized from the Spider card size */
+    --spider-card-w: var(--memory-card-w);
+    --spider-card-h: var(--memory-card-h);
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    /* the cards are stacked among themselves only: the bar, the status line and the windows stay over them */
+    isolation: isolate;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.memory-table .card-image {
+    width: var(--memory-card-w);
+    height: var(--memory-card-h);
+}
+
+.memory-cards {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: var(--z-table-cards);
+}
+
+.memory-cards .animated-card {
+    pointer-events: none;
+}
+
+/* a found pair stays in its place, a little greyed: it is out of the game, its face still readable */
+.memory-table .animated-card--dimmed .card-image,
+.memory-table .animated-card--dimmed .compact-card {
+    filter: brightness(.72) saturate(.7);
+}
+
+.memory-table .animated-card .card-image,
+.memory-table .animated-card .compact-card {
+    transition: filter .25s ease-out;
+}
+
+/* what is tapped: the place of a card, over the cards (layers.css) */
+.memory-place {
+    position: absolute;
+    z-index: var(--z-cards-marks);
+    width: var(--memory-card-w);
+    height: var(--memory-card-h);
+    transform: translate(-50%, -50%);
+    padding: 0;
+    border: none;
+    border-radius: var(--app-radius-sm);
+    background: transparent;
+    cursor: pointer;
+}
+
+.memory-place[aria-disabled="true"] {
+    cursor: default;
+}
+
+.memory-place:focus-visible {
+    outline: 3px solid var(--app-gold);
+    outline-offset: 2px;
+}
+
+/* the colour of the player who found the pair, in the corner of each of its cards */
+.memory-owner {
+    position: absolute;
+    right: 8%;
+    bottom: 6%;
+    width: max(10px, calc(var(--memory-card-w) * .16));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--seat-color);
+    box-shadow: 0 0 0 2px #f4eee2, 0 1px 4px #00000080;
+}

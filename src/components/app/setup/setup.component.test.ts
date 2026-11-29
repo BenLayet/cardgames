@@ -25,6 +25,27 @@ describe("setup screen", () => {
         expect(values().cardCountHints()).toEqual([null, null, null, null]);
     });
 
+    it("lets a player play Memory alone, without the computer, or with other humans; the cards are not shared out", async () => {
+        const {store, values} = setup({}, gameDefinition("memory"));
+        expect(values().seats()).toEqual(["human"]);
+        expect(values().isSingleHuman()).toBe(true);
+        expect(values().hasComputer()).toBe(false);
+        expect(values().isDeckShared()).toBe(true);
+
+        await store.when({name: "setPlayersRequested", payload: 3, statePath: []});
+        expect(values().seats()).toEqual(["human", "human", "human"]);
+        await store.when({name: "setPlayersRequested", payload: 1, statePath: []});
+        expect(values().seats()).toEqual(["human"]);
+    });
+
+    it("plays a single human against the computer in Bataille", async () => {
+        const {store, values} = setup();
+        await store.when({name: "setPlayersRequested", payload: 1, statePath: []});
+        expect(values().seats()).toEqual(["human", "computer"]);
+        expect(values().isSingleHuman()).toBe(true);
+        expect(values().isDeckShared()).toBe(false);
+    });
+
     it("starts with the stored card count", () => {
         const {values} = setup({cardCounts: {bataille: 16}});
         expect(values().cardCount()).toBe(16);

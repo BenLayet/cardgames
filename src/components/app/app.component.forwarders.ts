@@ -9,6 +9,11 @@ export const eventForwarders = {
                 {from: "homeRequested", to: "homeRequested"},
             ]
         },
+        memory: {
+            listeners: [
+                {from: "homeRequested", to: "homeRequested"},
+            ]
+        },
         spider: {
             listeners: [
                 {from: "homeRequested", to: "homeRequested"},
