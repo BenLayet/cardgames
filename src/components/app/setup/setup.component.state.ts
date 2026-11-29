@@ -1,4 +1,4 @@
-import {areValidSeats, defaultSeats, type GameDefinition, isCardCountAvailable, isSuitCountAvailable} from "../../../model/games.model.ts";
+import {areValidSeats, defaultSeats, type GameDefinition, isCardCountAvailable, isSuitCountAvailable, validChoices} from "../../../model/games.model.ts";
 import {DEFAULT_SETTINGS, type Settings} from "../../../services/settings.service.ts";
 
 export const MAX_NAME_LENGTH = 16;
@@ -29,7 +29,7 @@ export const availableCardCount = (game: GameDefinition, cardCount: number, play
     return available.find(option => option > cardCount) ?? available.at(-1) ?? cardCount;
 };
 
-export const createInitialState = (game: GameDefinition, {cardCounts, suitCount, seats, playerNames}: Settings) => {
+export const createInitialState = (game: GameDefinition, {cardCounts, suitCount, seats, playerNames, choices}: Settings) => {
     const storedSeats: unknown = (seats as Partial<Record<string, unknown>> | null | undefined)?.[game.id];
     // ignore stored seats that the game no longer allows
     const validSeats = areValidSeats(game, storedSeats) ? storedSeats : defaultSeats(game);
@@ -40,6 +40,7 @@ export const createInitialState = (game: GameDefinition, {cardCounts, suitCount,
         cardCount,
         suitCount: availableSuitCount(game, cardCount, game.suitCountOptions.includes(suitCount) ? suitCount : DEFAULT_SETTINGS.suitCount),
         playerNames: validNames(playerNames),
+        choices: validChoices(game, (choices as Partial<Record<string, unknown>> | undefined)?.[game.id]),
     };
 };
 export type State = ReturnType<typeof createInitialState>;

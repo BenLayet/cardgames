@@ -141,10 +141,20 @@ const Table = ({path}: { path: string }) => {
         if (v.isSolo) return index === 0 ? t("battleStatus.you") : t("computer");
         return t("playerNumber", {number: index + 1});
     };
+    // alone against the computer, the texts speak to the player, or of the computer
+    const soloContext = (seat: number) => v.isSolo && !v.seats[seat].name ? (seat === 0 ? "you" : "computer") : undefined;
     const names = (seats: number[]) => seats.map(seatName).join(", ");
     const waiting = v.seats.flatMap((seat, index) => seat.canPlay && !seat.isComputer ? [index] : []);
-    // what to do, then who won the last round
+    // in the last rounds of a quick game, how many are left
+    const LAST_ROUNDS = 5;
     const status = () => {
+        const text = roundStatus();
+        if (v.hasGameEnded || v.roundsLeft === null || v.roundsLeft > LAST_ROUNDS || v.roundsLeft === 0) return text;
+        const left = t("battleStatus.roundsLeft", {count: v.roundsLeft});
+        return text ? `${text} · ${left}` : left;
+    };
+    // what to do, then who won the last round
+    const roundStatus = () => {
         if (v.hasGameEnded) return null;
         // the round is won: the players tap to collect the cards layer by layer, turning over the hidden ones first
         if (v.canRevealHiddenCards) return t("battleStatus.tapToReveal");
@@ -255,6 +265,20 @@ const Table = ({path}: { path: string }) => {
                 <h2>{t("battleEnd.playerWon", {name: seatName(v.gameWinner)})}</h2>
             </>}
             {v.isTiedGame && <h2>{t("tie")}</h2>}
+            {/* a quick game is won by the cards held: they are told once it has ended */}
+            {v.endCardCounts !== null && v.roundsLeft === 0 && (v.isSolo || v.seats.length === 2) &&
+                <p className="fs-5">{v.seats.map((_, index) => t("battleEnd.cardsOf", {name: seatName(index), count: v.endCardCounts?.[index] ?? 0})).join(" · ")}</p>}
+            {/* a few things that happened during the game */}
+            <ul className="battle-stats">
+                <li>{t("battleEnd.stats.rounds", {count: v.endStats.rounds})}</li>
+                {v.endStats.battles > 0 && <li>{t("battleEnd.stats.battles", {count: v.endStats.battles})}</li>}
+                {v.endStats.longestBattle > 1 &&
+                    <li>{t(`battleEnd.stats.longest.${v.endStats.longestBattle <= 3 ? v.endStats.longestBattle : "more"}`, {count: v.endStats.longestBattle})}</li>}
+                {v.endStats.biggestWinner !== null &&
+                    <li>{t("battleEnd.stats.biggest", {count: v.endStats.biggestWin, name: seatName(v.endStats.biggestWinner), context: soloContext(v.endStats.biggestWinner)})}</li>}
+                {v.endStats.comeback !== null &&
+                    <li>{t("battleEnd.stats.comeback", {count: v.endStats.comeback.cards, name: seatName(v.endStats.comeback.seat), context: soloContext(v.endStats.comeback.seat)})}</li>}
+            </ul>
             {/* between three humans or more, the place of each player, with the colour of their seat;
                 with two, the title already says who won */}
             {!v.isSolo && v.seats.length > 2 && <ol className="battle-ranking">
@@ -267,6 +291,8 @@ const Table = ({path}: { path: string }) => {
                         <span className="battle-ranking-name">{seatName(index)}</span>
                         {seat.eliminatedRound !== null && seat.rank !== 1 &&
                             <span className="battle-ranking-why">{t("battleEnd.outInRound", {round: seat.eliminatedRound})}</span>}
+                        {seat.eliminatedRound === null && v.roundsLeft === 0 && v.endCardCounts !== null &&
+                            <span className="battle-ranking-why">{t("battleEnd.cards", {count: v.endCardCounts[index]})}</span>}
                     </li>;
                 })}
             </ol>}

@@ -1,5 +1,5 @@
 import type {Card} from "../../../../model/deck.model.ts";
-import type {BattleVariant} from "../../../../services/battle-save.service.ts";
+import {type BattleVariant, NO_STATS} from "../../../../services/battle-save.service.ts";
 
 // Bataille is played by 2 to 6 players, seated around the table: seat 0 at the bottom, the others clockwise
 export const MAX_SEATS = 6;
@@ -53,6 +53,10 @@ export const initialState = {
     dealSeed: null as number | null,
     // the kind of game, under which it is saved: the players and the number of cards chosen on the menu
     variant: null as BattleVariant | null,
+    // the rounds after which the game stops, the player with the most cards winning; 0 for a game played to the end
+    roundLimit: 0,
+    // what happened during the game, told at its end
+    stats: NO_STATS,
 };
 
 export type State = typeof initialState;

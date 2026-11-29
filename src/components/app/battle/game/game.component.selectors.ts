@@ -13,6 +13,7 @@ import {
     isInGame,
     isTopLayerHidden,
     roundLeader,
+    roundsLeft,
 } from "./game.component.rules.ts";
 
 // a battle is going on: more than one player is tied, and the round has no winner yet
@@ -60,7 +61,28 @@ const savedGame = (state: State): SavedBattleGame => ({
     isSolo: state.isSolo,
     playerNames: state.playerNames,
     dealSeed: state.dealSeed,
+    roundLimit: state.roundLimit,
+    stats: state.stats,
 });
+
+// What is told at the end of a game: the rounds played, the battles, the longest one, the most cards won in one round,
+// and the winner who came back from the fewest cards
+const COMEBACK_PART = 0.15;
+const endStats = (state: State) => {
+    const totalCards = state.seats.reduce((count, seat) => count + seat.pile.length + seat.played.length, 0);
+    const winner = state.seats.findIndex(seat => seat.rank === 1);
+    const lowest = winner < 0 ? null : state.stats.lowest[winner] ?? null;
+    const isComeback = lowest !== null && state.seats.filter(seat => seat.rank === 1).length === 1
+        && lowest <= Math.max(2, Math.floor(totalCards * COMEBACK_PART));
+    return {
+        rounds: state.roundNumber - 1,
+        battles: state.stats.battles,
+        longestBattle: state.stats.longestBattle,
+        biggestWin: state.stats.biggestWin,
+        biggestWinner: state.stats.biggestWinner,
+        comeback: isComeback ? {seat: winner, cards: lowest} : null,
+    };
+};
 
 // what each seat shows on the table
 export type SeatView = {
@@ -135,6 +157,11 @@ export const selectors = {
     roundNumber: (state: State) => state.roundNumber,
     areCardsOnTable,
     hasPlayed: (state: State) => state.hasPlayed,
+    // the rounds left in a quick game, the current one included; null for a game played to the end
+    roundsLeft,
+    // the cards each player holds, told only once the game has ended (#165)
+    endCardCounts: (state: State) => state.gameEnded ? state.seats.map(cardCount) : null,
+    endStats,
     savedGame,
     variant: (state: State) => state.variant,
 } satisfies Selectors<State>;

@@ -20,6 +20,10 @@ export const stateUpdaters: StateUpdaters<Contract, State> = {
         state.seats = soloSeats(humanCount);
         state.cardCount = availableCardCount(state.game, state.cardCount, state.seats.length);
     },
+    setChoiceRequested: ({payload: {id, value}, state}) => {
+        if (!state.game.choices?.some(choice => choice.id === id && choice.options.includes(value))) return;
+        state.choices[id] = value;
+    },
     renamePlayerRequested: ({payload: {index, name}, state}) => {
         if (index < 0 || index >= state.game.maxPlayers) return;
         while (state.playerNames.length < index) state.playerNames.push("");

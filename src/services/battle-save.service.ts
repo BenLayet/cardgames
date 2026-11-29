@@ -22,13 +22,33 @@ export type SavedBattleGame = {
     playerNames: (string | null)[],
     // how the cards collected are shuffled, null in a game saved before they were
     dealSeed: number | null,
+    // the rounds after which the game stops, 0 for a game played to the end
+    roundLimit: number,
+    // what happened during the game, told at its end
+    stats: BattleStats,
 };
 
-// a kind of game: the choices of the Bataille menu, the players and the number of cards
-export type BattleVariant = { players: "solo" | number, cardCount: number };
-export const sameBattleVariant = (a: BattleVariant, b: BattleVariant) => a.players === b.players && a.cardCount === b.cardCount;
-export const battleVariant = (isSolo: boolean, playerCount: number, cardCount: number): BattleVariant =>
-    ({players: isSolo ? "solo" : playerCount, cardCount});
+// What happened during a game of Bataille, told at its end
+export type BattleStats = {
+    // the battles of the game: a double battle counts once
+    battles: number,
+    // the most battles in a row in one round: 2 for a double battle
+    longestBattle: number,
+    // the most cards won in one round, and who won them
+    biggestWin: number,
+    biggestWinner: number | null,
+    // the fewest cards each player held at the end of a round
+    lowest: (number | null)[],
+};
+export const NO_STATS: BattleStats = {battles: 0, longestBattle: 0, biggestWin: 0, biggestWinner: null, lowest: []};
+
+// a kind of game: the choices of the Bataille menu, the players, the number of cards,
+// the rounds after which it stops (none for a game to the end) and the jokers added (none without)
+export type BattleVariant = { players: "solo" | number, cardCount: number, rounds?: number, jokers?: number };
+export const sameBattleVariant = (a: BattleVariant, b: BattleVariant) => a.players === b.players && a.cardCount === b.cardCount
+    && (a.rounds ?? 0) === (b.rounds ?? 0) && (a.jokers ?? 0) === (b.jokers ?? 0);
+export const battleVariant = (isSolo: boolean, playerCount: number, cardCount: number, {rounds = 0, jokers = 0}: { rounds?: number, jokers?: number } = {}): BattleVariant =>
+    ({players: isSolo ? "solo" : playerCount, cardCount, ...(rounds > 0 ? {rounds} : {}), ...(jokers > 0 ? {jokers} : {})});
 // the kind of a saved game: its players, and all its cards, those set aside included
 export const variantOfSavedGame = (game: SavedBattleGame): BattleVariant => battleVariant(game.isSolo, game.seats.length,
     game.seats.reduce((count, seat) => count + seat.pile.length + seat.played.length, game.setAsideCount));

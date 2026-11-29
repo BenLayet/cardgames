@@ -1,6 +1,6 @@
 import type {Contract} from "./game.component.contract.ts";
 import type {Effects} from "@softer-components/types";
-import {type Card, createDeck, shuffleDeck} from "../../../../model/deck.model.ts";
+import {type Card, createDeck, JOKERS, shuffleDeck} from "../../../../model/deck.model.ts";
 import type {AudioService} from "../../../../services/audio.service.ts";
 import type {SchedulerService} from "../../../../services/scheduler.service.ts";
 import {DELAYS_MS} from "./game.component.timings.ts";
@@ -24,14 +24,20 @@ export const dealPiles = <T>(deck: T[], playerCount: number): T[][] => {
 // a deal is played in memory first: one whose game would never end is dealt again, however long the game
 const MAX_DEALS = 100;
 export type Deal = { piles: Card[][], dealSeed: number };
-const newDeal = (cardCount: number, playerCount: number, random: () => number): Deal => ({
-    piles: dealPiles(shuffleDeck(createDeck(cardCount), random), playerCount),
+// the deck, with the jokers added to it
+export const battleDeck = (cardCount: number, jokers = 0): Card[] => [...createDeck(cardCount), ...JOKERS.slice(0, jokers)];
+const newDeal = (deck: Card[], playerCount: number, random: () => number): Deal => ({
+    piles: dealPiles(shuffleDeck(deck, random), playerCount),
     dealSeed: Math.floor(random() * 2 ** 31),
 });
-export const dealPlayableGame = (cardCount: number, playerCount: number, random: () => number = Math.random): Deal => {
-    let deal = newDeal(cardCount, playerCount, random);
+// a quick game always ends with its last round: any deal will do
+export const dealPlayableGame = (cardCount: number, playerCount: number, random: () => number = Math.random,
+                                 {jokers = 0, rounds = 0}: { jokers?: number, rounds?: number } = {}): Deal => {
+    const deck = battleDeck(cardCount, jokers);
+    let deal = newDeal(deck, playerCount, random);
+    if (rounds > 0) return deal;
     for (let attempt = 1; attempt < MAX_DEALS && simulateGame(deal.piles, deal.dealSeed).outcome !== "ends"; attempt++) {
-        deal = newDeal(cardCount, playerCount, random);
+        deal = newDeal(deck, playerCount, random);
     }
     return deal;
 };
@@ -47,13 +53,13 @@ export const effects = ({audioService, schedulerService, battleSaveService}: Dep
         after(DELAYS_MS.autoCollect, () => collectionTimedOut(step));
     };
     return {
-        dealRequested: ({dealCompleted}, {payload: {cardCount, playerCount, isSolo}}) => {
+        dealRequested: ({dealCompleted}, {payload: {cardCount, playerCount, isSolo, rounds = 0, jokers = 0}}) => {
             // forget whatever was still pending from a previous game
             schedulerService.cancelAll();
             // a new game replaces the one of the same kind that could be resumed
-            battleSaveService.clear(battleVariant(isSolo, playerCount, cardCount));
-            const {piles, dealSeed} = dealPlayableGame(cardCount, playerCount);
-            after(DELAYS_MS.deal, () => dealCompleted({piles, setAsideCount: cardCount % playerCount, dealSeed}));
+            battleSaveService.clear(battleVariant(isSolo, playerCount, cardCount, {rounds, jokers}));
+            const {piles, dealSeed} = dealPlayableGame(cardCount, playerCount, Math.random, {rounds, jokers});
+            after(DELAYS_MS.deal, () => dealCompleted({piles, setAsideCount: (cardCount + jokers) % playerCount, dealSeed, roundLimit: rounds}));
         },
         // the game of the kind chosen on the menu goes on, with the names typed on the menu,
         // which may have changed since the game was left

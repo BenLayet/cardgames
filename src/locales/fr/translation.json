@@ -161,6 +161,10 @@
       "H": "cœur",
       "D": "carreau",
       "C": "trèfle"
+    },
+    "jokers": {
+      "1J": "Joker rouge",
+      "2J": "Joker noir"
     }
   },
   "battleStatus": {
@@ -180,7 +184,9 @@
     "eliminated_other": "{{names}} sont éliminés",
     "eliminatedTag": "Éliminé · {{place}}",
     "tapToReveal": "Touche la table pour révéler les cartes cachées",
-    "tapToCollect": "{{won}} · touche la table pour ramasser"
+    "tapToCollect": "{{won}} · touche la table pour ramasser",
+    "roundsLeft_one": "Dernière manche",
+    "roundsLeft_other": "Encore {{count}} manches"
   },
   "newGame": "Nouvelle partie",
   "resumeGame": "Reprendre la partie",
@@ -215,6 +221,10 @@
       {
         "title": "Au clavier",
         "text": "Entrée ou Espace sur ton paquet joue une carte. À plusieurs, chacun a sa touche, affichée sur son paquet\u00a0: A et L à deux (joueur 1, puis joueur 2), L, A, G, P, X, M à partir de trois. Quand un tour est gagné, Espace, Entrée ou une touche de joueur ramasse les cartes couche par couche, en révélant d'abord les cartes cachées."
+      },
+      {
+        "title": "Partie rapide et jokers",
+        "text": "Au menu, « Manches » arrête la partie après 20 ou 50 manches : celui qui a le plus de cartes gagne, et la barre du bas annonce les dernières manches. « Jokers » ajoute deux jokers au paquet : un joker bat toutes les cartes, et deux jokers font une bataille. À la fin, quelques chiffres racontent la partie."
       }
     ],
     "spider": [
@@ -276,7 +286,34 @@
     "youWon": "Tu as gagné\u00a0!",
     "computerWon": "L'ordinateur a gagné",
     "playerWon": "{{name}} a gagné\u00a0!",
-    "outInRound": "éliminé au tour {{round}}"
+    "outInRound": "éliminé au tour {{round}}",
+    "cardsOf_one": "{{name}}\u00a0: {{count}} carte",
+    "cardsOf_other": "{{name}}\u00a0: {{count}} cartes",
+    "cards_one": "{{count}} carte",
+    "cards_other": "{{count}} cartes",
+    "stats": {
+      "rounds_one": "{{count}} manche",
+      "rounds_other": "{{count}} manches",
+      "battles_one": "{{count}} bataille",
+      "battles_other": "{{count}} batailles",
+      "longest": {
+        "2": "Plus longue\u00a0: double bataille",
+        "3": "Plus longue\u00a0: triple bataille",
+        "more": "Plus longue\u00a0: bataille x{{count}}"
+      },
+      "biggest_one": "Plus gros pli\u00a0: {{count}} carte pour {{name}}",
+      "biggest_other": "Plus gros pli\u00a0: {{count}} cartes pour {{name}}",
+      "comeback_one": "Remontada\u00a0: {{name}} n'avait plus que {{count}} carte",
+      "comeback_other": "Remontada\u00a0: {{name}} n'avait plus que {{count}} cartes",
+      "biggest_you_one": "Plus gros pli\u00a0: {{count}} carte pour toi",
+      "biggest_you_other": "Plus gros pli\u00a0: {{count}} cartes pour toi",
+      "biggest_computer_one": "Plus gros pli\u00a0: {{count}} carte pour l'ordinateur",
+      "biggest_computer_other": "Plus gros pli\u00a0: {{count}} cartes pour l'ordinateur",
+      "comeback_you_one": "Remontada\u00a0: il ne te restait que {{count}} carte",
+      "comeback_you_other": "Remontada\u00a0: il ne te restait que {{count}} cartes",
+      "comeback_computer_one": "Remontada\u00a0: il ne restait que {{count}} carte à l'ordinateur",
+      "comeback_computer_other": "Remontada\u00a0: il ne restait que {{count}} cartes à l'ordinateur"
+    }
   },
   "replayDeal": "Rejouer cette donne",
   "daily": {
@@ -330,6 +367,23 @@
       "daily": "Gagne un défi du jour.",
       "streak3": "Gagne au moins une partie trois jours de suite.",
       "streak7": "Gagne au moins une partie sept jours de suite."
+    }
+  },
+  "choices": {
+    "rounds": {
+      "label": "Manches",
+      "values": {
+        "0": "Toutes",
+        "20": "20",
+        "50": "50"
+      }
+    },
+    "jokers": {
+      "label": "Jokers",
+      "values": {
+        "0": "Sans",
+        "2": "Avec 2 jokers"
+      }
     }
   }
 }

@@ -2,7 +2,11 @@ export const SUITS = ["S", "H", "D", "C"] as const;
 export type Suit = (typeof SUITS)[number];
 export const RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "T", "J", "Q", "K", "A"] as const;
 export type Rank = (typeof RANKS)[number];
-export type Card = `${Rank}${Suit}`;
+// the two jokers, red and black, which only some games add to the deck (Bataille, as an option)
+export const JOKERS = ["1J", "2J"] as const;
+export type Joker = (typeof JOKERS)[number];
+export type Card = `${Rank}${Suit}` | Joker;
+export const isJoker = (card: Card): card is Joker => (JOKERS as readonly string[]).includes(card);
 // a stack of cards on the table; each game names its own stacks (Bataille: BattleStackLocation)
 export type StackLocation = string;
 
@@ -36,7 +40,8 @@ export const createDeck = (cardCount: number): Card[] => {
 }
 export const DECK: Card[] = createDeck(SUITS.length * RANKS.length);
 export const rankValue = (rank: Rank) => RANKS.indexOf(rank);
-export const cardValue = (card: Card) => rankValue(card.charAt(0) as Rank);
+// a joker is above the ace
+export const cardValue = (card: Card) => isJoker(card) ? RANKS.length : rankValue(card.charAt(0) as Rank);
 export const isFirstCardHigherValue = (card1: Card | undefined, card2: Card | undefined): boolean =>
     !!card1 &&
     !!card2 &&

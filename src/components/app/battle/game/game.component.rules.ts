@@ -41,10 +41,19 @@ export const roundLeader = (state: State): number | null => {
     return highest.length === 1 ? highest[0] : null;
 };
 
-// the game is over once a single player, or none, holds cards
-export const isGameOver = (state: State) => !areCardsOnTable(state) && seatsInGame(state).length <= 1;
+// a quick game stops once its last round is over
+export const isRoundLimitReached = (state: State) => state.roundLimit > 0 && state.roundNumber > state.roundLimit;
+// the game is over once a single player, or none, holds cards, or the last round of a quick game is over
+export const isGameOver = (state: State) => !areCardsOnTable(state) && (seatsInGame(state).length <= 1 || isRoundLimitReached(state));
+// the player left in the game, or the one who holds the most cards when a quick game stops; null on a tie
 export const gameWinner = (state: State): number | null => {
     if (!isGameOver(state)) return null;
     const left = seatsInGame(state);
-    return left.length === 1 ? left[0] : null;
+    if (left.length === 0) return null;
+    const most = Math.max(...left.map(index => cardCount(state.seats[index])));
+    const first = left.filter(index => cardCount(state.seats[index]) === most);
+    return first.length === 1 ? first[0] : null;
 };
+// the rounds left before a quick game stops, the current one included; null for a game played to the end
+export const roundsLeft = (state: State): number | null =>
+    state.roundLimit > 0 ? Math.max(0, state.roundLimit - state.roundNumber + 1) : null;

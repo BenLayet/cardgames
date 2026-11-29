@@ -2,7 +2,7 @@ import type {StateUpdaters} from "@softer-components/types";
 
 import type {Contract} from "./game.component.contract.ts";
 import {initialSeatState, initialState, type SeatState, type State} from "./game.component.state.ts";
-import {areCardsOnTable, gameWinner, highestContenders, isInGame, mustPlay, roundLeader, seatsInGame, topLayerDepth} from "./game.component.rules.ts";
+import {areCardsOnTable, cardCount, highestContenders, isInGame, mustPlay, roundLeader, seatsInGame, topLayerDepth} from "./game.component.rules.ts";
 import {type Card, seededRandom, shuffleDeck} from "../../../../model/deck.model.ts";
 import {assertIsNotUndefined} from "../../../../utils/assert.functions.ts";
 import {battleVariant} from "../../../../services/battle-save.service.ts";
@@ -52,6 +52,22 @@ const layerSeed = (dealSeed: number, roundNumber: number, depth: number) =>
     (dealSeed + Math.imul(roundNumber, 0x9e3779b1) + Math.imul(depth, 0x85ebca6b)) | 0;
 const newSeats = (piles: Card[][]): SeatState[] =>
     piles.map(pile => ({...initialSeatState, pile}));
+// the players still in the game at its end are placed by the cards they hold, those with as many sharing a place;
+// alone, the last player is first
+const rankByCards = (state: State): void => {
+    const left = seatsInGame(state);
+    left.forEach(index => {
+        state.seats[index].rank = 1 + left.filter(other => cardCount(state.seats[other]) > cardCount(state.seats[index])).length;
+    });
+};
+// the fewest cards each player held at the end of a round, for the comeback told at the end
+const noteLowest = (state: State): void => {
+    state.stats.lowest = state.seats.map((seat, index) => {
+        const before = state.stats.lowest[index] ?? null;
+        if (!isInGame(seat)) return before;
+        return before === null ? seat.pile.length : Math.min(before, seat.pile.length);
+    });
+};
 const startRound = (state: State): void => {
     state.roundWinner = null;
     state.battleCount = 0;
@@ -60,15 +76,17 @@ const startRound = (state: State): void => {
 };
 
 export const stateUpdaters: StateUpdaters<Contract, State> = {
-    dealRequested: ({payload: {isSolo, playerNames, playerCount, cardCount}}) =>
-        ({...initialState, isSolo, playerNames, variant: battleVariant(isSolo, playerCount, cardCount)}),
-    restoreRequested: ({state, payload: {isSolo, playerNames, cardCount}}) => {
-        state.variant = battleVariant(isSolo, isSolo ? 2 : playerNames.length, cardCount);
+    dealRequested: ({payload: {isSolo, playerNames, playerCount, cardCount, rounds, jokers}}) =>
+        ({...initialState, isSolo, playerNames, variant: battleVariant(isSolo, playerCount, cardCount, {rounds, jokers})}),
+    restoreRequested: ({state, payload: {isSolo, playerNames, cardCount, rounds, jokers}}) => {
+        state.variant = battleVariant(isSolo, isSolo ? 2 : playerNames.length, cardCount, {rounds, jokers});
     },
-    dealCompleted: ({state, payload: {piles, setAsideCount, dealSeed}}) => {
+    dealCompleted: ({state, payload: {piles, setAsideCount, dealSeed, roundLimit}}) => {
         state.seats = newSeats(piles);
         state.setAsideCount = setAsideCount;
         state.dealSeed = dealSeed ?? null;
+        state.roundLimit = roundLimit ?? 0;
+        state.stats = {...state.stats, lowest: piles.map(pile => pile.length)};
         startRound(state);
     },
     gameRestored: ({state, payload}) => ({
@@ -103,6 +121,8 @@ export const stateUpdaters: StateUpdaters<Contract, State> = {
         state.contenders = highestContenders(state);
         state.step = "down";
         state.battleCount++;
+        if (state.battleCount === 1) state.stats.battles++;
+        state.stats.longestBattle = Math.max(state.stats.longestBattle, state.battleCount);
     },
     // the highest card wins, or the last contender left in a battle
     roundWon: ({state}) => {
@@ -115,6 +135,10 @@ export const stateUpdaters: StateUpdaters<Contract, State> = {
             seat.canPlay = false;
         });
         state.lastWonCount = state.seats.reduce((count, seat) => count + seat.played.length, 0);
+        if (state.lastWonCount > state.stats.biggestWin) {
+            state.stats.biggestWin = state.lastWonCount;
+            state.stats.biggestWinner = winner;
+        }
     },
     // the cards of the round are collected layer by layer, from the top;
     // a layer of face down cards is turned over first, all at once
@@ -148,12 +172,11 @@ export const stateUpdaters: StateUpdaters<Contract, State> = {
     },
     roundCompleted: ({state}) => {
         state.roundNumber++;
+        noteLowest(state);
         startRound(state);
     },
-    gameWon: ({state}) => {
-        const winner = gameWinner(state);
-        if (winner !== null) state.seats[winner].rank = 1;
-    },
+    gameWon: ({state}) => rankByCards(state),
+    gameTied: ({state}) => rankByCards(state),
     gameEnded: ({state}) => {
         state.gameEnded = true;
         state.seats.forEach(seat => {
