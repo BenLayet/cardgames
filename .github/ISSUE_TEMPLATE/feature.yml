@@ -1,0 +1,14 @@
+name: Feature
+description: For maintainers, a parent feature that groups stories, bugs and refactors
+labels: [feature]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: Story
+      value: As a …, I want to …, in order to …
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Stories, bugs and refactors are linked to it as sub-issues.

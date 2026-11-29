@@ -82,3 +82,35 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  # The template of a new game makes a game that passes the checks: a game is made from it, then checked and thrown away
+  new-game-template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run only when the template, the script or the files it changes are changed
+        id: scope
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != pull_request ] \
+            || git diff --name-only "origin/$BASE_REF"...HEAD | grep -qE '^(templates/|scripts/new-game|apps/shell/|packages/|package.json|pnpm-lock.yaml|eslint|tsconfig)'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.scope.outputs.run == 'true'
+        uses: pnpm/action-setup@v4
+      - if: steps.scope.outputs.run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - if: steps.scope.outputs.run == 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm new-game templateCheck "Template check" "Vérification du modèle"
+          pnpm install --no-frozen-lockfile
+          pnpm exec tsc -b
+          pnpm lint
+          pnpm --filter @cardgames/template-check --filter @cardgames/shell test

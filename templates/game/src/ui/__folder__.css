@@ -1,0 +1,40 @@
+/* The table of a __English__ game: the stock at the top, the pile of each player under it (game.component.layout.ts) */
+.__folder__-table {
+    --__folder__-card-w: 100px;
+    --__folder__-card-h: calc(var(--__folder__-card-w) * 200 / 143);
+    /* the compact cards (spider.css) are sized from the Spider card size */
+    --spider-card-w: var(--__folder__-card-w);
+    --spider-card-h: var(--__folder__-card-h);
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    /* the cards are stacked among themselves only: the bar, the status line and the windows stay over them (CLAUDE.md §6) */
+    isolation: isolate;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.__folder__-table .card-image {
+    width: var(--__folder__-card-w);
+    height: var(--__folder__-card-h);
+}
+
+.__folder__-cards {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: var(--z-table-cards);
+}
+
+.__folder__-seat {
+    position: absolute;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-bottom: 3px solid var(--seat-color);
+}
+
+.__folder__-seat--turn {
+    font-weight: 700;
+}

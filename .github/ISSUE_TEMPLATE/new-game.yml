@@ -1,0 +1,44 @@
+name: New game
+description: Propose a card game to add
+title: "New game: "
+labels: [story]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name of the game
+      description: In English and in French when you know both.
+      placeholder: Russian Bank / Crapette
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Rules
+      description: How it is played, from the deal to the end, or a link to the rules.
+    validations:
+      required: true
+  - type: input
+    id: players
+    attributes:
+      label: Players
+      description: How many, and whether one can play against the computer.
+      placeholder: 2, or 1 against the computer
+    validations:
+      required: true
+  - type: input
+    id: cards
+    attributes:
+      label: Cards
+      placeholder: One deck of 52 cards
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this game
+      description: Who would enjoy it, and what it adds to the games already there.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I would like to make it myself (see CONTRIBUTING.md, "Make a new game")

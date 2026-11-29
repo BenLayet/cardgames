@@ -11,7 +11,8 @@
     "preview": "pnpm --filter @cardgames/shell preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test -c e2e"
+    "test:e2e": "playwright test -c e2e",
+    "new-game": "node scripts/new-game.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

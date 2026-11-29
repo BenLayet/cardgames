@@ -7,9 +7,12 @@ import {EightsStore, type EightsDependencies} from "@cardgames/eights";
 import {MemoryStore, type MemoryDependencies} from "@cardgames/memory";
 import {PouilleuxStore, type PouilleuxDependencies} from "@cardgames/pouilleux";
 import {SpiderStore, type SpiderDependencies} from "@cardgames/spider";
+// new-game:imports (pnpm new-game adds the new games above this line)
 
 export type AppDependencies = BattleDependencies & EightsDependencies & MemoryDependencies & PouilleuxDependencies
-    & SettingsDependencies & SpiderDependencies;
+    & SettingsDependencies & SpiderDependencies
+    // new-game:dependencies (pnpm new-game adds the new games above this line)
+    ;
 
 // the home page, or the game being set up or played
 export type Page = "HOME" | GameId;
@@ -23,6 +26,7 @@ export class AppStore extends Store<{ page: Page }> {
     readonly memory: MemoryStore;
     readonly pouilleux: PouilleuxStore;
     readonly spider: SpiderStore;
+    // new-game:fields (pnpm new-game adds the new games above this line)
 
     constructor(deps: AppDependencies) {
         super({page: "HOME"});
@@ -32,11 +36,17 @@ export class AppStore extends Store<{ page: Page }> {
         this.memory = new MemoryStore(deps);
         this.pouilleux = new PouilleuxStore(deps);
         this.spider = new SpiderStore(deps);
+        // new-game:stores (pnpm new-game adds the new games above this line)
     }
 
     // a game that is not playable yet stays on the home page
     selectGame(gameId: GameId) {
         if (gameDefinition(gameId).available) this.setState({page: gameId});
+    }
+
+    // during development only (pnpm dev, /?game=<id>): a game opens even before it is listed on the home page
+    openInDevelopment(gameId: GameId) {
+        this.setState({page: gameId});
     }
 
     goHome() {

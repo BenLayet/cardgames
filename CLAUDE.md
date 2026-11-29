@@ -2,9 +2,11 @@
 
 See `README.md` for the stack, the commands, the structure and the versioning, and `docs/ANIMATIONS.md` for card movements.
 
+Each package (`packages/*`, `games/*`, `apps/shell`) has a short `CLAUDE.md` and `README.md` of its own. `CONTRIBUTING.md` says how a change goes from an issue to the application.
+
 ## Guideline for a new game
 
-Every new game follows these rules, so that all games look and behave the same way. Spider (`games/spider/`) and Bataille (`games/battle/`) are the reference implementations.
+A new game starts from the template: `pnpm new-game <id> "<English name>" "<French name>"` (CONTRIBUTING.md), which already follows most of these rules. Every new game follows these rules, so that all games look and behave the same way. Spider (`games/spider/`) and Bataille (`games/battle/`) are the reference implementations.
 
 Each game is a package of the workspace, `games/<game>/`: `src/domain/` for its rules in pure TypeScript, `src/save/` for its `localStorage` adapters, `src/ui/` for its stores and views, `src/definition.ts` for its `GameDefinition`. It uses only the shared packages (`packages/game-api`, `packages/cards`, `packages/table-kit`), never another game; the application (`apps/shell`) lists it and shows it.
 

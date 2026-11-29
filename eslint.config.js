@@ -19,7 +19,7 @@ const pureDomain = {
 }
 
 export default defineConfig([
-    globalIgnores(['**/dist']),
+    globalIgnores(['**/dist', 'templates']),
     {
         files: ['**/*.{ts,tsx}'],
         extends: [

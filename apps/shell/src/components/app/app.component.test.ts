@@ -7,6 +7,7 @@ import {fakeMemorySaveService} from "@cardgames/memory/test/fakes.ts";
 import {fakeEightsSaveService} from "@cardgames/eights/test/fakes.ts";
 import {fakePouilleuxSaveService} from "@cardgames/pouilleux/test/fakes.ts";
 import {fakeSpiderSaveService, fakeSpiderRecordsService, fakeSpiderProgressService} from "@cardgames/spider/test/fakes.ts";
+// new-game:imports (pnpm new-game adds the new games above this line)
 import {TimeoutSchedulerAdapter} from "@cardgames/table-kit/adapters/scheduler.adapter.ts";
 
 let store: AppStore;
@@ -26,6 +27,7 @@ beforeEach(() => {
         memorySaveService: fakeMemorySaveService(),
         eightsSaveService: fakeEightsSaveService(),
         pouilleuxSaveService: fakePouilleuxSaveService(),
+        // new-game:fakes (pnpm new-game adds the new games above this line)
     });
 });
 afterEach(() => {
@@ -49,6 +51,11 @@ describe("app", () => {
     it("stays on the home page when the chosen game is not playable yet", () => {
         store.selectGame("crapette");
         expect(store.getState().page).toBe("HOME");
+    });
+
+    it("opens a game not listed yet during development (/?game=<id>)", () => {
+        store.openInDevelopment("crapette");
+        expect(store.getState().page).toBe("crapette");
     });
 
     it("opens the spider solitaire and goes back to the home page", () => {

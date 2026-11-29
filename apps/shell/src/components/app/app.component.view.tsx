@@ -6,6 +6,7 @@ import {Pouilleux} from "@cardgames/pouilleux";
 import {Settings} from "./settings/settings.component.view.tsx";
 import {Spider} from "@cardgames/spider";
 import {Home} from "./home/home.view";
+// new-game:imports (pnpm new-game adds the new games above this line)
 import {SettingsSlot} from "@cardgames/table-kit/navigation/settings-slot.ts";
 import {useStore} from "@cardgames/table-kit/state/store.ts";
 
@@ -21,6 +22,7 @@ export const App = ({store}: { store: AppStore }) => {
             {page === "memory" && <Memory store={store.memory} onHome={goHome}/>}
             {page === "pouilleux" && <Pouilleux store={store.pouilleux} onHome={goHome}/>}
             {page === "spider" && <Spider store={store.spider} onHome={goHome}/>}
+            {/* new-game:screens (pnpm new-game adds the new games above this line) */}
         </SettingsSlot.Provider>
     );
 };

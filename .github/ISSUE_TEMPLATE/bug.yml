@@ -1,0 +1,57 @@
+name: Bug
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for telling us. A few details help us see the problem on our side.
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Bataille (Battle)
+        - Memory
+        - Huit américain (Crazy Eights)
+        - Pouilleux (Old Maid)
+        - Spider
+        - Home page, menus or settings
+        - Several games, or not sure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What you did, step by step.
+      placeholder: |
+        1. Open Spider with 52 cards and 2 suits
+        2. Move the king of hearts to an empty column
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: What should have happened.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+      description: What happened instead. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      description: For example "iPhone 15, Safari" or "Windows, Chrome". The version of the application is at the bottom of the About window.
+  - type: input
+    id: parent
+    attributes:
+      label: Parent feature
+      description: For the maintainers, the issue number of the parent feature, if you know it.
+      placeholder: "#57"

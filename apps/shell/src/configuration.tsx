@@ -9,6 +9,7 @@ import {LocalStorageBattleSaveAdapter} from "@cardgames/battle";
 import {LocalStorageEightsSaveAdapter} from "@cardgames/eights";
 import {LocalStoragePouilleuxSaveAdapter} from "@cardgames/pouilleux";
 import {LocalStorageMemorySaveAdapter} from "@cardgames/memory";
+// new-game:imports (pnpm new-game adds the new games above this line)
 import {registerSW} from "virtual:pwa-register";
 import {PwaAppUpdateAdapter} from "./adapters/app-update.adapter.ts";
 import {initI18n} from "./i18n.ts";
@@ -23,6 +24,7 @@ const battleSaveService = new LocalStorageBattleSaveAdapter();
 const memorySaveService = new LocalStorageMemorySaveAdapter();
 const eightsSaveService = new LocalStorageEightsSaveAdapter();
 const pouilleuxSaveService = new LocalStoragePouilleuxSaveAdapter();
+// new-game:services (pnpm new-game adds the new games above this line)
 const spiderRecordsService = new LocalStorageSpiderRecordsAdapter();
 const spiderProgressService = new LocalStorageSpiderProgressAdapter();
 const clockService = new BrowserClockAdapter();
@@ -46,6 +48,7 @@ export const configuration = {
     memorySaveService,
     eightsSaveService,
     pouilleuxSaveService,
+    // new-game:configuration (pnpm new-game adds the new games above this line)
     spiderRecordsService,
     spiderProgressService,
     clockService,
