@@ -4,6 +4,7 @@
   "games": {
     "bataille": "Battle",
     "memory": "Memory",
+    "huitAmericain": "Crazy Eights",
     "batailleCorse": "Egyptian Ratscrew",
     "spider": "Spider Solitaire",
     "crapette": "Russian Bank",
@@ -18,6 +19,7 @@
   "gameDescriptions": {
     "bataille": "Pure luck, great with a child",
     "memory": "Find the pairs, great with the youngest",
+    "huitAmericain": "Lay the right card before the others",
     "batailleCorse": "Speed and reflexes",
     "spider": "Solitaire with several levels",
     "crapette": "Solitaire for two",
@@ -247,6 +249,32 @@
         "text": "On the menu, choose 16, 24, 36 or 52 cards: the more cards, the longer the game. At the end, \"Replay this deal\" deals the same grid again, to do better."
       }
     ],
+    "huitAmericain": [
+      {
+        "title": "Goal",
+        "text": "Be the first to lay all your cards. Alone against the computer, or with 2 to 6 players on the same device."
+      },
+      {
+        "title": "The deal",
+        "text": "52 cards: 7 cards each between two, 5 from three players on. One card is turned over to start the discard pile; the rest is the stock."
+      },
+      {
+        "title": "A turn",
+        "text": "Lay on the discard pile a card of the same suit or the same rank as its top card. The cards you cannot lay are greyed."
+      },
+      {
+        "title": "The eight",
+        "text": "An 8 can be laid on any card, and you choose the suit the next player must follow."
+      },
+      {
+        "title": "Drawing",
+        "text": "Without a card to lay, tap the stock to draw one. If you can lay it, lay it or pass; otherwise your turn ends. When the stock is empty, the discard pile is shuffled into a new one."
+      },
+      {
+        "title": "With others",
+        "text": "Everyone plays in turn on the same device. Between two turns, pass the device to the next player, who taps \"Show my cards\" when the others are not looking."
+      }
+    ],
     "spider": [
       {
         "title": "Goal",
@@ -425,5 +453,28 @@
     "attempts_other": "All {{pairs}} pairs found in {{count}} attempts",
     "pairs_one": "{{count}} pair",
     "pairs_other": "{{count}} pairs"
+  },
+  "eightsStatus": {
+    "handover": "Pass the device to {{name}}",
+    "turnOf": "{{name}}'s turn",
+    "handoverHint": "No peeking, everyone else! Tap the button once you have the device.",
+    "showHand": "Show my cards",
+    "suitAsked": "Suit to follow: {{suit}}",
+    "computerPlays": "The computer is playing…",
+    "computerDrew": "The computer drew a card",
+    "computer_draw": "The computer drew a card",
+    "computer_pass": "The computer passed",
+    "play": "{{name}}: lay a card",
+    "play_you": "Your turn: lay a card",
+    "playDrawn": "{{name}}: lay the card drawn, or pass",
+    "playDrawn_you": "Lay the card drawn, or pass",
+    "draw": "{{name}}: no card to lay, draw",
+    "draw_you": "No card to lay: draw",
+    "pass": "{{name}}: nothing left to draw, pass",
+    "pass_you": "Nothing left to draw: pass",
+    "drawAction_one": "Draw, {{count}} card",
+    "drawAction_other": "Draw, {{count}} cards",
+    "passAction": "Pass",
+    "chooseSuit": "Choose the suit to follow"
   }
 }

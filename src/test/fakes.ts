@@ -1,3 +1,4 @@
+import type {EightsSaveService, EightsVariant, SavedEightsGame} from "../services/eights-save.service.ts";
 import type {MemorySaveService, MemoryVariant, SavedMemoryGame} from "../services/memory-save.service.ts";
 import {vi} from "vitest";
 import type {AudioService} from "../services/audio.service.ts";
@@ -137,4 +138,19 @@ export const fakeMemorySaveService = () => {
         }),
         savedVariants: () => [...saved.values()].map(({variant}) => variant),
     } satisfies MemorySaveService;
+};
+
+export const fakeEightsSaveService = () => {
+    const saved = new Map<string, { variant: EightsVariant, game: SavedEightsGame }>();
+    const key = ({players}: EightsVariant) => String(players);
+    return {
+        load: (variant: EightsVariant) => saved.get(key(variant))?.game ?? null,
+        save: vi.fn((variant: EightsVariant, game: SavedEightsGame) => {
+            saved.set(key(variant), {variant, game: structuredClone(game)});
+        }),
+        clear: vi.fn((variant: EightsVariant) => {
+            saved.delete(key(variant));
+        }),
+        savedVariants: () => [...saved.values()].map(({variant}) => variant),
+    } satisfies EightsSaveService;
 };

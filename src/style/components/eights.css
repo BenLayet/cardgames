@@ -1,0 +1,174 @@
+/* The table of a Huit américain game: the hands of the others at the top, the stock and the discard pile in the middle,
+   the hand of the player at the bottom (game.component.layout.ts) */
+.eights-table {
+    --eights-card-w: 100px;
+    --eights-card-h: calc(var(--eights-card-w) * 200 / 143);
+    /* the compact cards (spider.css) are sized from the Spider card size */
+    --spider-card-w: var(--eights-card-w);
+    --spider-card-h: var(--eights-card-h);
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    /* the cards are stacked among themselves only: the bar, the status line and the windows stay over them */
+    isolation: isolate;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.eights-table .card-image {
+    width: var(--eights-card-w);
+    height: var(--eights-card-h);
+}
+
+.eights-cards {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: var(--z-table-cards);
+}
+
+.eights-cards .animated-card {
+    pointer-events: none;
+}
+
+/* a card of the hand that cannot be laid now */
+.eights-table .animated-card--dimmed .card-image,
+.eights-table .animated-card--dimmed .compact-card {
+    filter: brightness(.6) saturate(.6);
+}
+
+.eights-table .animated-card .card-image,
+.eights-table .animated-card .compact-card {
+    transition: filter .25s ease-out;
+}
+
+/* what is tapped: the stock, each card of the hand; over the cards (layers.css) */
+.eights-place,
+.eights-hand-card {
+    position: absolute;
+    z-index: var(--z-cards-marks);
+    height: var(--eights-card-h);
+    padding: 0;
+    border: none;
+    border-radius: var(--app-radius-sm);
+    background: transparent;
+    cursor: pointer;
+}
+
+.eights-place {
+    width: var(--eights-card-w);
+    transform: translate(-50%, -50%);
+}
+
+.eights-place:disabled,
+.eights-hand-card:disabled {
+    cursor: default;
+}
+
+.eights-place:focus-visible,
+.eights-hand-card:focus-visible {
+    outline: 3px solid var(--app-gold);
+    outline-offset: 2px;
+}
+
+/* the name of another player and the number of their cards, under their hand */
+.eights-seat {
+    position: absolute;
+    z-index: var(--z-cards-marks);
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: .8rem;
+    white-space: nowrap;
+    color: var(--app-ink);
+    background: #0a2a1f99;
+}
+
+.eights-seat-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 700;
+}
+
+.eights-seat-count {
+    color: var(--app-muted);
+}
+
+.eights-seat--turn {
+    box-shadow: 0 0 0 2px var(--seat-color);
+}
+
+/* the suit named with an eight, at the corner of the discard pile */
+.eights-suit {
+    position: absolute;
+    z-index: var(--z-cards-marks);
+    transform: translate(-40%, -40%);
+    display: grid;
+    place-items: center;
+    width: max(30px, calc(var(--eights-card-w) * .4));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    font-size: max(18px, calc(var(--eights-card-w) * .26));
+    color: #1b1b1b;
+    background: #f4eee2;
+    box-shadow: 0 0 0 3px var(--app-gold), 0 2px 8px #00000080;
+}
+
+.eights-suit--red {
+    color: #b3261e;
+}
+
+/* a window over the middle of the table: the suit to name, or the device to pass to the next player */
+.eights-panel {
+    position: absolute;
+    z-index: var(--z-table-message);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(22rem, calc(100% - 2 * var(--app-space-3)));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--app-space-3);
+    padding: var(--app-space-4) var(--app-space-3);
+    border-radius: var(--app-radius);
+    text-align: center;
+    background: var(--app-panel);
+    box-shadow: 0 10px 30px #00000099;
+}
+
+.eights-panel p {
+    margin: 0;
+}
+
+.eights-handover-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--app-font-display), serif;
+    font-size: 1.6rem;
+    color: var(--app-gold);
+}
+
+.eights-suits {
+    display: flex;
+    gap: var(--app-space-2);
+}
+
+.eights-suit-choice {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 2rem;
+    line-height: 1;
+    color: #1b1b1b;
+    background: #f4eee2;
+}
+
+.eights-suit-choice.eights-suit--red {
+    color: #b3261e;
+}
