@@ -2,7 +2,7 @@ import {beforeEach, describe, expect, it} from "vitest";
 import {initTestStore, type TestStore} from "@softer-components/test-utilities";
 
 import {spiderDef, type SpiderContract} from "./spider.component.ts";
-import {fakeAudioService, fakeClockService, fakeSettingsService, fakeSpiderRecordsService, fakeSpiderSaveService, fakeStopwatchService} from "../../../test/fakes.ts";
+import {fakeAudioService, fakeClockService, fakeSettingsService, fakeSpiderProgressService, fakeSpiderRecordsService, fakeSpiderSaveService, fakeStopwatchService} from "../../../test/fakes.ts";
 
 const setupPath: [string, string][] = [["setup", "0"]];
 const gamePath: [string, string][] = [["game", "0"]];
@@ -16,7 +16,7 @@ beforeEach(() => {
         audioService,
         settingsService: fakeSettingsService({suitCount: 4}),
         spiderSaveService: fakeSpiderSaveService(),
-        spiderRecordsService: fakeSpiderRecordsService(),
+        spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(),
         clockService: fakeClockService(),
         stopwatchService: fakeStopwatchService(),
     }));
@@ -52,7 +52,7 @@ describe("spider", () => {
 
     it("offers to resume a saved game, and resumes it", async () => {
         const spiderSaveService = fakeSpiderSaveService();
-        const first = initTestStore(spiderDef({audioService, settingsService: fakeSettingsService(), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()}));
+        const first = initTestStore(spiderDef({audioService, settingsService: fakeSettingsService(), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()}));
         expect(first.getValues("").canResume()).toBe(false);
         await first.when({name: "startGameRequested", statePath: setupPath});
         // a game is kept from its first move: a row dealt from the stock
@@ -60,7 +60,7 @@ describe("spider", () => {
         const dealt = first.getValues("/game").columns();
 
         // the application is started again
-        const next = initTestStore(spiderDef({audioService, settingsService: fakeSettingsService(), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()}));
+        const next = initTestStore(spiderDef({audioService, settingsService: fakeSettingsService(), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()}));
         expect(next.getValues("").canResume()).toBe(true);
         await next.when({name: "resumeRequested", statePath: []});
 
@@ -98,7 +98,7 @@ describe("spider", () => {
 
     it("keeps one game for each number of suits, and resumes the one of the chosen number", async () => {
         const spiderSaveService = fakeSpiderSaveService();
-        const spider = initTestStore(spiderDef({audioService, settingsService: fakeSettingsService({suitCount: 1}), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()}));
+        const spider = initTestStore(spiderDef({audioService, settingsService: fakeSettingsService({suitCount: 1}), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()}));
         await spider.when({name: "startGameRequested", statePath: setupPath});
         await spider.when({name: "stockClicked", statePath: gamePath});
         await spider.when({name: "goHomeRequested", statePath: []});
@@ -121,7 +121,7 @@ describe("spider", () => {
 
     it("keeps one game for each number of cards, and deals the chosen number", async () => {
         const spiderSaveService = fakeSpiderSaveService();
-        const spider = initTestStore(spiderDef({audioService, settingsService: fakeSettingsService({suitCount: 1}), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()}));
+        const spider = initTestStore(spiderDef({audioService, settingsService: fakeSettingsService({suitCount: 1}), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()}));
         await spider.when({name: "startGameRequested", statePath: setupPath});
         await spider.when({name: "stockClicked", statePath: gamePath});
         await spider.when({name: "goHomeRequested", statePath: []});
@@ -140,7 +140,7 @@ describe("spider", () => {
 
     it("forgets only the won game of its number of suits", async () => {
         const spiderSaveService = fakeSpiderSaveService();
-        const spider = initTestStore(spiderDef({audioService, settingsService: fakeSettingsService({suitCount: 1}), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()}));
+        const spider = initTestStore(spiderDef({audioService, settingsService: fakeSettingsService({suitCount: 1}), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()}));
         await spider.when({name: "startGameRequested", statePath: setupPath});
         await spider.when({name: "stockClicked", statePath: gamePath});
         await spider.when({name: "goHomeRequested", statePath: []});
@@ -161,10 +161,10 @@ describe("spider", () => {
         const spiderWith = (spiderRecordsService: ReturnType<typeof fakeSpiderRecordsService>, clockService = fakeClockService()) =>
             initTestStore(spiderDef({
                 audioService, settingsService: fakeSettingsService({suitCount: 4}), spiderSaveService: fakeSpiderSaveService(),
-                spiderRecordsService, clockService, stopwatchService: fakeStopwatchService(),
+                spiderRecordsService, spiderProgressService: fakeSpiderProgressService(), clockService, stopwatchService: fakeStopwatchService(),
             }));
         const winRecorded = (spider: TestStore<SpiderContract>, moveCount: number, wonAt: number) =>
-            spider.when({name: "winRecorded", payload: win(moveCount, wonAt), statePath: gamePath});
+            spider.when({name: "winRecorded", payload: {...win(moveCount, wonAt), usedUndo: true, usedHint: true}, statePath: gamePath});
 
         it("keeps the won games, and ranks the last one among the best of its kind", async () => {
             const spiderRecordsService = fakeSpiderRecordsService([win(120, 1), win(100, 2)]);
@@ -173,7 +173,7 @@ describe("spider", () => {
 
             await winRecorded(spider, 110, 3);
 
-            expect(spider.getValues("").victory()).toEqual({
+            expect(spider.getValues("").victory()).toMatchObject({
                 win: win(110, 3), moveRank: {rank: 2, period: "all"}, timeRank: {rank: 2, period: "all"}, bestMoves: win(100, 2), bestTime: win(100, 2),
             });
             expect(spiderRecordsService.load()).toEqual([win(120, 1), win(100, 2), win(110, 3)]);
@@ -185,7 +185,7 @@ describe("spider", () => {
             await spider.when({name: "startGameRequested", statePath: setupPath});
 
             await winRecorded(spider, 150, 20);
-            expect(spider.getValues("").victory()).toEqual({
+            expect(spider.getValues("").victory()).toMatchObject({
                 win: win(150, 20), moveRank: null, timeRank: null, bestMoves: win(100, 0), bestTime: win(100, 0),
             });
 
@@ -212,6 +212,50 @@ describe("spider", () => {
             await spider.when({name: "gameWon", statePath: gamePath});
 
             expect(spiderRecordsService.load()).toEqual([{cardCount: 104, suitCount: 4, moveCount: 0, elapsedMs: 0, wonAt: 5000}]);
+        });
+    });
+
+    describe("daily challenge and progress", () => {
+        const TODAY = new Date("2026-11-29T10:00:00").getTime();
+        const spiderOn = (spiderSaveService = fakeSpiderSaveService(), spiderProgressService = fakeSpiderProgressService()) =>
+            initTestStore(spiderDef({
+                audioService, settingsService: fakeSettingsService({suitCount: 1}), spiderSaveService,
+                spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService, clockService: fakeClockService(TODAY),
+                stopwatchService: fakeStopwatchService(),
+            }));
+
+        it("deals the daily challenge of the day, kept apart from the game to resume", async () => {
+            const spiderSaveService = fakeSpiderSaveService();
+            const spider = spiderOn(spiderSaveService);
+            await spider.when({name: "startGameRequested", statePath: setupPath});
+            await spider.when({name: "stockClicked", statePath: gamePath});
+            await spider.when({name: "goHomeRequested", statePath: []});
+            expect(spider.getValues("").canResumeDaily()).toBe(false);
+
+            await spider.when({name: "dailyChallengeRequested", statePath: []});
+            expect(spider.getValues("/game").variant()).toEqual({suitCount: 1, cardCount: 104, daily: "2026-11-29"});
+            await spider.when({name: "stockClicked", statePath: gamePath});
+            const daily = spider.getValues("/game").columns();
+            await spider.when({name: "goHomeRequested", statePath: []});
+
+            expect(spider.getValues("").canResume()).toBe(true);
+            expect(spider.getValues("").canResumeDaily()).toBe(true);
+            await spider.when({name: "dailyChallengeRequested", statePath: []});
+            expect(spider.getValues("/game").columns()).toEqual(daily);
+        });
+
+        it("keeps the days won in a row and the achievements, and tells those unlocked by the game", async () => {
+            const spiderProgressService = fakeSpiderProgressService();
+            const spider = spiderOn(fakeSpiderSaveService(), spiderProgressService);
+            await spider.when({name: "dailyChallengeRequested", statePath: []});
+
+            await spider.when({name: "gameWon", statePath: gamePath});
+
+            expect(spider.getValues("").victory()).toEqual(expect.objectContaining({
+                streak: 1, bestStreak: 1, unlocked: ["firstWin", "noUndo", "noHint", "pure", "fewMoves", "fast", "daily"],
+            }));
+            expect(spiderProgressService.load().winCount).toBe(1);
+            expect(spider.getValues("").victory()?.win.daily).toBe("2026-11-29");
         });
     });
 });

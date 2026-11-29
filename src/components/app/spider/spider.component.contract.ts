@@ -2,10 +2,10 @@ import type {EventsContract} from "@softer-components/types";
 
 import type {GameContract} from "./game";
 import type {SetupContract} from "../setup";
-import type {SpiderWin} from "../../../model/spider-records.model.ts";
+import type {Day, WonGame} from "../../../model/spider-progress.model.ts";
 import type {Values} from "./spider.component.selectors";
 
-export const uiEvents = ["goHomeRequested", "resumeRequested", "recordsCleared"] as const;
+export const uiEvents = ["goHomeRequested", "resumeRequested", "recordsCleared", "dailyChallengeRequested"] as const;
 export const allEvents = [
     ...uiEvents,
     "startGameRequested",
@@ -13,9 +13,11 @@ export const allEvents = [
     "gameSaved",
     "gameFinished",
     "winRecorded",
+    // the daily challenge of this day is played: resumed, or dealt
+    "dailyChallengeStarted",
 ] as const;
 export type Events = EventsContract<
-    typeof allEvents, { winRecorded: SpiderWin }, typeof uiEvents
+    typeof allEvents, { winRecorded: WonGame, dailyChallengeStarted: Day }, typeof uiEvents
 >;
 
 export type Children = {

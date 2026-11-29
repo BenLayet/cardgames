@@ -1,7 +1,7 @@
 import type {EventsContract} from "@softer-components/types";
 
-import type {CardPosition, Move, SavedSpiderGame, SpiderVariant, Table} from "../../../../model/spider.model.ts";
-import type {SpiderWin} from "../../../../model/spider-records.model.ts";
+import type {CardPosition, Move, SavedSpiderGame, SpiderDeal, SpiderVariant, Table} from "../../../../model/spider.model.ts";
+import type {WonGame} from "../../../../model/spider-progress.model.ts";
 import type {Values} from "./game.component.selectors.ts";
 
 export const uiEvents = [
@@ -18,16 +18,22 @@ export const uiEvents = [
     // the end of a game: a new game with the same options, or the menu of the game
     "playAgainRequested",
     "menuRequested",
+    // the won deal is dealt again
+    "replayRequested",
     // the victory message is on screen, once the last sequence has reached its place
     "victoryShown",
     // a completed sequence is whole in its column, with its sparks, just before it leaves for its place
     "sequenceCelebrated",
     // the application goes to the background: the game is kept with its time
     "gameHidden",
+    // a move left a column empty, with its sparks
+    "columnEmptied",
 ] as const;
 export const allEvents = [
     ...uiEvents,
     "dealRequested",
+    // the seed of the shuffle is chosen, then its cards are dealt
+    "dealPicked",
     "dealCompleted",
     "restoreRequested",
     "gameRestored",
@@ -53,7 +59,8 @@ export type Events = EventsContract<
         columnClicked: number,
         cardsDropped: Move,
         cardPicked: CardPosition,
-        dealRequested: SpiderVariant,
+        dealRequested: SpiderDeal,
+        dealPicked: number,
         restoreRequested: SpiderVariant,
         dealCompleted: Table,
         gameRestored: SavedSpiderGame,
@@ -63,7 +70,7 @@ export type Events = EventsContract<
         positionRestoreRequested: number,
         positionRestored: number,
         positionDeleted: number,
-        winRecorded: SpiderWin,
+        winRecorded: WonGame,
     }, typeof uiEvents
 >;
 

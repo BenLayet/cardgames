@@ -9,6 +9,8 @@ export type SpiderWin = {
     elapsedMs: number | null;
     // when it was won, in milliseconds since 1970; it also tells a win from another
     wonAt: number;
+    // the day of the daily challenge it was, none for another game
+    daily?: string;
 };
 
 // what the games are ranked by
@@ -84,5 +86,10 @@ export const isSpiderWin = (value: unknown): value is SpiderWin => {
     return typeof win === "object" && win !== null
         && Number.isInteger(win.cardCount) && Number.isInteger(win.suitCount)
         && Number.isInteger(win.moveCount) && typeof win.wonAt === "number" && Number.isFinite(win.wonAt)
+        && (win.daily === undefined || typeof win.daily === "string")
         && (win.elapsedMs === null || (typeof win.elapsedMs === "number" && Number.isFinite(win.elapsedMs) && win.elapsedMs >= 0));
 };
+
+// the best game of a daily challenge, by moves, null when none was won
+export const bestDailyWin = (wins: readonly SpiderWin[], {cardCount, suitCount, daily}: SpiderVariant): SpiderWin | null =>
+    daily === undefined ? null : wins.filter(win => win.daily === daily && isOfVariant({cardCount, suitCount})(win)).sort(BY.moves)[0] ?? null;

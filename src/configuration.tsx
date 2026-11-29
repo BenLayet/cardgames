@@ -4,6 +4,7 @@ import {TimeoutSchedulerAdapter} from "./adapters/scheduler.adapter.ts";
 import {I18nextLanguageAdapter} from "./adapters/language.adapter.ts";
 import {LocalStorageSpiderSaveAdapter} from "./adapters/spider-save.adapter.ts";
 import {LocalStorageSpiderRecordsAdapter} from "./adapters/spider-records.adapter.ts";
+import {LocalStorageSpiderProgressAdapter} from "./adapters/spider-progress.adapter.ts";
 import {BrowserClockAdapter} from "./adapters/clock.adapter.ts";
 import {PageStopwatchAdapter} from "./adapters/stopwatch.adapter.ts";
 import {LocalStorageBattleSaveAdapter} from "./adapters/battle-save.adapter.ts";
@@ -19,6 +20,7 @@ const languageService = new I18nextLanguageAdapter();
 const spiderSaveService = new LocalStorageSpiderSaveAdapter();
 const battleSaveService = new LocalStorageBattleSaveAdapter();
 const spiderRecordsService = new LocalStorageSpiderRecordsAdapter();
+const spiderProgressService = new LocalStorageSpiderProgressAdapter();
 const clockService = new BrowserClockAdapter();
 const stopwatchService = new PageStopwatchAdapter();
 // the views of the application ask it directly, outside the state of the games
@@ -38,6 +40,7 @@ export const configuration = {
     spiderSaveService,
     battleSaveService,
     spiderRecordsService,
+    spiderProgressService,
     clockService,
     stopwatchService,
 }

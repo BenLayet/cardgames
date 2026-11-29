@@ -5,7 +5,8 @@ import type {AudioService} from "../../../../services/audio.service.ts";
 import type {ClockService} from "../../../../services/clock.service.ts";
 import type {StopwatchService} from "../../../../services/stopwatch.service.ts";
 import type {SpiderSaveService} from "../../../../services/spider-save.service.ts";
-import {dealSeededTable, pickSolvableSeed, type SavedSpiderGame, type SpiderVariant} from "../../../../model/spider.model.ts";
+import {pickSolvableSeed, type SavedSpiderGame, type SpiderVariant} from "../../../../model/spider.model.ts";
+import {dailySeed} from "../../../../model/spider-progress.model.ts";
 
 export type Dependencies = {
     audioService: AudioService,
@@ -40,9 +41,10 @@ export const effects = ({audioService, spiderSaveService, clockService, stopwatc
         if (moveCount === 1) stopwatchService.start(0);
     };
     return {
-        // picking the deal is random, so it happens here and not in the updaters
-        dealRequested: ({dealCompleted}, {payload: {suitCount, cardCount}}) => {
-            dealCompleted(dealSeededTable({suitCount, cardCount}, pickSolvableSeed({suitCount, cardCount})));
+        // picking the deal is random, so it happens here and not in the updaters;
+        // a deal dealt again keeps its seed, and the daily challenge has the seed of its day
+        dealRequested: ({dealPicked}, {payload: {suitCount, cardCount, daily, seed}}) => {
+            dealPicked(seed ?? (daily === undefined ? pickSolvableSeed({suitCount, cardCount}) : dailySeed({suitCount, cardCount}, daily)));
         },
         // the time is measured from the first move, not from the deal
         dealCompleted: ({gameSaved}, {values}) => {
@@ -84,7 +86,12 @@ export const effects = ({audioService, spiderSaveService, clockService, stopwatc
         gameWon: ({winRecorded}, {values}) => {
             const time = elapsedMs(values.isTimed());
             stopwatchService.pause();
-            winRecorded({...values.variant(), moveCount: values.moveCount(), elapsedMs: time, wonAt: clockService.now()});
+            const {daily, ...variant} = values.variant();
+            winRecorded({
+                ...variant, ...(daily === undefined ? {} : {daily}),
+                moveCount: values.moveCount(), elapsedMs: time, wonAt: clockService.now(),
+                usedUndo: values.savedGame().usedUndo, usedHint: values.savedGame().usedHint,
+            });
         },
         // the game is kept with the time played up to now, which stops while the player is away
         gameLeft: ({gameSaved}, {values}) => {
@@ -94,6 +101,8 @@ export const effects = ({audioService, spiderSaveService, clockService, stopwatc
         gameHidden: ({gameSaved}, {values}) => save(gameSaved, values),
         // the cheer goes with the sparks of the completed sequence, not with the move that completed it
         sequenceCelebrated: () => audioService.playCheer(),
+        // lighter than the cheer of a completed sequence
+        columnEmptied: () => audioService.playPop(),
         // the applause goes with the victory message, not with the winning move
         victoryShown: () => audioService.playApplause(),
     };

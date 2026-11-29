@@ -7,6 +7,8 @@ import type {SpiderRecordsService} from "../services/spider-records.service.ts";
 import type {StopwatchService} from "../services/stopwatch.service.ts";
 import type {ClockService} from "../services/clock.service.ts";
 import type {SpiderWin} from "../model/spider-records.model.ts";
+import {NO_PROGRESS, type SpiderProgress} from "../model/spider-progress.model.ts";
+import type {SpiderProgressService} from "../services/spider-progress.service.ts";
 import type {BattleSaveService, BattleVariant, SavedBattleGame} from "../services/battle-save.service.ts";
 
 export const fakeAudioService = () => ({
@@ -15,6 +17,7 @@ export const fakeAudioService = () => ({
     playCrowdDisappointment: vi.fn(),
     playCardSlide: vi.fn(),
     playCheer: vi.fn(),
+    playPop: vi.fn(),
     setMusicVolume: vi.fn(),
     setSoundsVolume: vi.fn(),
 }) satisfies AudioService;
@@ -32,7 +35,7 @@ export const fakeSettingsService = (initial: Partial<Settings> = {}) => {
 
 // Keeps the saved games in memory so tests can check what was saved
 export const fakeSpiderSaveService = () => {
-    const key = ({cardCount, suitCount}: SpiderVariant) => `${cardCount}.${suitCount}`;
+    const key = ({cardCount, suitCount, daily}: SpiderVariant) => `${cardCount}.${suitCount}.${daily ?? ""}`;
     const saved = new Map<string, { variant: SpiderVariant, game: SavedSpiderGame }>();
     return {
         load: (variant: SpiderVariant) => saved.get(key(variant))?.game ?? null,
@@ -55,6 +58,17 @@ export const fakeSpiderRecordsService = (initial: SpiderWin[] = []) => {
             wins = structuredClone(kept);
         }),
     } satisfies SpiderRecordsService;
+};
+
+// Keeps the Spider progress in memory
+export const fakeSpiderProgressService = (initial: SpiderProgress = NO_PROGRESS) => {
+    let progress = initial;
+    return {
+        load: () => progress,
+        save: vi.fn((kept: SpiderProgress) => {
+            progress = structuredClone(kept);
+        }),
+    } satisfies SpiderProgressService;
 };
 
 // A clock that moves only when the test moves it

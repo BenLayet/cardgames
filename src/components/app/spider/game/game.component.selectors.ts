@@ -52,7 +52,16 @@ export const selectors = {
         moveCount: state.moveCount,
         positions: state.positions,
         elapsedMs: state.elapsedMs,
+        seed: state.seed,
+        usedUndo: state.usedUndo,
+        usedHint: state.usedHint,
     }),
+    // the won deal can be dealt again when its seed is known
+    canReplay: (state: State) => state.seed !== null,
+    // the deal to deal again
+    replayDeal: (state: State) => ({...state.variant, seed: state.seed ?? undefined}),
+    // the moves played and not undone, which grows with each move and shrinks with each undo
+    playedCount: (state: State) => state.history.length,
     // the time of the game is measured, unless it was started before the time was measured
     isTimed: (state: State) => state.elapsedMs !== null,
 } satisfies Selectors<State>;

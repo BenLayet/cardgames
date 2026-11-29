@@ -24,7 +24,11 @@ const play = (state: State, next: (table: Table) => Table): void => {
 };
 
 export const stateUpdaters: StateUpdaters<Contract, State> = {
-    dealRequested: ({payload: variant}) => ({...initialState, variant}),
+    dealRequested: ({payload: {suitCount, cardCount, daily}}) =>
+        ({...initialState, variant: daily === undefined ? {suitCount, cardCount} : {suitCount, cardCount, daily}}),
+    dealPicked: ({state, payload: seed}) => {
+        state.seed = seed;
+    },
     restoreRequested: ({state, payload: variant}) => {
         state.variant = variant;
     },
@@ -67,6 +71,7 @@ export const stateUpdaters: StateUpdaters<Contract, State> = {
         if (previous === undefined) return;
         state.table = previous;
         state.moveCount++;
+        state.usedUndo = true;
     },
     // each press shows the next hint: cards to move are selected, as if they had been clicked;
     // the press after the last hint hides it, the next one starts again with the first hint
@@ -76,6 +81,7 @@ export const stateUpdaters: StateUpdaters<Contract, State> = {
         state.hintIndex = next < hints.length ? next : null;
         const hint = state.hintIndex === null ? null : hints[state.hintIndex];
         state.selected = hint?.kind === "move" ? hint.from : null;
+        if (hint !== null) state.usedHint = true;
     },
     positionSaveRequested: ({state, payload: savedAt}) => {
         if (state.gameEnded) return;
@@ -90,6 +96,7 @@ export const stateUpdaters: StateUpdaters<Contract, State> = {
         state.table = position.table;
         state.history = [...position.history];
         state.moveCount++;
+        state.usedUndo = true;
         state.selected = null;
         state.hintIndex = null;
     },

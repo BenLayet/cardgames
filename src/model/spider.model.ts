@@ -62,9 +62,13 @@ export type Table = {
     // the suit of each completed sequence
     completed: Suit[];
 };
-// The choices made on the setup screen; each combination has its own saved game
-export type SpiderVariant = { suitCount: number; cardCount: number };
-export const sameVariant = (a: SpiderVariant, b: SpiderVariant) => a.suitCount === b.suitCount && a.cardCount === b.cardCount;
+// The choices made on the setup screen; each combination has its own saved game,
+// and the daily challenge of each day (its day, as "2026-11-29") another one
+export type SpiderVariant = { suitCount: number; cardCount: number; daily?: string };
+export const sameVariant = (a: SpiderVariant, b: SpiderVariant) =>
+    a.suitCount === b.suitCount && a.cardCount === b.cardCount && a.daily === b.daily;
+// a deal: its variant, and the seed of its shuffle when it is to be dealt again
+export type SpiderDeal = SpiderVariant & { seed?: number };
 // the number of suits and of cards of a game
 export const variantOf = (table: Table): SpiderVariant => ({
     suitCount: new Set([...table.columns.flat(), ...table.stock].map(c => suitOf(c.card)).concat(table.completed)).size,
@@ -286,6 +290,11 @@ export type SavedSpiderGame = {
     positions: SavedPosition[];
     // the time played, null for a game started before the time was measured
     elapsedMs: number | null;
+    // the seed of the deal, to deal it again; null for a game dealt before it was kept
+    seed: number | null;
+    // whether a move was undone (or a saved position taken back), and whether a hint was asked, for the achievements
+    usedUndo: boolean;
+    usedHint: boolean;
 };
 
 // the player keeps a few positions at most: a new one beyond that replaces the oldest
@@ -331,5 +340,7 @@ export const isSavedSpiderGame = (value: unknown): value is SavedSpiderGame => {
         && Array.isArray(game.history) && game.history.every(isTable)
         && typeof game.moveCount === "number"
         && Array.isArray(game.positions) && game.positions.every(isSavedPosition)
-        && (game.elapsedMs === null || (typeof game.elapsedMs === "number" && Number.isFinite(game.elapsedMs) && game.elapsedMs >= 0));
+        && (game.elapsedMs === null || (typeof game.elapsedMs === "number" && Number.isFinite(game.elapsedMs) && game.elapsedMs >= 0))
+        && (game.seed === null || Number.isInteger(game.seed))
+        && typeof game.usedUndo === "boolean" && typeof game.usedHint === "boolean";
 };

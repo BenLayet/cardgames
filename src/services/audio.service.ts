@@ -6,6 +6,8 @@ export interface AudioService {
     playCardSlide(): void;
     // a short cheer for a small win: a completed Spider sequence, a Bataille round
     playCheer(): void;
+    // a lighter sound for a good move, such as a Spider column emptied
+    playPop(): void;
     setMusicVolume(volume: number): void;
     setSoundsVolume(volume: number): void;
 }

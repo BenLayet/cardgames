@@ -20,6 +20,13 @@ const CHEER_NOTES = [
 const CHEER_PARTIALS = [{ratio: 1, gain: 1}, {ratio: 2, gain: 0.25}, {ratio: 3, gain: 0.08}];
 const CHEER_GAIN = 0.22;
 const CHEER_ATTACK_S = 0.008;
+// a good move: two short notes (C6, G6), quieter and shorter than the cheer
+const POP_NOTES = [
+    {frequency: 1046.5, delay: 0, length: 0.22},
+    {frequency: 1567.98, delay: 0.06, length: 0.3},
+];
+const POP_GAIN = 0.12;
+type BellNote = { frequency: number, delay: number, length: number };
 
 // Plays through the Web Audio API: iOS ignores the volume of <audio> elements, not the gain of a GainNode
 export class AudioAdapter implements AudioService {
@@ -77,14 +84,24 @@ export class AudioAdapter implements AudioService {
 
     // Short sound that can overlap with itself and with the other sounds
     playCheer(): void {
+        this.playBells(CHEER_NOTES, CHEER_GAIN);
+    }
+
+    // Short sound that can overlap with itself and with the other sounds
+    playPop(): void {
+        this.playBells(POP_NOTES, POP_GAIN);
+    }
+
+    // soft bells that fade out, made with oscillators
+    private playBells(notes: readonly BellNote[], peak: number): void {
         if (this.soundsVolume <= 0) return;
         const {context, soundsGain} = this.graph();
         const start = context.currentTime;
-        CHEER_NOTES.forEach(({frequency, delay, length}) => {
+        notes.forEach(({frequency, delay, length}) => {
             const at = start + delay;
             const envelope = context.createGain();
             envelope.gain.setValueAtTime(0, at);
-            envelope.gain.linearRampToValueAtTime(CHEER_GAIN, at + CHEER_ATTACK_S);
+            envelope.gain.linearRampToValueAtTime(peak, at + CHEER_ATTACK_S);
             envelope.gain.exponentialRampToValueAtTime(0.0001, at + length);
             envelope.connect(soundsGain);
             CHEER_PARTIALS.forEach(({ratio, gain}) => {
