@@ -264,7 +264,10 @@ export const findHints = (table: Table): Hint[] => {
         .filter(move => table.columns[move.to].length > 0)
         .filter((move, i, all) => all.findIndex(other => other.from.column === move.from.column) === i)
         .map((move): Hint => ({kind: "move", from: move.from}));
-    const emptyColumn: Hint[] = moves.some(move => table.columns[move.to].length === 0) ? [{kind: "emptyColumn"}] : [];
+    // moving a run to an empty column is worth it whenever it uncovers a card, even one that seemed in place
+    const canUseEmptyColumn = table.columns.some(column => column.length === 0)
+        && table.columns.some(column => movableRunStart(column) > 0);
+    const emptyColumn: Hint[] = canUseEmptyColumn ? [{kind: "emptyColumn"}] : [];
     const hints = [...ontoCards, ...emptyColumn];
     if (hints.length > 0) return hints;
     return [canDealRow(table) ? {kind: "deal"} : {kind: "none"}];
