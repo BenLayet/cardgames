@@ -277,23 +277,27 @@
     "pouilleux": [
       {
         "title": "But",
-        "text": "Ne pas rester avec le valet de pique, le pouilleux. Seul contre l'ordinateur, ou de 2 à 6 joueurs sur le même appareil."
+        "text": "Le pouilleux, c'est le valet de pique. Celui qui le garde à la fin a perdu. Seul contre l'ordinateur, ou de 2 à 6 joueurs."
       },
       {
-        "title": "La donne",
-        "text": "Le valet de trèfle est retiré : le valet de pique reste sans paire. Les 51 autres cartes sont toutes distribuées, et chacun pose aussitôt ses paires : deux cartes de même valeur et de même couleur, comme le 7 de pique et le 7 de trèfle."
+        "title": "Les paires",
+        "text": "Une paire, ce sont deux cartes de même valeur, toutes les deux rouges ou toutes les deux noires. Par exemple deux 7 noirs (pique et trèfle), ou deux dames rouges (cœur et carreau). Tes paires sont posées toutes seules\u00a0: dans ta main, il ne reste que des cartes sans paire."
       },
       {
-        "title": "Un tour",
-        "text": "À ton tour, touche une carte cachée dans la main du joueur suivant pour la prendre. Si elle fait une paire avec une de tes cartes, la paire est posée. Puis c'est au joueur suivant."
+        "title": "Ton tour",
+        "text": "Touche une des cartes cachées du joueur suivant pour la prendre. Tu ne sais pas laquelle c'est\u00a0! Si elle fait une paire avec une de tes cartes, la paire est posée. Sinon, tu la gardes. Puis c'est au joueur suivant de piocher chez son voisin."
       },
       {
-        "title": "Fin",
-        "text": "Un joueur sans carte est sorti, il a gagné. Le dernier joueur avec des cartes garde le valet de pique : c'est le pouilleux."
+        "title": "Fin de la partie",
+        "text": "Tu n'as plus de cartes\u00a0? Tu es sorti, tu es sauvé. La partie s'arrête quand un seul joueur a encore une carte\u00a0: le valet de pique. C'est lui le pouilleux."
+      },
+      {
+        "title": "Pourquoi le valet de pique\u00a0?",
+        "text": "Avant la donne, le valet de trèfle est retiré du jeu. Le valet de pique n'a donc plus de paire\u00a0: il passe de main en main jusqu'à la fin."
       },
       {
         "title": "À plusieurs",
-        "text": "Entre deux tours, passe l'appareil au joueur suivant : il touche « Voir mes cartes » quand les autres ne regardent pas."
+        "text": "Vous jouez sur le même appareil. À la fin de ton tour, passe l'appareil au joueur suivant. Il touche «\u00a0Voir mes cartes\u00a0» quand les autres ne regardent pas."
       }
     ],
     "spider": [
