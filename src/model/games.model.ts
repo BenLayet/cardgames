@@ -3,7 +3,7 @@ import {MEMORY_CARD_COUNTS} from "./memory.model.ts";
 
 export type SeatKind = "human" | "computer";
 
-export const GAME_IDS = ["bataille", "memory", "batailleCorse", "spider", "crapette", "pouilleux"] as const;
+export const GAME_IDS = ["bataille", "memory", "huitAmericain", "batailleCorse", "spider", "crapette", "pouilleux"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 
 // What the home page and the setup screen need to know about a game
@@ -58,6 +58,7 @@ export const GAMES: readonly GameDefinition[] = [
         choices: [{id: "rounds", options: [0, 20, 50]}, {id: "jokers", options: [0, 2]}]},
     {id: "memory", minPlayers: 1, maxPlayers: 6, computerOpponents: false, soloOrHumans: true, cardsShared: true, available: true,
         cardCountOptions: [...MEMORY_CARD_COUNTS], suitCountOptions: [], cardCountHints: {16: "short", 52: "long"}},
+    {id: "huitAmericain", minPlayers: 2, maxPlayers: 6, computerOpponents: true, soloOrHumans: true, available: true, cardCountOptions: [], suitCountOptions: []},
     {id: "batailleCorse", minPlayers: 2, maxPlayers: 6, computerOpponents: true, available: false, cardCountOptions: [], suitCountOptions: []},
     {id: "spider", minPlayers: 1, maxPlayers: 1, computerOpponents: false, available: true,
         // the options of the Spider are those of its rules

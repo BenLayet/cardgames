@@ -4,6 +4,7 @@
   "games": {
     "bataille": "Bataille",
     "memory": "Memory",
+    "huitAmericain": "Huit américain",
     "batailleCorse": "Bataille corse",
     "spider": "Spider",
     "crapette": "Crapette",
@@ -18,6 +19,7 @@
   "gameDescriptions": {
     "bataille": "Le hasard décide, idéale avec un enfant",
     "memory": "Retrouve les paires, idéal avec les plus jeunes",
+    "huitAmericain": "Pose la bonne carte avant les autres",
     "batailleCorse": "Rapidité et réflexes",
     "spider": "Réussite à plusieurs niveaux",
     "crapette": "Réussite à deux",
@@ -247,6 +249,32 @@
         "text": "Au menu, choisis 16, 24, 36 ou 52 cartes : plus il y en a, plus la partie est longue. À la fin, « Rejouer cette donne » redistribue la même grille pour faire mieux."
       }
     ],
+    "huitAmericain": [
+      {
+        "title": "But",
+        "text": "Être le premier à poser toutes ses cartes. Seul contre l'ordinateur, ou de 2 à 6 joueurs sur le même appareil."
+      },
+      {
+        "title": "La donne",
+        "text": "52 cartes : 7 cartes chacun à deux, 5 à partir de trois. Une carte est retournée pour commencer la défausse, le reste forme la pioche."
+      },
+      {
+        "title": "Un tour",
+        "text": "Pose sur la défausse une carte de la même couleur ou de la même valeur que la carte du dessus. Les cartes que tu ne peux pas poser sont grisées."
+      },
+      {
+        "title": "Le huit",
+        "text": "Un 8 se pose sur n'importe quelle carte, et tu choisis la couleur que le joueur suivant doit suivre."
+      },
+      {
+        "title": "Piocher",
+        "text": "Sans carte à poser, touche la pioche pour prendre une carte. Si tu peux la poser, pose-la ou passe ; sinon, ton tour s'arrête. Quand la pioche est vide, la défausse est mélangée pour en refaire une."
+      },
+      {
+        "title": "À plusieurs",
+        "text": "Chacun joue à son tour sur le même appareil. Entre deux tours, passe l'appareil au joueur suivant : il touche « Voir mes cartes » quand les autres ne regardent pas."
+      }
+    ],
     "spider": [
       {
         "title": "But",
@@ -423,5 +451,28 @@
     "attempts_other": "Les {{pairs}} paires trouvées en {{count}} essais",
     "pairs_one": "{{count}} paire",
     "pairs_other": "{{count}} paires"
+  },
+  "eightsStatus": {
+    "handover": "Passe l'appareil à {{name}}",
+    "turnOf": "Au tour de {{name}}",
+    "handoverHint": "Les autres ne regardent pas\u00a0! Touche le bouton quand tu as l'appareil.",
+    "showHand": "Voir mes cartes",
+    "suitAsked": "Couleur demandée\u00a0: {{suit}}",
+    "computerPlays": "L'ordinateur joue…",
+    "computerDrew": "L'ordinateur a pioché",
+    "computer_draw": "L'ordinateur a pioché",
+    "computer_pass": "L'ordinateur a passé",
+    "play": "{{name}}\u00a0: pose une carte",
+    "play_you": "À toi\u00a0: pose une carte",
+    "playDrawn": "{{name}}\u00a0: pose la carte piochée, ou passe",
+    "playDrawn_you": "Pose la carte piochée, ou passe",
+    "draw": "{{name}}\u00a0: aucune carte à poser, pioche",
+    "draw_you": "Aucune carte à poser\u00a0: pioche",
+    "pass": "{{name}}\u00a0: plus rien à piocher, passe",
+    "pass_you": "Plus rien à piocher\u00a0: passe",
+    "drawAction_one": "Piocher, {{count}} carte",
+    "drawAction_other": "Piocher, {{count}} cartes",
+    "passAction": "Passer",
+    "chooseSuit": "Choisis la couleur à suivre"
   }
 }

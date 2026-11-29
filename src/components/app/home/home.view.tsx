@@ -9,6 +9,7 @@ import {AppBar} from "../../navigation/AppBar.tsx";
 const FANS: Record<GameId, (Card | null)[]> = {
     bataille: ["KH", "AS"],
     memory: ["7S", "7C"],
+    huitAmericain: ["8S", "8H"],
     batailleCorse: ["JD", "QC"],
     spider: [null, null, "QS"],
     crapette: ["9H", "8C"],
