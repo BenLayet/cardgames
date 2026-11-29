@@ -317,6 +317,21 @@ describe("hints", () => {
         expect(findHints(t)).toEqual([{kind: "emptyColumn"}]);
     });
 
+    it("suggests using an empty column when it uncovers a card, even under cards already in sequence (#240)", () => {
+        // the game reported: the stock is empty, every run lies on a card one rank higher
+        const t = table([
+            cards("_KS", "TD", "9S", "8S"), cards("_KS", "JH", "TC", "9C"), cards("KH"), cards("_KS", "5S", "4S", "3C", "2C", "AC"),
+            cards("6H", "5S", "4S", "3S", "2S", "AS"), cards(), cards("_KS", "2C", "AH"), cards("_KS", "2D", "AS"), cards("3H", "2D"),
+            cards("_KS", "5C", "4H", "3H", "2H", "AH"),
+        ]);
+        expect(findMoves(t)).toEqual([]);
+        expect(findHints(t)).toEqual([{kind: "emptyColumn"}]);
+    });
+
+    it("says nothing is left when an empty column would only take a whole column", () => {
+        expect(findHints(table([cards("KH"), cards(), cards("9S", "8S")]))).toEqual([{kind: "none"}]);
+    });
+
     it("suggests dealing a row when no move helps, and says when nothing is left", () => {
         const stock = cards(...Array.from({length: COLUMN_COUNT}, () => "_5C"));
         expect(findHints(table(Array.from({length: COLUMN_COUNT}, () => cards("KH")), stock))).toEqual([{kind: "deal"}]);
