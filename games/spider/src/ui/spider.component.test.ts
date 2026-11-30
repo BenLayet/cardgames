@@ -2,7 +2,7 @@ import {beforeEach, describe, expect, it} from "vitest";
 
 import {SpiderStore} from "./spider.component.store.ts";
 import {fakeAudioService, fakeClockService, fakeSettingsService, fakeStopwatchService} from "@cardgames/table-kit/test/fakes.ts";
-import {fakeSpiderProgressService, fakeSpiderRecordsService, fakeSpiderSaveService} from "../test/fakes.ts";
+import {fakeSpiderProgressService, fakeSpiderRecordsService, fakeSpiderSaveService, fakeSpiderSolutionService} from "../test/fakes.ts";
 
 
 let audioService: ReturnType<typeof fakeAudioService>;
@@ -16,7 +16,7 @@ beforeEach(() => {
         spiderSaveService: fakeSpiderSaveService(),
         spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(),
         clockService: fakeClockService(),
-        stopwatchService: fakeStopwatchService(),
+        stopwatchService: fakeStopwatchService(), spiderSolutionService: fakeSpiderSolutionService(),
     });
 });
 
@@ -50,7 +50,7 @@ describe("spider", () => {
 
     it("offers to resume a saved game, and resumes it", () => {
         const spiderSaveService = fakeSpiderSaveService();
-        const first = new SpiderStore({audioService, settingsService: fakeSettingsService(), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()});
+        const first = new SpiderStore({audioService, settingsService: fakeSettingsService(), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService(), spiderSolutionService: fakeSpiderSolutionService()});
         expect(first.canResume()).toBe(false);
         first.startGame();
         // a game is kept from its first move: a row dealt from the stock
@@ -58,7 +58,7 @@ describe("spider", () => {
         const dealt = first.game.values().columns;
 
         // the application is started again
-        const next = new SpiderStore({audioService, settingsService: fakeSettingsService(), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()});
+        const next = new SpiderStore({audioService, settingsService: fakeSettingsService(), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService(), spiderSolutionService: fakeSpiderSolutionService()});
         expect(next.canResume()).toBe(true);
         next.resume();
 
@@ -96,7 +96,7 @@ describe("spider", () => {
 
     it("shows the clock at first, and hides it when the menu says so, the choice being kept", () => {
         const settingsService = fakeSettingsService({suitCount: 1});
-        const services = {audioService, settingsService, spiderSaveService: fakeSpiderSaveService(), spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()};
+        const services = {audioService, settingsService, spiderSaveService: fakeSpiderSaveService(), spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService(), spiderSolutionService: fakeSpiderSolutionService()};
         const spider = new SpiderStore(services);
         expect(spider.showClock()).toBe(true);
 
@@ -108,7 +108,7 @@ describe("spider", () => {
 
     it("keeps one game for each number of suits, and resumes the one of the chosen number", () => {
         const spiderSaveService = fakeSpiderSaveService();
-        const spider = new SpiderStore({audioService, settingsService: fakeSettingsService({suitCount: 1}), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()});
+        const spider = new SpiderStore({audioService, settingsService: fakeSettingsService({suitCount: 1}), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService(), spiderSolutionService: fakeSpiderSolutionService()});
         spider.startGame();
         spider.game.stockClicked();
         spider.goHome();
@@ -131,7 +131,7 @@ describe("spider", () => {
 
     it("keeps one game for each number of cards, and deals the chosen number", () => {
         const spiderSaveService = fakeSpiderSaveService();
-        const spider = new SpiderStore({audioService, settingsService: fakeSettingsService({suitCount: 1}), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()});
+        const spider = new SpiderStore({audioService, settingsService: fakeSettingsService({suitCount: 1}), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService(), spiderSolutionService: fakeSpiderSolutionService()});
         spider.startGame();
         spider.game.stockClicked();
         spider.goHome();
@@ -150,7 +150,7 @@ describe("spider", () => {
 
     it("forgets only the won game of its number of suits", () => {
         const spiderSaveService = fakeSpiderSaveService();
-        const spider = new SpiderStore({audioService, settingsService: fakeSettingsService({suitCount: 1}), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService()});
+        const spider = new SpiderStore({audioService, settingsService: fakeSettingsService({suitCount: 1}), spiderSaveService, spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(), clockService: fakeClockService(), stopwatchService: fakeStopwatchService(), spiderSolutionService: fakeSpiderSolutionService()});
         spider.startGame();
         spider.game.stockClicked();
         spider.goHome();
@@ -171,7 +171,7 @@ describe("spider", () => {
         const spiderWith = (spiderRecordsService: ReturnType<typeof fakeSpiderRecordsService>, clockService = fakeClockService()) =>
             new SpiderStore({
                 audioService, settingsService: fakeSettingsService({suitCount: 4}), spiderSaveService: fakeSpiderSaveService(),
-                spiderRecordsService, spiderProgressService: fakeSpiderProgressService(), clockService, stopwatchService: fakeStopwatchService(),
+                spiderRecordsService, spiderProgressService: fakeSpiderProgressService(), clockService, stopwatchService: fakeStopwatchService(), spiderSolutionService: fakeSpiderSolutionService(),
             });
         const winRecorded = (spider: SpiderStore, moveCount: number, wonAt: number) =>
             spider.game.recordWin({...win(moveCount, wonAt), usedUndo: true, usedHint: true});
@@ -231,7 +231,7 @@ describe("spider", () => {
             new SpiderStore({
                 audioService, settingsService: fakeSettingsService({suitCount: 1}), spiderSaveService,
                 spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService, clockService: fakeClockService(TODAY),
-                stopwatchService: fakeStopwatchService(),
+                stopwatchService: fakeStopwatchService(), spiderSolutionService: fakeSpiderSolutionService(),
             });
 
         it("deals the daily challenge of the day, kept apart from the game to resume", () => {

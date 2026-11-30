@@ -1,3 +1,4 @@
+import type {SolutionStep} from "../../domain/spider-solver.ts";
 import type {SpiderWin} from "../../domain/spider-records.model.ts";
 import {type CardPosition, EMPTY_TABLE, type SavedPosition, type SpiderVariant, type Table} from "../../domain/spider.model.ts";
 
@@ -25,6 +26,13 @@ export const initialState = {
     // what helped the player, for the achievements: an undo (or a saved position taken back), a hint
     usedUndo: false,
     usedHint: false,
+    // the player gave up to see the solution, shown from the deal: the game is lost, it is no longer kept nor ranked
+    solution: null as null | {
+        // the steps that win the deal, null while they are searched for, and empty when none was found
+        steps: SolutionStep[] | null,
+        // the steps played so far
+        played: number,
+    },
 };
 
 export type State = typeof initialState;

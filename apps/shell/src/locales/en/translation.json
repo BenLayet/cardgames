@@ -97,6 +97,22 @@
     "measure": "Ranking",
     "best": "Your record: {{best}}"
   },
+  "solution": {
+    "button": "Solution",
+    "title": "See the solution?",
+    "explanation": "The solution of this deal is shown from the start, one step at a time: Next plays a move, Previous takes it back.",
+    "warning": "This game counts as lost: it can no longer be resumed and does not enter the records.",
+    "confirm": "See the solution",
+    "cancel": "Keep playing",
+    "searching": "Looking for the solution…",
+    "missing": "The solution could not be found.",
+    "step_one": "Step {{played}} of {{count}}",
+    "step_other": "Step {{played}} of {{count}}",
+    "previous": "Previous",
+    "next": "Next",
+    "solved": "Deal solved",
+    "yourTurn": "Now you know how to win it: your turn!"
+  },
   "positions": {
     "button": "Positions",
     "title": "Positions",
@@ -312,6 +328,10 @@
       {
         "title": "Positions",
         "text": "The bookmark keeps up to three positions, to come back to later. Going back to a position counts as a move, and cannot be undone. A new game clears them."
+      },
+      {
+        "title": "Solution",
+        "text": "The Solution button shows how to win this deal, from the start, move by move. The game then counts as lost: it does not enter the records."
       },
       {
         "title": "Records",

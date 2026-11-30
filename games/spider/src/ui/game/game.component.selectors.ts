@@ -35,7 +35,7 @@ export const selectors = {
         return hints[state.hintIndex % hints.length];
     },
     moveCount: (state: State) => state.moveCount,
-    canUndo: (state: State) => state.history.length > 0 && !state.gameEnded,
+    canUndo: (state: State) => state.history.length > 0 && !state.gameEnded && state.solution === null,
     hasGameEnded: (state: State) => state.gameEnded,
     positions: (state: State) => state.positions,
     // the saved position that saving one more would replace, null while there is room
@@ -64,4 +64,16 @@ export const selectors = {
     playedCount: (state: State) => state.history.length,
     // the time of the game is measured, unless it was started before the time was measured
     isTimed: (state: State) => state.elapsedMs !== null,
+    seed: (state: State) => state.seed,
+    // the solution can be shown when the deal is known, until the game ends
+    canShowSolution: (state: State) => state.seed !== null && !state.gameEnded && state.solution === null,
+    isShowingSolution: (state: State) => state.solution !== null,
+    isSearchingSolution: (state: State) => state.solution !== null && state.solution.steps === null,
+    isSolutionMissing: (state: State) => state.solution?.steps?.length === 0,
+    solutionStepCount: (state: State) => state.solution?.steps?.length ?? 0,
+    solutionPlayed: (state: State) => state.solution?.played ?? 0,
+    // the step that Next plays, null before the solution is found and after its last step
+    nextSolutionStep: (state: State) => state.solution?.steps?.[state.solution.played] ?? null,
+    canPlayNextStep: (state: State) => !state.gameEnded && (state.solution?.played ?? 0) < (state.solution?.steps?.length ?? 0),
+    canTakeBackStep: (state: State) => !state.gameEnded && (state.solution?.played ?? 0) > 0,
 } satisfies Selectors<State>;

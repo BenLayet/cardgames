@@ -6,4 +6,5 @@ export {Spider} from "./ui/spider.component.view.tsx";
 export {LocalStorageSpiderSaveAdapter} from "./save/spider-save.adapter.ts";
 export {LocalStorageSpiderRecordsAdapter} from "./save/spider-records.adapter.ts";
 export {LocalStorageSpiderProgressAdapter} from "./save/spider-progress.adapter.ts";
+export {WorkerSpiderSolutionAdapter} from "./solver/spider-solution.adapter.ts";
 export {StopwatchContext} from "./ui/game/stopwatch-context.ts";

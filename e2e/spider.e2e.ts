@@ -305,3 +305,31 @@ test("the clock shows from the first move, after the moves, and the menu hides i
     await page.getByRole("button", {name: "Réglages"}).click();
     await expect(page.getByRole("switch", {name: "Afficher le chrono"})).toHaveCount(0);
 });
+
+test("the solution, once the player gives up, is played from the deal step by step, and the game can no longer be resumed", async ({page}) => {
+    await page.addInitScript(() => {
+        localStorage.setItem("cardgames.settings", JSON.stringify({schemaVersion: 4, language: "fr"}));
+    });
+    await page.goto("/");
+    await page.getByText("Spider").first().click();
+    await page.getByRole("button", {name: "Commencer"}).click();
+    await page.locator(".spider-stock").click();
+    const status = page.getByRole("status");
+    await expect(status).toHaveText(/^1 coup/);
+
+    await page.getByRole("button", {name: "Solution"}).click();
+    await page.getByRole("dialog").getByRole("button", {name: "Voir la solution"}).click();
+    // the solver runs in a worker, the screen stays usable meanwhile
+    await expect(status).toHaveText(/^Étape 0 sur \d+$/, {timeout: 20000});
+    await expect(page.getByRole("button", {name: "Indice"})).toHaveCount(0);
+    await expect(page.getByRole("button", {name: "Précédent"})).toBeDisabled();
+
+    await page.getByRole("button", {name: "Suivant"}).click();
+    await expect(status).toHaveText(/^Étape 1 sur \d+$/);
+    await page.getByRole("button", {name: "Précédent"}).click();
+    await expect(status).toHaveText(/^Étape 0 sur \d+$/);
+
+    await page.getByRole("button", {name: "Retour"}).click();
+    await expect(page.getByRole("button", {name: "Commencer"})).toBeVisible();
+    await expect(page.getByRole("button", {name: "Reprendre"})).toHaveCount(0);
+});

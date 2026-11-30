@@ -6,7 +6,7 @@ import {fakeBattleSaveService} from "@cardgames/battle/test/fakes.ts";
 import {fakeMemorySaveService} from "@cardgames/memory/test/fakes.ts";
 import {fakeEightsSaveService} from "@cardgames/eights/test/fakes.ts";
 import {fakePouilleuxSaveService} from "@cardgames/pouilleux/test/fakes.ts";
-import {fakeSpiderSaveService, fakeSpiderRecordsService, fakeSpiderProgressService} from "@cardgames/spider/test/fakes.ts";
+import {fakeSpiderSaveService, fakeSpiderRecordsService, fakeSpiderProgressService, fakeSpiderSolutionService} from "@cardgames/spider/test/fakes.ts";
 // new-game:imports (pnpm new-game adds the new games above this line)
 import {TimeoutSchedulerAdapter} from "@cardgames/table-kit/adapters/scheduler.adapter.ts";
 
@@ -22,7 +22,7 @@ beforeEach(() => {
         spiderSaveService: fakeSpiderSaveService(),
         spiderRecordsService: fakeSpiderRecordsService(), spiderProgressService: fakeSpiderProgressService(),
         clockService: fakeClockService(),
-        stopwatchService: fakeStopwatchService(),
+        stopwatchService: fakeStopwatchService(), spiderSolutionService: fakeSpiderSolutionService(),
         battleSaveService: fakeBattleSaveService(),
         memorySaveService: fakeMemorySaveService(),
         eightsSaveService: fakeEightsSaveService(),
