@@ -97,6 +97,22 @@
     "measure": "Classement",
     "best": "Ton record\u00a0: {{best}}"
   },
+  "solution": {
+    "button": "Solution",
+    "title": "Voir la solution\u00a0?",
+    "explanation": "La solution de cette donne est montrée depuis le début, pas à pas\u00a0: Suivant joue un coup, Précédent le reprend.",
+    "warning": "Cette partie compte comme perdue\u00a0: tu ne pourras plus la reprendre et elle n'entre pas dans les records.",
+    "confirm": "Voir la solution",
+    "cancel": "Continuer à jouer",
+    "searching": "Recherche de la solution…",
+    "missing": "La solution n'a pas pu être trouvée.",
+    "step_one": "Étape {{played}} sur {{count}}",
+    "step_other": "Étape {{played}} sur {{count}}",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "solved": "Donne résolue",
+    "yourTurn": "Tu sais maintenant comment la gagner\u00a0: à toi de jouer\u00a0!"
+  },
   "positions": {
     "button": "Positions",
     "title": "Positions",
@@ -312,6 +328,10 @@
       {
         "title": "Positions",
         "text": "Le marque-page garde jusqu'à trois positions, pour y revenir plus tard. Revenir à une position compte comme un coup, et ne s'annule pas. Une nouvelle partie les efface."
+      },
+      {
+        "title": "Solution",
+        "text": "Le bouton Solution montre comment gagner cette donne, depuis le début, coup par coup. La partie compte alors comme perdue\u00a0: elle n'entre pas dans les records."
       },
       {
         "title": "Records",

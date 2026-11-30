@@ -6,6 +6,9 @@ import type {SpiderRecordsService} from "../domain/spider-records.service.ts";
 import type {SpiderWin} from "../domain/spider-records.model.ts";
 import {NO_PROGRESS, type SpiderProgress} from "../domain/spider-progress.model.ts";
 import type {SpiderProgressService} from "../domain/spider-progress.service.ts";
+import type {SpiderSolutionService} from "../domain/spider-solution.service.ts";
+import {findSolution} from "../domain/spider-solver.ts";
+import {dealSeededTable} from "../domain/spider.model.ts";
 
 export const fakeSpiderSaveService = () =>
     fakeVariantSaveService<SpiderVariant, SavedSpiderGame>(({cardCount, suitCount, daily}) => `${cardCount}.${suitCount}.${daily ?? ""}`, false) satisfies SpiderSaveService;
@@ -30,4 +33,22 @@ export const fakeSpiderProgressService = (initial: SpiderProgress = NO_PROGRESS)
             progress = structuredClone(kept);
         }),
     } satisfies SpiderProgressService;
+};
+
+// Finds the solution of a deal in the test itself, and answers it once the test calls answer();
+// a deal of 26 cards is solved in a few hundredths of a second
+export const fakeSpiderSolutionService = () => {
+    let pending: (() => void)[] = [];
+    return {
+        solve: vi.fn((variant: SpiderVariant, seed: number) => new Promise<ReturnType<typeof findSolution>>(resolve => {
+            pending.push(() => resolve(findSolution(dealSeededTable(variant, seed))));
+        })),
+        // answers the searches asked so far, and waits for their answers to be taken
+        answer: async () => {
+            const asked = pending;
+            pending = [];
+            asked.forEach(answer => answer());
+            await Promise.resolve();
+        },
+    } satisfies SpiderSolutionService & { answer: () => Promise<void> };
 };

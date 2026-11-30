@@ -1,7 +1,7 @@
 import {useTranslation} from "react-i18next";
 import {type CSSProperties, type KeyboardEvent, type ReactNode, useEffect, useEffectEvent, useRef, useState} from "react";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faBookmark, faLightbulb, faRotateLeft} from "@fortawesome/free-solid-svg-icons";
+import {faBackwardStep, faBookmark, faForwardStep, faLightbulb, faRoute, faRotateLeft} from "@fortawesome/free-solid-svg-icons";
 
 import type {SpiderGameStore} from "./game.component.store.ts";
 import {selectors} from "./game.component.selectors.ts";
@@ -22,6 +22,7 @@ import {useCardPointer} from "./useCardPointer.ts";
 import {usePressRepeat} from "@cardgames/table-kit/hooks/usePressRepeat.ts";
 import {SpiderPositions} from "./SpiderPositions.tsx";
 import {SpiderClock} from "./SpiderClock.tsx";
+import {SpiderSolutionConfirm} from "./SpiderSolutionConfirm.tsx";
 
 // columns always have room for this many card heights, even on a short screen
 const MIN_COLUMN_ROOM = 2;
@@ -34,8 +35,9 @@ const bottomLimit = (columns: DOMRect, below: (Element | null)[]) => Math.min(wi
     return rect && rect.height > 0 && rect.left < columns.right && rect.right > columns.left ? rect.top : window.innerHeight;
 }));
 
-// holding Undo undoes four moves a second
+// holding Undo undoes four moves a second, holding Next or Previous of the solution plays four steps a second
 const UNDO_REPEAT_MS = 250;
+const SOLUTION_REPEAT_MS = 250;
 
 // the sparks of a completed sequence, as for the winner of a Bataille round: how many, and how fast in part of the card width
 // per frame; from the sequence whole in its column, then from its place when it lands there
@@ -58,6 +60,14 @@ export const Game = ({store, onBack, onPlayAgain, onMenu, barActions, victory, s
     const {t} = useTranslation();
     const undoPress = usePressRepeat(() => store.undo(), v.canUndo, UNDO_REPEAT_MS);
     const [arePositionsOpen, setPositionsOpen] = useState(false);
+    const [isSolutionAsked, setSolutionAsked] = useState(false);
+    const nextPress = usePressRepeat(() => store.nextSolutionStep(), v.canPlayNextStep, SOLUTION_REPEAT_MS);
+    const previousPress = usePressRepeat(() => store.previousSolutionStep(), v.canTakeBackStep, SOLUTION_REPEAT_MS);
+    // while the solution is shown, its next step is pointed at: the cards that move and where they go, or the stock
+    const nextMove = v.nextSolutionStep?.kind === "move" ? v.nextSolutionStep.move : null;
+    const selected = v.isShowingSolution ? nextMove?.from ?? null : v.selected;
+    const destinations = v.isShowingSolution ? (nextMove === null ? [] : [nextMove.to]) : v.destinations;
+    const isStockPointed = v.isShowingSolution ? v.nextSolutionStep?.kind === "deal" : v.hint?.kind === "deal";
     const pointer = useCardPointer(v.movableRunStarts, outcome => {
         if (outcome.kind === "cardClicked") store.cardClicked(outcome.position);
         if (outcome.kind === "columnClicked") store.columnClicked(outcome.column);
@@ -152,7 +162,7 @@ export const Game = ({store, onBack, onPlayAgain, onMenu, barActions, victory, s
     })(event);
 
     const isSelected = (column: number, index: number) =>
-        v.selected !== null && v.selected.column === column && index >= v.selected.index;
+        selected !== null && selected.column === column && index >= selected.index;
 
     return <div ref={tableRef} className="spider-table vstack gap-3" style={{"--spider-columns": v.columns.length} as CSSProperties}>
         <AppBar title={t("games.spider")} level={2} onBack={onBack} rulesOf="spider" actions={barActions}/>
@@ -162,8 +172,8 @@ export const Game = ({store, onBack, onPlayAgain, onMenu, barActions, victory, s
                     {v.completed[i] && <div className="spider-card"><Face card={`K${v.completed[i]}`}/></div>}
                 </div>)}
             </div>
-                <button ref={stockRef} className={`spider-stock ${v.isDealBlocked ? "spider-stock--blocked" : ""} ${v.hint?.kind === "deal" ? "spider-hint" : ""}`}
-                        disabled={!v.canDealRow}
+                <button ref={stockRef} className={`spider-stock ${v.isDealBlocked ? "spider-stock--blocked" : ""} ${isStockPointed ? "spider-hint" : ""}`}
+                        disabled={!v.canDealRow || v.isShowingSolution}
                         title={v.isDealBlocked ? t("dealBlocked") : t("dealRow", {count: v.stockRowCount})}
                         aria-label={v.isDealBlocked ? t("dealBlocked") : t("dealRow", {count: v.stockRowCount})}
                         onClick={() => store.stockClicked()}>
@@ -174,15 +184,15 @@ export const Game = ({store, onBack, onPlayAgain, onMenu, barActions, victory, s
                 </button>
         </div>
         <div ref={columnsRef} className="spider-columns"
-             {...pointer.handlers} onKeyDown={onKeyDown}>
+             {...(v.isShowingSolution ? {} : pointer.handlers)} onKeyDown={onKeyDown}>
             {v.columns.map((column, columnIndex) => {
                 const offsets = cardOffsets(column, measured?.room ?? MIN_COLUMN_ROOM, compact, measured?.cardHeight);
                 const columnClasses = [
                     "spider-column",
-                    v.destinations.includes(columnIndex) ? "spider-column--destination" : "",
+                    destinations.includes(columnIndex) ? "spider-column--destination" : "",
                 ].join(" ");
                 // an empty column where the raised cards can go takes the focus, a column with cards is reached by its cards
-                const isFocusableColumn = column.length === 0 && v.destinations.includes(columnIndex);
+                const isFocusableColumn = !v.isShowingSolution && column.length === 0 && v.destinations.includes(columnIndex);
                 return <div key={columnIndex} data-column={columnIndex} className={columnClasses}
                             style={{"--column-height": offsets[offsets.length - 1] ?? 0} as CSSProperties}
                             {...(isFocusableColumn ? {
@@ -191,13 +201,13 @@ export const Game = ({store, onBack, onPlayAgain, onMenu, barActions, victory, s
                             } : {})}>
                     {column.map((card, index) => {
                         const dragged = pointer.isDragged(columnIndex, index);
-                        const isMovable = index >= v.movableRunStarts[columnIndex];
+                        const isMovable = !v.isShowingSolution && index >= v.movableRunStarts[columnIndex];
                         const classes = [
                             "spider-card",
                             isMovable ? "spider-card--movable" : "",
-                            card.faceUp && index < v.movableRunStarts[columnIndex] ? "spider-card--stuck" : "",
+                            card.faceUp && !v.isShowingSolution && index < v.movableRunStarts[columnIndex] ? "spider-card--stuck" : "",
                             isSelected(columnIndex, index) ? "spider-card--selected" : "",
-                            v.selected?.column === columnIndex && v.selected.index === index ? "spider-card--selected-first" : "",
+                            selected?.column === columnIndex && selected.index === index ? "spider-card--selected-first" : "",
                             dragged ? "spider-card--dragged" : "",
                         ].join(" ");
                         return <div key={card.id} data-index={index} data-card-id={card.id} data-rank={spiderRank(card.card)} className={classes}
@@ -219,13 +229,34 @@ export const Game = ({store, onBack, onPlayAgain, onMenu, barActions, victory, s
         </div>
         {/* over the whole screen, so that its points are those of the screen; over the cards flying to their place */}
         <div className="spider-sparks"><Sparks ref={sparks}/></div>
-        {isVictoryShown && <EndMessage onPlayAgain={() => onPlayAgain()} onMenu={() => onMenu()}
+        {isVictoryShown && v.isShowingSolution && <EndMessage onPlayAgain={() => onPlayAgain()} onMenu={() => onMenu()}
+                                                              onReplay={v.canReplay ? () => store.replay() : undefined}>
+            <h2>{t("solution.solved")}</h2>
+            <p className="fs-5">{t("solution.yourTurn")}</p>
+        </EndMessage>}
+        {isVictoryShown && !v.isShowingSolution && <EndMessage onPlayAgain={() => onPlayAgain()} onMenu={() => onMenu()}
                                        onReplay={v.canReplay ? () => store.replay() : undefined}>
             <Fireworks/>
             <h2>{t("victory")}</h2>
             {victory ?? <p className="fs-4">{t("moves", {count: v.moveCount})}</p>}
         </EndMessage>}
-        <TableActions statusRef={statusRef} actionsRef={actionsRef} status={<>
+        {v.isShowingSolution ? <TableActions statusRef={statusRef} actionsRef={actionsRef} status={<>
+            {v.isSearchingSolution && <span className="fst-italic">{t("solution.searching")}</span>}
+            {v.isSolutionMissing && <span className="fst-italic">{t("solution.missing")}</span>}
+            {v.solutionStepCount > 0 && <span className="text-nowrap">
+                {t("solution.step", {played: v.solutionPlayed, count: v.solutionStepCount})}
+            </span>}
+        </>}>
+            {/* Next, the most used, in the corner (CLAUDE.md §5) */}
+            <button className="btn table-action table-action--repeat" disabled={!v.canTakeBackStep} {...previousPress}>
+                <FontAwesomeIcon icon={faBackwardStep}/>
+                <span>{t("solution.previous")}</span>
+            </button>
+            <button className="btn table-action table-action--repeat" disabled={!v.canPlayNextStep} {...nextPress}>
+                <FontAwesomeIcon icon={faForwardStep}/>
+                <span>{t("solution.next")}</span>
+            </button>
+        </TableActions> : <TableActions statusRef={statusRef} actionsRef={actionsRef} status={<>
             {/* the hint names no destination: every possible one is shown, the solver cannot tell the best one for sure */}
             {v.hint?.kind === "move" && <span>{t("hintMove")}</span>}
             {v.selected !== null && v.hint?.kind !== "move" && <span>{t("chooseDestination")}</span>}
@@ -239,6 +270,11 @@ export const Game = ({store, onBack, onPlayAgain, onMenu, barActions, victory, s
                 </span>}
         </>}>
             {/* from the least used to the most used, Undo in the corner (CLAUDE.md §5) */}
+            {v.seed !== null && <button className="btn table-action" disabled={!v.canShowSolution} aria-haspopup="dialog"
+                                        onClick={() => setSolutionAsked(true)}>
+                <FontAwesomeIcon icon={faRoute}/>
+                <span>{t("solution.button")}</span>
+            </button>}
             <button className="btn table-action" disabled={v.hasGameEnded} aria-haspopup="dialog"
                     onClick={() => setPositionsOpen(true)}>
                 <FontAwesomeIcon icon={faBookmark}/>
@@ -253,7 +289,11 @@ export const Game = ({store, onBack, onPlayAgain, onMenu, barActions, victory, s
                 <FontAwesomeIcon icon={faRotateLeft}/>
                 <span>{t("undo")}</span>
             </button>
-        </TableActions>
+        </TableActions>}
+        {isSolutionAsked && <SpiderSolutionConfirm onConfirm={() => {
+            setSolutionAsked(false);
+            store.showSolution();
+        }} onClose={() => setSolutionAsked(false)}/>}
         {arePositionsOpen && <SpiderPositions positions={v.positions} replaced={v.replacedPosition}
                                               onSave={() => store.savePosition(Date.now())}
                                               onRestore={index => {

@@ -2,7 +2,7 @@ import {AudioAdapter} from "./adapters/audio.adapter.ts";
 import {LocalStorageSettingsAdapter} from "./adapters/settings.adapter.ts";
 import {TimeoutSchedulerAdapter} from "@cardgames/table-kit/adapters/scheduler.adapter.ts";
 import {I18nextLanguageAdapter} from "./adapters/language.adapter.ts";
-import {LocalStorageSpiderProgressAdapter, LocalStorageSpiderRecordsAdapter, LocalStorageSpiderSaveAdapter} from "@cardgames/spider";
+import {LocalStorageSpiderProgressAdapter, LocalStorageSpiderRecordsAdapter, LocalStorageSpiderSaveAdapter, WorkerSpiderSolutionAdapter} from "@cardgames/spider";
 import {BrowserClockAdapter} from "@cardgames/table-kit/adapters/clock.adapter.ts";
 import {PageStopwatchAdapter} from "@cardgames/table-kit/adapters/stopwatch.adapter.ts";
 import {LocalStorageBattleSaveAdapter} from "@cardgames/battle";
@@ -27,6 +27,7 @@ const pouilleuxSaveService = new LocalStoragePouilleuxSaveAdapter();
 // new-game:services (pnpm new-game adds the new games above this line)
 const spiderRecordsService = new LocalStorageSpiderRecordsAdapter();
 const spiderProgressService = new LocalStorageSpiderProgressAdapter();
+const spiderSolutionService = new WorkerSpiderSolutionAdapter();
 const clockService = new BrowserClockAdapter();
 const stopwatchService = new PageStopwatchAdapter();
 // the views of the application ask it directly, outside the state of the games
@@ -51,6 +52,7 @@ export const configuration = {
     // new-game:configuration (pnpm new-game adds the new games above this line)
     spiderRecordsService,
     spiderProgressService,
+    spiderSolutionService,
     clockService,
     stopwatchService,
 }

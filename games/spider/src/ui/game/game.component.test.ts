@@ -1,10 +1,12 @@
-import {beforeEach, describe, expect, it} from "vitest";
+import {beforeEach, describe, expect, it, vi} from "vitest";
 
 import {SpiderGameStore} from "./game.component.store.ts";
 import type {Card} from "@cardgames/game-api/deck.model.ts";
 import type {SpiderCard, Table} from "../../domain/spider.model.ts";
 import {fakeAudioService, fakeClockService, fakeStopwatchService} from "@cardgames/table-kit/test/fakes.ts";
-import {fakeSpiderSaveService} from "../../test/fakes.ts";
+import {fakeSpiderSaveService, fakeSpiderSolutionService} from "../../test/fakes.ts";
+import {dealSeededTable} from "../../domain/spider.model.ts";
+import {SOLVABLE_DEAL_SEEDS} from "../../domain/spider-deals.ts";
 
 // the columns of the game with 104 cards
 const COLUMN_COUNT = 10;
@@ -15,14 +17,16 @@ let audioService: ReturnType<typeof fakeAudioService>;
 let spiderSaveService: ReturnType<typeof fakeSpiderSaveService>;
 const clockService = fakeClockService();
 let stopwatchService: ReturnType<typeof fakeStopwatchService>;
+let spiderSolutionService: ReturnType<typeof fakeSpiderSolutionService>;
 let store: SpiderGameStore;
-const listener = {gameSaved: () => undefined, gameEnded: () => undefined, winRecorded: () => undefined};
+const listener = {gameSaved: vi.fn(), gameEnded: vi.fn(), winRecorded: vi.fn()};
 
 beforeEach(() => {
     audioService = fakeAudioService();
     spiderSaveService = fakeSpiderSaveService();
     stopwatchService = fakeStopwatchService();
-    store = new SpiderGameStore({audioService, spiderSaveService, clockService, stopwatchService}, listener);
+    spiderSolutionService = fakeSpiderSolutionService();
+    store = new SpiderGameStore({audioService, spiderSaveService, clockService, stopwatchService, spiderSolutionService}, listener);
 });
 
 const values = () => store.values();
@@ -291,7 +295,7 @@ describe("spider game", () => {
     it("resumes the saved game, undo included", () => {
         deal([cards("_4D", "8S"), cards("9H")]);
         store.cardsDropped({from: {column: 0, index: 1}, to: 1});
-        const resumed = new SpiderGameStore({audioService, spiderSaveService, clockService, stopwatchService}, listener);
+        const resumed = new SpiderGameStore({audioService, spiderSaveService, clockService, stopwatchService, spiderSolutionService}, listener);
 
         resumed.restore({suitCount: 1, cardCount: 104});
 
@@ -345,7 +349,7 @@ describe("spider game", () => {
     it("keeps the saved positions with the game, and drops them for a new game", () => {
         deal([cards("_4D", "8S"), cards("9H")]);
         store.savePosition(1);
-        const resumed = new SpiderGameStore({audioService, spiderSaveService, clockService, stopwatchService}, listener);
+        const resumed = new SpiderGameStore({audioService, spiderSaveService, clockService, stopwatchService, spiderSolutionService}, listener);
 
         resumed.restore(ONE_SUIT);
         expect(resumed.values().positions).toHaveLength(1);
@@ -493,5 +497,98 @@ describe("spider game", () => {
 
             expect(values().savedGame.usedUndo).toBe(true);
         });
+    });
+});
+
+describe("spider solution", () => {
+    // a short deal, that the solver wins in a few hundredths of a second
+    const SHORT = {cardCount: 26, suitCount: 1};
+    const seed = (SOLVABLE_DEAL_SEEDS[26]?.[1] ?? [])[0];
+    // the deal, then a first move: a row dealt from the stock, so that the game is kept
+    const startGame = () => {
+        store.deal({...SHORT, seed});
+        store.stockClicked();
+    };
+
+    beforeEach(() => {
+        listener.gameEnded.mockClear();
+        listener.winRecorded.mockClear();
+    });
+
+    it("gives up the game: it is no longer kept, its time stops, and the cards go back to the deal", () => {
+        startGame();
+        expect(spiderSaveService.load(SHORT)).not.toBeNull();
+
+        store.showSolution();
+
+        expect(spiderSaveService.load(SHORT)).toBeNull();
+        expect(listener.gameEnded).toHaveBeenCalled();
+        expect(stopwatchService.pause).toHaveBeenCalled();
+        expect(values().table).toEqual(dealSeededTable(SHORT, seed));
+        expect(values().isSearchingSolution).toBe(true);
+        expect(values().canUndo).toBe(false);
+        expect(values().canShowSolution).toBe(false);
+    });
+
+    it("plays the solution step by step, back and forth, until the deal is won, without recording a win", async () => {
+        startGame();
+        store.showSolution();
+        await spiderSolutionService.answer();
+        const count = values().solutionStepCount;
+        expect(count).toBeGreaterThan(0);
+        expect(values().canTakeBackStep).toBe(false);
+
+        store.nextSolutionStep();
+        const afterFirst = values().table;
+        store.nextSolutionStep();
+        store.previousSolutionStep();
+        expect(values().solutionPlayed).toBe(1);
+        expect(values().table).toEqual(afterFirst);
+
+        for (let i = 1; i < count; i++) store.nextSolutionStep();
+
+        expect(values().isWon).toBe(true);
+        expect(values().hasGameEnded).toBe(true);
+        expect(values().canPlayNextStep).toBe(false);
+        expect(listener.winRecorded).not.toHaveBeenCalled();
+        expect(values().win).toBeNull();
+        expect(spiderSaveService.load(SHORT)).toBeNull();
+        store.victoryShown();
+        expect(audioService.playApplause).not.toHaveBeenCalled();
+    });
+
+    it("ignores the moves of the player while the solution is shown", async () => {
+        startGame();
+        store.showSolution();
+        await spiderSolutionService.answer();
+        const table = values().table;
+
+        store.stockClicked();
+        store.hint();
+        store.undo();
+        store.savePosition(1);
+
+        expect(values().table).toBe(table);
+        expect(values().hint).toBeNull();
+        expect(values().positions).toEqual([]);
+    });
+
+    it("ignores the solution found for a game left since", async () => {
+        startGame();
+        store.showSolution();
+        store.deal(SHORT);
+        await spiderSolutionService.answer();
+
+        expect(values().isShowingSolution).toBe(false);
+        expect(values().canShowSolution).toBe(true);
+    });
+
+    it("offers no solution for a game whose deal is not known", () => {
+        deal([cards("_4D", "8S"), cards("9H")]);
+
+        store.showSolution();
+
+        expect(values().canShowSolution).toBe(false);
+        expect(values().isShowingSolution).toBe(false);
     });
 });

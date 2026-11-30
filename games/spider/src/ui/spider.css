@@ -411,3 +411,11 @@
     color: var(--app-muted);
     font-variant-numeric: tabular-nums;
 }
+
+/* ---- the solution, once the player gives up ---- */
+
+.spider-solution-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--app-space-2);
+}

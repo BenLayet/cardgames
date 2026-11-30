@@ -14,7 +14,8 @@ import {
 } from "./spider.model.ts";
 
 // A Spider solver that sees every card, the face down ones and the stock too.
-// It is used offline to find the deals that can be won (see scripts/find-solvable-spider-deals.ts).
+// It is used offline to find the deals that can be won (see scripts/find-solvable-spider-deals.ts),
+// and in the game to show the solution of a deal from its start, which it then finds again (src/solver/).
 // It does not find a solution for every deal that has one, but every solution it finds is checked with replaySolution.
 
 export type SolutionStep = { kind: "move", move: Move } | { kind: "deal" };
@@ -254,12 +255,16 @@ export const solveTable = (table: Table, budget: SolverBudget = DEFAULT_BUDGET):
     }
 };
 
+// Plays one step of a solution with the rules of the game; the completed sequences are left to collect, as in the game
+export const playSolutionStep = (table: Table, step: SolutionStep): Table =>
+    step.kind === "deal" ? dealRow(table) : moveCards(table, step.move.from, step.move.to);
+
 // Plays the steps with the rules of the game, collecting the completed sequences as the game does: true when they win
 export const replaySolution = (table: Table, steps: SolutionStep[]): boolean => {
     try {
         let current = table;
         for (const step of steps) {
-            current = step.kind === "deal" ? dealRow(current) : moveCards(current, step.move.from, step.move.to);
+            current = playSolutionStep(current, step);
             while (hasCompletedSequence(current)) current = collectCompletedSequences(current);
         }
         return isWon(current);
