@@ -13,7 +13,7 @@ import {Sparks, type SparksHandle} from "@cardgames/table-kit/sparks/Sparks.tsx"
 import type {CardPlacement} from "@cardgames/game-api/deck.model.ts";
 import type {BattleStackLocation} from "../../domain/game.component.state.ts";
 import {Fireworks} from "@cardgames/table-kit/fireworks/Fireworks.tsx";
-import {Tomatoes} from "@cardgames/table-kit/tomatoes/Tomatoes.tsx";
+import {CryingFace} from "@cardgames/table-kit/crying-face/CryingFace.tsx";
 import {EndMessage} from "@cardgames/table-kit/end-message/EndMessage.tsx";
 import {TableActions} from "@cardgames/table-kit/navigation/TableActions.tsx";
 import {isCompactWidth} from "@cardgames/cards/card-size.ts";
@@ -260,8 +260,8 @@ const Table = ({store, onPlayAgain, onMenu}: GameProps) => {
                 <h2>{t("battleEnd.youWon")}</h2>
             </>}
             {v.isSolo && v.gameWinner === 1 && <>
+                <CryingFace/>
                 <h2>{t("battleEnd.computerWon")}</h2>
-                <Tomatoes/>
             </>}
             {!v.isSolo && v.gameWinner !== null && <>
                 <Fireworks/>

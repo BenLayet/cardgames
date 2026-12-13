@@ -56,7 +56,7 @@ packages/
                       audio, scheduler, settings, clock, stopwatch, language; pure TypeScript, no dependency
   cards/              card views and their animation, card faces (src/assets/cards/), scripts/french-card-faces.ts
   table-kit/          what every game table shares: setup screen, top bar, table actions, end message,
-                      fireworks, tomatoes, sparks, modal, the Store class (src/state/store.ts), the screen
+                      fireworks, crying face, sparks, modal, the Store class (src/state/store.ts), the screen
                       of a game (game-screen.store.ts), the table of hands (hand-table/), the saves in
                       localStorage, the test fakes
 games/
