@@ -6,7 +6,7 @@ What every game table shares.
 - `game-screen.store.ts`: `GameScreenStore`, the screen of a game: its setup screen, then the game, Resume and Play again.
 - `setup/`: the setup screen of every game, from its `GameDefinition`.
 - `navigation/`: `AppBar` (the top bar), `TableActions` (status line and actions), `RulesModal`.
-- `end-message/`, `fireworks/`, `tomatoes/`, `sparks/`, `modal/`.
+- `end-message/`, `fireworks/`, `crying-face/`, `sparks/`, `modal/`.
 - `hand-table/`: the table of hands of Huit américain and Pouilleux (layout and CSS).
 - `adapters/`: `LocalStorageVariantStore` (one save per kind of game), migrations, scheduler, clock and stopwatch.
 - `hooks/`: `useMeasure`, `usePressRepeat`.

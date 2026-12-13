@@ -13,7 +13,7 @@ import {AnimatedCardView, type LayoutState} from "@cardgames/cards/AnimatedCardV
 import {isCompactWidth} from "@cardgames/cards/card-size.ts";
 import {useCardName} from "@cardgames/cards/useCardName.ts";
 import {Fireworks} from "@cardgames/table-kit/fireworks/Fireworks.tsx";
-import {Tomatoes} from "@cardgames/table-kit/tomatoes/Tomatoes.tsx";
+import {CryingFace} from "@cardgames/table-kit/crying-face/CryingFace.tsx";
 import {EndMessage} from "@cardgames/table-kit/end-message/EndMessage.tsx";
 import {TableActions} from "@cardgames/table-kit/navigation/TableActions.tsx";
 import {type Card, type CardPlacement, SUITS, type Suit} from "@cardgames/game-api/deck.model.ts";
@@ -189,8 +189,8 @@ const Table = ({store, onPlayAgain, onMenu}: GameProps) => {
         {v.hasGameEnded && v.winner !== null && <EndMessage onPlayAgain={() => onPlayAgain()} onMenu={() => onMenu()}>
             {v.isSolo && v.winner === COMPUTER_SEAT
                 ? <>
+                    <CryingFace/>
                     <h2>{t("battleEnd.computerWon")}</h2>
-                    <Tomatoes/>
                 </>
                 : <>
                     <Fireworks/>

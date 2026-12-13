@@ -146,7 +146,7 @@ These do not depend on the card positions. They play when their element is rende
 | Animation                  | Files                                                           | Shown when                         |
 |----------------------------|-----------------------------------------------------------------|------------------------------------|
 | Battle message pop / pulse | `games/battle/src/ui/battle-message.css`                       | `battleCount > 0`                  |
-| Tomatoes thrown            | `packages/table-kit/src/tomatoes/Tomatoes.tsx`, `packages/table-kit/src/styles/tomatoes.css` | the computer wins the game |
+| Crying face, tears falling | `packages/table-kit/src/crying-face/CryingFace.tsx`, `packages/table-kit/src/styles/crying-face.css` | the computer wins the game |
 | Fireworks (SVG `<animate>`) | `packages/table-kit/src/fireworks/Fireworks.tsx`                       | a human wins the game              |
 | Settings menu opening      | `apps/shell/src/style/components/settings-menu.css`                        | the settings menu opens            |
 

@@ -27,13 +27,13 @@
     text-shadow: 0 0 20px rgba(0, 0, 0, 0.8), 0 0 40px rgba(242, 212, 138, 0.5), 4px 4px 8px rgba(0, 0, 0, 0.5);
 }
 
-/* the title, texts and buttons are drawn over the fireworks and tomatoes, which stay behind them */
+/* the title, texts and buttons are drawn over the fireworks, which stay behind them */
 .end-message-overlay > * {
     position: relative;
     z-index: var(--z-end-content);
 }
 
-.end-message-overlay > :is(.fireworks, .tomatoes) {
+.end-message-overlay > .fireworks {
     position: absolute;
     z-index: var(--z-end-effects);
 }

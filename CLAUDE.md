@@ -57,7 +57,7 @@ Each game is a package of the workspace, `games/<game>/`: `src/domain/` for its 
 
 - Every z-index comes from the scale of `apps/shell/src/style/variables/layers.css` (`var(--z-…)`); never write a number. A new layer is added there, at its place, with a comment saying what it holds.
 - The table isolates its content (`isolation: isolate`), so that the status line, the actions, the end message, the top bar and the windows always stay over the cards. Inside the table, from the bottom up: the places of the stacks (dotted outlines), the cards, the moving cards, the sparks, the message in the middle, the dragged card. Bataille draws the outline of a pile and its marks as two elements at the same place: the outline under the cards, the marks (names, keys) inside the cards container, over the cards lying in their stacks and under a card won flying to the winner's pile (`--z-cards-…`).
-- In the end message, the effects (`Fireworks`, `Tomatoes`) stay behind the title, the texts and the buttons.
+- In the end message, the effects (`Fireworks`) stay behind the title, the texts and the buttons.
 - A window (`Modal`) is drawn at the end of the page, so that it covers the end message and the update banner.
 
 ### 7. Animations to move cards
@@ -70,7 +70,7 @@ Each game is a package of the workspace, `games/<game>/`: `src/domain/` for its 
 ### 8. Victory and defeat screen
 
 - The end of a game uses the shared `EndMessage` component (`packages/table-kit/src/end-message/EndMessage.tsx`), which offers Play again (same options) and Menu, and keeps the top bar usable.
-- Inside it, the game puts its title and details, with the shared effects: `Fireworks` (`packages/table-kit/src/fireworks/`) for a victory, `Tomatoes` (`packages/table-kit/src/tomatoes/`) for a defeat against the computer.
+- Inside it, the game puts its title and details, with the shared effects: `Fireworks` (`packages/table-kit/src/fireworks/`) for a victory, `CryingFace` (`packages/table-kit/src/crying-face/`), above the title, for a defeat against the computer.
 
 ### 9. Moves as data, ready for online play
 
