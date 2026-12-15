@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8"/>
+    <!-- the felt colour from the first frame, before the application's stylesheet is loaded (--app-felt-dark, colors.css) -->
+    <style>html, body { background-color: #0a2a1f; }</style>
     <!-- the same picture as the installed application; "?v=" makes browsers drop an icon they kept from before -->
     <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"/>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2"/>
@@ -15,8 +17,10 @@
           content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes"/>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- the fonts do not hold the first frame: until they arrive, the screen would stay white (#267);
+         "media=print" loads them without blocking, then they apply to the screen -->
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Young+Serif&display=swap"
-          rel="stylesheet">
+          rel="stylesheet" media="print" onload="this.media='all'">
     <title>Card Games</title>
 </head>
 <body  class="vstack" style="height: 100dvh">
